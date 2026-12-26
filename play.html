@@ -1,0 +1,138 @@
+<!doctype html><html lang=ar dir=rtl><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=theme-color content="#15399a"><link rel=manifest href=manifest.json><title>العب</title><link rel=stylesheet href=style.css><link rel=stylesheet href=skin.css><script src=skin.js defer></script></head><body>
+<main>
+<section id=cfg hidden class=card><h2>⚙️ اللعبة غير مُعدّة بعد</h2></section>
+<section id=jn class="card c"><h2>🎮 انضم للعبة</h2><input id=pin inputmode=numeric maxlength=6 placeholder="رمز اللعبة"><div id=nmw><input id=name maxlength=20 placeholder="اسمك"></div><button id=join>ادخل</button></section>
+<section id=gm hidden class=c><div id=st></div></section>
+</main>
+
+<script type=module>
+import{auth,A,D,R,configured,ICONS}from"./firebase-config.js";
+import{COL,SH,esc,tlOf,ptsOf,isOk,ansText,okText,kindName,imgTag,sfx,toolbar,badName,LS,AR,vfx,CH,pick,tfIdx}from"./qlib.js";
+const $=s=>document.querySelector(s);
+const V=n=>document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!=n);
+let pin,uid,me,room={},P={},my={},G=null,OFF=0,joined=false,sel=[],tkI=null,sfxQ=-1,nameSet=null,animQ=-1,lastSc=null,wr=0;
+const qs=new URLSearchParams(location.search);$("#pin").value=qs.get("pin")||"";
+toolbar();
+if(!configured)V("cfg");
+const SS={get:()=>{try{return JSON.parse(LS.get("qa_sess")||"null")}catch(e){return null}},set:v=>LS.set("qa_sess",JSON.stringify(v)),clear:()=>LS.set("qa_sess","null")};
+const now=()=>Date.now()+OFF;
+// ---- اختيار الاسم من قائمة الصف (إن وُجدت) عند إدخال الرمز
+let rosterPin="";
+const cyr=(s,x=0)=>{let a=0xdeadbeef^x,b=0x41c6ce57^x;for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
+async function loadRoster(){const p=$("#pin").value.trim();if(p.length!=6||p===rosterPin)return;rosterPin=p;try{await A.signInAnonymously(auth);const r=(await D.get(R("rooms/"+p))).val();if(r&&r.roster){const ps=(await D.get(R("players/"+p))).val()||{},used=new Set(Object.values(ps).map(x=>x.name));
+ if(r.rids&&r.rids.length){$("#nmw").innerHTML=`<input id=aid maxlength=30 autocomplete=off placeholder="اكتب اسمك أو رقمك الأكاديمي"><input id=name type=hidden><div id=aids style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0"></div><p id=aidm style="min-height:1.6em;margin:2px 0 8px;font-weight:800"></p>`;const a=$("#aid"),m=$("#aidm"),nm=$("#name"),sg=$("#aids"),nz=s=>String(s).replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim().toLowerCase(),ok=(n,txt)=>{nm.value=n;sg.innerHTML="";m.textContent=txt||"✓ أهلاً "+n;m.style.color="#16a34a"};
+  a.oninput=()=>{const raw=a.value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).trim();nm.value="";sg.innerHTML="";m.textContent="";m.style.color="#c0392b";if(!raw)return;
+   const i=r.rids.indexOf(cyr(p+":"+raw));if(i>=0){const n=r.roster[i];if(used.has(n)){m.textContent="هذا الطالب دخل بالفعل";return}return ok(n)}
+   if(/^\d+$/.test(raw)){if(raw.length>=3)m.textContent="الرقم غير موجود في القائمة";return}
+   const q=nz(raw);if(q.length<2)return;const ms=r.roster.filter(n=>nz(n).includes(q));
+   const ex=ms.filter(n=>nz(n)===q);if(ex.length==1&&!used.has(ex[0]))return ok(ex[0]);
+   if(!ms.length){m.textContent="الاسم غير موجود في القائمة، جرّب رقمك الأكاديمي";return}
+   m.style.color="#555";m.textContent="اختر اسمك:";ms.slice(0,6).forEach(n=>{const b=document.createElement("button");b.type="button";b.textContent=n+(used.has(n)?" (مستخدم)":"");b.disabled=used.has(n);b.style.cssText="padding:6px 14px;border-radius:99px;font-size:.95rem";b.onclick=()=>{a.value=n;ok(n)};sg.appendChild(b)})};a.focus({preventScroll:true})}
+ else $("#nmw").innerHTML=`<select id=name><option value="">اختر اسمك من القائمة</option>${r.roster.map(n=>`<option value="${esc(n)}" ${used.has(n)?"disabled":""}>${esc(n)}${used.has(n)?" (مستخدم)":""}</option>`).join("")}</select>`}}catch(e){}}
+$("#pin").oninput=loadRoster;if($("#pin").value.length==6)loadRoster();
+(()=>{const v=$("#pin").value;if(v.length!=6||!/^\d+$/.test(v))return;$("#pin").hidden=true;const n=document.createElement("p");n.id="pinNote";n.innerHTML="الغرفة <b dir=ltr>"+v+"</b> · <a href=# id=chg>تغيير الرمز</a>";n.style.cssText="margin:0 0 10px;font-weight:800";$("#pin").before(n);$("#chg").onclick=e=>{e.preventDefault();n.remove();$("#pin").hidden=false;$("#pin").focus()};
+const f=()=>{const e=$("#name");if(e)e.focus({preventScroll:true})};setTimeout(f,300);setTimeout(f,1500)})();
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&(e.target.id==="name"||e.target.id==="aid"||e.target.id==="pin")){e.preventDefault();$("#join").click()}});
+// ---- الانضمام وإعادة الدخول
+async function enter(n,resume){
+ await A.signInAnonymously(auth);uid=auth.currentUser.uid;
+ const r=(await D.get(R("rooms/"+pin))).val();if(!r)throw new Error("الغرفة غير موجودة");
+ const ps=(await D.get(R("players/"+pin))).val()||{},mine=ps[uid];
+ if(r.ban&&r.ban[uid])throw new Error("تم إخراجك من هذه الغرفة");
+ if(!mine){
+  if(resume)throw new Error("");
+  if(!["lobby","hw"].includes(r.state)||r.locked)throw new Error(r.locked?"الغرفة مقفلة":"الغرفة غير موجودة أو بدأت بالفعل");
+  if(r.state=="hw"&&r.due&&now()>r.due)throw new Error("انتهى موعد الواجب");
+  if(Object.entries(ps).some(([id,p])=>id!=uid&&String(p.name).trim().toLowerCase()==n.toLowerCase()))throw new Error("هذا الاسم مستخدم بالفعل، أضف حرفاً أو رقماً");
+  const used=new Set(Object.values(ps).map(p=>p.icon)),free=ICONS.filter(i=>!used.has(i)),pool=free.length?free:ICONS,icon=pool[Math.floor(Math.random()*pool.length)];
+  await D.update(R(`players/${pin}/${uid}`),{name:n,icon});me={n,icon}}
+ else me={n:mine.name,icon:mine.icon};
+ SS.set({pin,n:me.n});V("gm");joined=false;
+ D.onValue(R(".info/serverTimeOffset"),s=>{OFF=s.val()||0});
+ D.onValue(R("players/"+pin),s=>{P=s.val()||{};draw()});D.onValue(R("rooms/"+pin),s=>{room=s.val()||{};draw()})}
+$("#join").onclick=async()=>{const n=($("#name").value||"").trim();pin=$("#pin").value.trim();if(!n||pin.length!=6)return alert($("#aid")?"اكتب اسمك أو رقمك الأكاديمي كما في القائمة":"اكتب الرمز واسمك");if(badName(n))return alert("اختر اسماً مناسباً");
+ try{await enter(n,false)}catch(e){alert(e.message)}};
+(async()=>{const s=SS.get();if(!s||!configured)return;if(qs.get("pin")&&qs.get("pin")!==s.pin)return;pin=s.pin;try{await enter(s.n,true)}catch(e){SS.clear();pin=null;if(!qs.get("pin"))$("#pin").value=""}})();
+// ---- شاشات الأسئلة
+const hd=()=>{const p=P[uid]||{},sc=p.score||0,st=p.streak||0,pl=lastSc!==null&&sc>lastSc;lastSc=sc;return`<div class=hud><span>${me.icon} ${esc(me.n)}</span><span class="${pl?"pls":""}">⭐ ${sc}</span>${st>=2?`<span>🔥 ${st}</span>`:""}</div>`};
+const left=()=>room.paused?room.rem||0:Math.max(0,(room.t0||0)+(room.tl||20)*1000-now());
+function tick(){clearInterval(tkI);let last=-1;tkI=setInterval(()=>{if(room.state!="q"){clearInterval(tkI);return}const l=left(),sec=Math.ceil(l/1000),b=$("#rng"),t=$("#tt"),rg=$("#tring");if(b)b.style.strokeDashoffset=163.36*(1-l/((room.tl||20)*1000));if(t)t.textContent=sec;if(rg)rg.classList.toggle("low",sec<=5);if(!room.paused&&sec!==last&&sec<=5&&sec>0&&!(P[uid]&&P[uid].a&&P[uid].a[room.qi]))sfx.tick();last=sec},250)}
+const TFI={t:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',f:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+// قالب صح/خطأ: s = {pick:رقم المختار|-1, ok:رقم الصحيح|null (عند الكشف), live:true للتفاعل}
+const tfHtml=(c,tf,s)=>{const done=s.ok!=null,good=done&&s.pick===s.ok;return`<div class="tfb${s.live?"":" done"}${done?(good?" ok":" bad"):""}">${[[tf.t,"t"],[tf.f,"f"]].map(([j,k])=>{let x="";if(done)x=j===s.ok?" tfok":" tfx"+(j===s.pick?" tfpick":"");else if(j===s.pick)x=" tfpick";const tag=s.live?"button":"div";return`<${tag} class="aopt tf ${k==="t"?"tt":"ff"}${x}" ${s.live?`data-j=${j}`:""} aria-label="${esc(c.o[j])}"><span class=tfi>${TFI[k]}</span><span class=tfw>${esc(c.o[j])}</span></${tag}>`}).join("")}</div>`};
+// قوالب العرض الإضافية للاختيار من متعدد (يحددها المعلم: room.skin)
+const BLC=k=>`hsl(${k*85+10},85%,55%)`;
+const skinHtml=(c,sel)=>{const sk=room.skin;if(sk==="bal")return`<div class=bsky>${c.o.map((o,j)=>`<button class=bl data-j=${j} style="left:${3+j*(94/c.o.length)}%;animation-duration:${6+(j*1.7%3)}s;animation-delay:-${(j*1.9%6).toFixed(1)}s;background:${BLC(j)}">${imgTag((c.oi||[])[j],"oimg")}${esc(o)}</button>`).join("")}</div><p class=hint2>فرقع البالون الذي يحمل الإجابة الصحيحة 🎈</p>`;
+ if(sk==="mil")return`<div class=milh><span class=milp>💰 السؤال ${room.qi+1} من ${room.n||"؟"}</span></div><div class=mil>${c.o.map((o,j)=>`<button class=mo data-j=${j}><span class=ml>${AR[j]}</span><span class=otx>${imgTag((c.oi||[])[j],"oimg")}${esc(o)}</span></button>`).join("")}</div>`;return""};
+const optBtn=(c,j,o,cls="")=>`<button class="aopt${cls}" data-j=${j} style="--i:${j}"><span class=altr>${AR[j]}</span><span class=otx>${imgTag((c.oi||[])[j],"oimg")}${esc(o)}</span></button>`;
+const ring=()=>{const l=left(),tl=(room.tl||20)*1000;return`<div class="tring${Math.ceil(l/1000)<=5?" low":""}" id=tring role=timer aria-label="الوقت المتبقي"><svg viewBox="0 0 64 64" aria-hidden=true><circle class=trk cx=32 cy=32 r=26 /><circle class=rng id=rng cx=32 cy=32 r=26 style="stroke-dashoffset:${163.36*(1-l/tl)}" /></svg><b id=tt>${Math.ceil(l/1000)}</b></div>`};
+function qScreen(){const c=room.cur,qi=room.qi,a=P[uid]&&P[uid].a&&P[uid].a[qi],mine=a||my[qi];
+ if(room.paused)return`<div class=card><h2>⏸ المعلم أوقف السؤال مؤقتاً</h2><p>انتظر…</p></div>`;
+ if(mine){const m=mine.c|0,pickd=j=>c.t==="m"?(m&(1<<j)):m===j;
+  return`<div class=az><div class=aq><div class=am><span class=abadge>سؤال ${qi+1} من ${room.n||"؟"}</span>${ring()}</div><h3 class=atxt>${esc(c.q)}</h3>${imgTag(c.img)}</div>${c.t==="x"?`<div class="aopt lock mine" style="--i:0"><span class=altr>✍</span><span class=otx>${esc(mine.s||"")}</span></div>`:tfIdx(c)?tfHtml(c,tfIdx(c),{pick:m}):`<div class="aopts st${c.o.some(t=>String(t).length>26)?" one":""}">${c.o.map((o,j)=>`<div class="aopt lock${pickd(j)?" sel mine":" dim"}" style="--i:${j}"><span class=altr>${AR[j]}</span><span class=otx>${imgTag((c.oi||[])[j],"oimg")}${esc(o)}</span></div>`).join("")}</div>`}<div class=wait>✅ تم إرسال إجابتك — انتظر بقية الزملاء…</div></div>`}
+ const seen=animQ===qi;animQ=qi;
+ const kind=c.p===0?["📊 استطلاع (بلا نقاط)","poll"]:c.t==="m"?["اختر كل الإجابات الصحيحة",""]:c.t==="x"?["اكتب إجابتك",""]:["اختر الإجابة الصحيحة",""],long=!c.o||c.o.some(t=>String(t).length>26);
+ const head=`<div class=aq><div class=am><span class=abadge>سؤال ${qi+1} من ${room.n||"؟"}</span><span class="ains ${kind[1]}">${kind[0]}</span>${ring()}</div><h3 class=atxt>${esc(c.q)}</h3>${imgTag(c.img)}</div>`;
+ return`<div class=az>${head}${c.t==="x"?`<input id=tx class=ain maxlength=100 placeholder="اكتب إجابتك هنا" autocomplete=off><button id=sx class=abtn>تحقق ✔</button>`:tfIdx(c)?tfHtml(c,tfIdx(c),{pick:-1,live:true}):c.t!=="m"&&skinHtml(c)?skinHtml(c):`<div class="aopts${seen?" st":""}${long?" one":""}">${c.o.map((o,j)=>optBtn(c,j,o,sel.includes(j)?" sel":"")).join("")}</div>${c.t==="m"?`<button id=sm class=abtn ${sel.length?"":"disabled"}>إرسال (${sel.length}) ✔</button>`:""}`}</div>`}
+const send=(q,d)=>{my[q]=d;D.set(R(`players/${pin}/${uid}/a/${q}`),{...d,t:D.serverTimestamp()});sel=[];sfx.pick();draw()};
+function rScreen(){const qi=room.qi,c=room.cur||{},r=P[uid]&&P[uid].r&&P[uid].r[qi],S=Object.values(P).length,mine=(P[uid]&&P[uid].a&&P[uid].a[qi])||my[qi];
+ if(!r)return`<div class=card><h2>⏳ جاري احتساب النتائج…</h2></div>`;
+ const q={o:c.o,t:c.t,p:c.p,c:c.t==="m"||c.t==="x"?0:room.ans,cs:c.t==="m"?c.o.map((_,j)=>j).filter(j=>room.ans&(1<<j)):null};if(c.t==="x")q.o=room.ans;
+ const poll=r.o===-1,ok=r.o===1,late=!poll&&!mine,mv=r.d>0?`↑ تقدمت ${r.d}`:r.d<0?`↓ تراجعت ${-r.d}`:"";
+ const st=(P[uid]||{}).streak||0,d=room.dist,mask=c.t==="m"?room.ans|0:c.t==="x"?0:1<<(room.ans|0);
+ if(sfxQ!==qi){sfxQ=qi;revealFx({ok,poll,late,pts:r.p,st,right:poll?"":okText(q),fast:ok&&mine&&mine.t&&room.t0&&(mine.t-room.t0)/((room.tl||20)*1000)<.25})}
+ const cls=j=>{const isR=!!(mask&(1<<j)),pk=mine&&(c.t==="m"?(mine.c&(1<<j)):mine.c===j);return poll?(pk?" sel":" dim"):isR?" right":pk?" wrong":" dim"};
+ const opts=c.t==="x"?(mine?`<div class="aopt ${ok?"right":"wrong"}" style="--i:0"><span class=altr>✍</span><span class=otx>${esc(mine.s||"")}</span></div>`:""):tfIdx(c)?tfHtml(c,tfIdx(c),{pick:mine?mine.c:-1,ok:room.ans|0}):`<div class="aopts st${c.o.some(t=>String(t).length>26)?" one":""}">${c.o.map((o,j)=>`<div class="aopt lock${cls(j)}" style="--i:${j}"><span class=altr>${AR[j]}</span><span class=otx>${imgTag((c.oi||[])[j],"oimg")}${esc(o)}</span>${poll&&d?`<span class=dn>${d[j]||0}</span>`:""}</div>`).join("")}</div>`;
+ return`<div class=az><div class="res ${poll?"po":ok?"ok":"no"}"><h2>${poll?"📊 شكراً لمشاركتك":ok?"✅ إجابة صحيحة!":late?"⏰ انتهى الوقت":"❌ إجابة خاطئة"}</h2>${poll?"":`<p class=pts>+${r.p} نقطة</p>`}</div><div class=aq><div class=am><span class=abadge>سؤال ${qi+1} من ${room.n||"؟"}</span></div><h3 class=atxt>${esc(c.q)}</h3>${imgTag(c.img)}</div>${opts}<div class=card><div class=statline><span>🏅 الترتيب: ${r.k} من ${S}</span>${mv?`<span>${mv}</span>`:""}${st>=2?`<span>🔥 ${st} متتالية</span>`:""}</div>${c.t==="x"&&!ok&&!poll?`<p>الإجابة الصحيحة: <b>${esc(okText(q))}</b></p>`:""}</div></div>`}
+// مؤثرات النتيجة (مثل القالب): صوت صاعد، وميض، انفجار، اهتزاز، نقاط طائرة، بطاقة تشجيع
+function revealFx({ok,poll,late,pts,st,right,fast}){
+ if(poll){sfx.pick();vfx.card({ok:null,icon:"📊",verdict:"شكراً لمشاركتك",cheer:pick(CH.poll)});return}
+ if(ok){sfx.good(st);vfx.flash("ok");vfx.boom(38);vfx.pts("+"+pts);
+  vfx.card({ok:true,icon:"✅",verdict:`إجابة صحيحة! +${pts} نقطة`,cheer:st>=3?`🔥 ${st} إجابات صحيحة متتالية! أنت في قمة التركيز`:pick(fast?CH.fast:CH.ok)})}
+ else{late?sfx.late():sfx.bad();vfx.flash("bad");vfx.shake(document.querySelector("main")||document.body);
+  wr=late?wr:wr+1;
+  vfx.card({ok:false,icon:late?"⏰":"❌",verdict:late?"انتهى الوقت.":"إجابة غير صحيحة.",cheer:pick(late?CH.time:wr>=2?CH.run:CH.bad),right})}
+ if(ok)wr=0}
+function endScreen(){const S=Object.entries(P).map(([id,p])=>({id,s:p.score||0})).sort((a,b)=>b.s-a.s),rank=S.findIndex(x=>x.id==uid)+1,rev=room.rev||[],a=(P[uid]||{}).a||{};
+ if(sfxQ!=="end"){sfxQ="end";if(rank&&rank<=3)sfx.win()}
+ const rows=rev.map((q,i)=>{const x=a[i],ok=isOk(q,x);return`<div class="rv ${ok===null?"":ok?"y":"n"}"><b>${i+1}. ${esc(q.q)}</b><br><small>${ok===null?"📊":ok?"✅":"❌"} إجابتك: ${esc(ansText(q,x))}${ok===false?` · الصحيحة: <b>${esc(okText(q))}</b>`:""}</small></div>`}).join("");
+ const pdm=rank&&rank<=3?`<div class="podium one"><div class="pd p${rank}"><b><em>${esc((P[uid]||{}).name||"")}</em></b><small>${S[rank-1].s}</small></div></div>`:"";
+ return`<div class=card><h2>🏁 انتهت اللعبة!</h2>${pdm}<p style="font-size:1.4rem">المركز <b>${rank}</b> من ${S.length} ${rank==1?"🏆":rank==2?"🥈":rank==3?"🥉":""}</p></div>${rows?`<div class=card style="text-align:right"><h3>📋 مراجعة إجاباتك</h3>${rows}</div>`:""}`}
+// ---- الواجب واللعب والذاكرة (كما كانت)
+function startGame(){G={game:1};$("#st").innerHTML=`<div class=me>${me.icon} ${esc(me.n)}</div><iframe id=gf src="games.html?live=1" style="width:100%;height:calc(100vh - 100px);border:0;border-radius:14px;background:#fff"></iframe>`;$("#gf").onload=()=>$("#gf").contentWindow.postMessage({t:"start",gi:room.gi,items:room.items,dg:room.dg||"",opt:room.opt||null},location.origin)}
+addEventListener("message",e=>{if(e.origin!==location.origin||!e.data||e.data.t!=="score"||!G||!G.game||G.done)return;const sv=Math.min(100000,Math.max(0,Math.round(+e.data.s||0)));if(e.data.d){G.done=1;G.s=sv}D.set(R(`players/${pin}/${uid}/x`),{s:sv,d:e.data.d?1:null,m:e.data.m?String(e.data.m).slice(0,590):null});if(e.data.d&&room.state!="g")hwEnd()});
+function hwEnd(){const S=Object.entries(P).map(([id,p])=>({id,s:id==uid?Math.max(G.s||0,(p.x&&p.x.s)||0):(p.x&&p.x.s)||0,n:p.name,i:p.icon,d:p.x&&p.x.d})).filter(x=>x.d||x.id==uid).sort((a,b)=>b.s-a.s),r=S.findIndex(x=>x.id==uid)+1;
+ $("#st").innerHTML=`<div class=me>${me.icon} ${esc(me.n)}</div><div class=card><h2>🎉 أنهيت الواجب!</h2><p>نقاطك <b>${G.s||0}</b> · ترتيبك <b>${r}</b> من ${S.length}</p></div><div class=card><h3>🏆 المتصدرون</h3>${S.slice(0,10).map((x,i)=>`<div class=lb><b>${["🥇","🥈","🥉"][i]||i+1}</b><span>${x.i||"🙂"} ${esc(x.n)}</span><b>${x.s}</b></div>`).join("")}</div>`}
+function startG(){const M=room.pairs,cs=M.flatMap((p,i)=>[{k:i,t:p[0]},{k:i,t:p[1]}]).sort(()=>Math.random()-.5);G={m:0,e:0,sel:[],lock:false,t0:Date.now(),cs};
+ $("#st").innerHTML=`<div class=me>${me.icon} ${esc(me.n)}</div> <div id=gi class=me>✔ 0 / ${M.length} · ✘ 0</div><div class=mgrid>${cs.map((c,i)=>`<button class=mc data-i=${i}><span>?</span><b hidden>${esc(c.t)}</b></button>`).join("")}</div>`;
+ $(".mgrid").onclick=e=>{const b=e.target.closest(".mc");if(b&&!G.lock&&!b.classList.contains("on")&&!b.classList.contains("ok"))flip(b)}}
+function flip(b){b.classList.add("on");b.firstChild.hidden=true;b.lastChild.hidden=false;G.sel.push(b);if(G.sel.length<2)return;G.lock=true;const[a,c]=G.sel;G.sel=[];
+ if(G.cs[a.dataset.i].k===G.cs[c.dataset.i].k){a.classList.add("ok");c.classList.add("ok");G.m++;G.lock=false}
+ else{G.e++;setTimeout(()=>{[a,c].forEach(x=>{x.classList.remove("on");x.firstChild.hidden=false;x.lastChild.hidden=true});G.lock=false},800)}
+ const done=G.m==room.pairs.length;$("#gi").textContent=`✔ ${G.m} / ${room.pairs.length} · ✘ ${G.e}`;
+ D.set(R(`players/${pin}/${uid}/g`),{m:G.m,e:G.e,d:done?Date.now()-G.t0:null})}
+// ---- الرسم الرئيسي
+let rpl=null;
+function draw(){if(!me||!room.state)return;
+ if(P[uid])joined=true;else if(joined){SS.clear();clearInterval(tkI);$("#st").innerHTML=`<div class=card><h2>🚪 تم إخراجك من الغرفة</h2><p>يمكنك العودة إلى الصفحة الرئيسية.</p></div>`;return}
+ if(room.state=="g"){if(!G)room.mode=="game"?startGame():startG();return}
+ if(room.state=="hw"||room.state=="closed"){if(!G&&P[uid]&&P[uid].x&&P[uid].x.d)G={game:1,done:1,s:P[uid].x.s};
+  if(!G){const over=room.state=="closed"||(room.due&&now()>room.due);over?$("#st").innerHTML="<div class=card><h2>🔒 الواجب مغلق</h2></div>":startGame()}else if(G.done)hwEnd();return}
+ const S=Object.entries(P).map(([id,p])=>({id,s:p.score||0})).sort((a,b)=>b.s-a.s),rank=S.findIndex(x=>x.id==uid)+1;
+ let h;
+ if(room.state=="lobby")h=`<div class=card><h2>أنت داخل! 🎉</h2><p>انتظر المعلم ليبدأ اللعبة…</p><p><small>${S.length} لاعب في الغرفة</small></p></div>`;
+ else if(room.state=="q"&&room.cur){vfx.clear();h=qScreen();tick()}
+ else if(room.state=="r")h=rScreen();
+ else h=endScreen();
+ const keep=document.activeElement&&document.activeElement.id=="tx"?$("#tx").value:null;
+ $("#st").innerHTML=hd()+h;if(keep!==null&&$("#tx")){$("#tx").value=keep;$("#tx").focus()}
+ if(rpl){const el=Date.now()-rpl.t;if(el<600){const n=document.querySelector(`[data-j="${rpl.j}"]`)||document.querySelector(".aopt.mine");n&&vfx.ripple(n,{clientX:rpl.x,clientY:rpl.y},el)}else rpl=null}}
+$("#st").onclick=e=>{
+ if(e.target.closest("#sx")){const v=($("#tx").value||"").trim();if(v)send(room.qi,{c:0,s:v.slice(0,100)});return}
+ if(e.target.closest("#sm")){if(sel.length)send(room.qi,{c:sel.reduce((a,j)=>a|(1<<j),0)});return}
+ const b=e.target.closest("[data-j]");if(!b||room.state!="q")return;const j=+b.dataset.j,c=room.cur;if(my[room.qi]!==undefined)return;vfx.ripple(b,e);b.classList.add("pk");
+ rpl={j,x:e.clientX,y:e.clientY,t:Date.now()};
+ if(c.t==="m"){sel=sel.includes(j)?sel.filter(x=>x!=j):[...sel,j];sfx.pick();draw()}else send(room.qi,{c:j})};
+$("#st").addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.id=="tx")$("#sx").click()});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>

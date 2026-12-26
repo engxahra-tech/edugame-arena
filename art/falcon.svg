@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 250" width="220" height="250"><defs>
+<linearGradient id="agGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset=".45" stop-color="#ffd23f"/><stop offset="1" stop-color="#e79a07"/></linearGradient>
+<linearGradient id="agCap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a58c0"/><stop offset="1" stop-color="#14286f"/></linearGradient>
+<linearGradient id="fbHood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d7762"/><stop offset=".5" stop-color="#5f4b3a"/><stop offset="1" stop-color="#3a2c22"/></linearGradient>
+<linearGradient id="fbWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#85705c"/><stop offset=".6" stop-color="#4f3d2f"/><stop offset="1" stop-color="#2f231a"/></linearGradient>
+<linearGradient id="fbChest" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbee"/><stop offset="1" stop-color="#f1d49a"/></linearGradient>
+<linearGradient id="fbBeak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe88f"/><stop offset=".55" stop-color="#ffb52e"/><stop offset="1" stop-color="#ee8310"/></linearGradient>
+<radialGradient id="fbIris" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffe07a"/><stop offset="1" stop-color="#c9780f"/></radialGradient>
+<linearGradient id="fbShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+</defs>
+ <ellipse cx="110" cy="243" rx="58" ry="7" fill="#000" opacity=".28"/>
+ <!-- tail -->
+ <path d="M96 200L50 238Q64 252 82 247L122 224z" fill="url(#fbWing)" stroke="#241911" stroke-width="3.5" stroke-linejoin="round"/>
+ <path d="M66 232l14 12M80 222l14 12" stroke="#e8cf9e" stroke-width="3" opacity=".7" stroke-linecap="round"/>
+ <!-- body -->
+ <path d="M110 92C58 92 38 130 44 178c5 40 38 60 66 60s61-20 66-60c6-48-14-86-66-86z" fill="url(#fbHood)" stroke="#241911" stroke-width="4" stroke-linejoin="round"/>
+ <!-- chest -->
+ <ellipse cx="118" cy="182" rx="38" ry="52" fill="url(#fbChest)" stroke="#d3ab5c" stroke-width="3"/>
+ <g fill="none" stroke="#7a5a3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".85"><path d="M98 156l5.5 5 5.5-5 5.5 5 5.5-5 5.5 5 5.5-5"/><path d="M94 174l5.5 5 5.5-5 5.5 5 5.5-5 5.5 5 5.5-5 5.5 5 5.5-5"/><path d="M95 192l5.5 5 5.5-5 5.5 5 5.5-5 5.5 5 5.5-5 5.5 5 5.5-5"/><path d="M100 210l5 4.6 5-4.6 5 4.6 5-4.6 5 4.6 5-4.6"/></g>
+ <!-- gown -->
+ <path d="M52 152C38 178 40 210 62 228l26-4C78 204 76 180 84 154z" fill="url(#agCap)" stroke="#0a1a5a" stroke-width="3.5" stroke-linejoin="round"/>
+ <path d="M84 154C76 180 78 204 88 224" stroke="url(#agGold)" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <circle cx="104" cy="160" r="9" fill="url(#agGold)" stroke="#a86a00" stroke-width="2.5"/><path d="M104 154l2.4 4.8 5.2.8-3.8 3.7.9 5.2-4.7-2.5-4.7 2.5.9-5.2-3.8-3.7 5.2-.8z" fill="#fff6c0" opacity=".9"/>
+ <!-- talons -->
+ <g stroke="#a85200" stroke-width="2.5" stroke-linejoin="round" fill="url(#fbBeak)"><path d="M74 236c0-9 9-14 17-14s17 5 17 14c-5 3-10 3-17 3s-12 0-17-3z"/><path d="M120 236c0-9 9-14 17-14s17 5 17 14c-5 3-10 3-17 3s-12 0-17-3z"/></g>
+ <g stroke="#a85200" stroke-width="2" fill="none" stroke-linecap="round"><path d="M83 226v11M91 225v13M99 226v11M129 226v11M137 225v13M145 226v11"/></g>
+ <g fill="#3a2a1c"><path d="M80 238l-2.5 6 6-3z"/><path d="M89 240l-2 6 6-3z"/><path d="M98 238l-2 6 6-3z"/><path d="M126 238l-2.5 6 6-3z"/><path d="M135 240l-2 6 6-3z"/><path d="M144 238l-2 6 6-3z"/></g>
+ <!-- waving wing (back side) -->
+ <path d="M50 152C22 150 6 130 7 106L4 78 14 88 15 64 25 84 29 62 37 84 42 66 48 94C54 114 55 134 50 152z" fill="url(#fbWing)" stroke="#241911" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M13 88v24M23 86v28M33 88v26M42 100v22" stroke="#c9ad88" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
+ <!-- folded wing (front side) -->
+ <path d="M166 134C198 152 196 206 172 242C156 230 148 190 150 144z" fill="url(#fbWing)" stroke="#241911" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M175 232C183 208 187 182 183 158M165 232C170 210 172 188 169 164" stroke="#c9ad88" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
+ <!-- head (profile, facing right) -->
+ <path d="M56 108C54 78 80 52 108 52C132 52 150 70 152 92L152 116C152 132 140 148 118 152C90 156 60 144 56 108z" fill="url(#fbHood)" stroke="#241911" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M80 120C96 108 138 106 150 112C150 130 138 146 116 150C96 153 80 142 80 120z" fill="url(#fbChest)" stroke="#d3ab5c" stroke-width="2"/>
+ <path d="M116 108C128 110 136 120 132 134C130 142 125 148 118 150C115 138 114 122 116 108z" fill="#2b1f19"/>
+ <ellipse cx="97" cy="130" rx="8" ry="5" fill="#ff8a4c" opacity=".4"/>
+ <!-- eye -->
+ <ellipse cx="127" cy="97" rx="11.5" ry="12.5" fill="#fff" stroke="#20150e" stroke-width="2.5"/>
+ <circle cx="130" cy="98.5" r="8.4" fill="url(#fbIris)"/><circle cx="130.5" cy="99" r="4.8" fill="#1a0e07"/>
+ <circle cx="133.5" cy="94.5" r="3.2" fill="#fff"/><circle cx="127" cy="103" r="1.6" fill="#fff" opacity=".85"/>
+ <path d="M113 93Q127 79 142 92L143 87Q127 72 112 87z" fill="#20150e"/>
+ <!-- beak -->
+ <path d="M146 84C166 80 188 90 190 108C191 118 186 128 180 134C180 124 174 116 162 114L148 116z" fill="url(#fbBeak)" stroke="#a85200" stroke-width="2.8" stroke-linejoin="round"/>
+ <path d="M150 116L164 118C172 120 176 124 176 128C168 131 156 128 150 124z" fill="#ff9d22" stroke="#a85200" stroke-width="2.4" stroke-linejoin="round"/>
+ <path d="M146 84C154 82 162 84 164 92L162 106L148 110z" fill="url(#agGold)" stroke="#a85200" stroke-width="2" stroke-linejoin="round"/>
+ <ellipse cx="158" cy="95" rx="2" ry="2.8" fill="#7a3a00"/>
+ <path d="M166 92C174 92 182 98 184 106" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".7"/>
+ <!-- cap -->
+ <path d="M72 58v18q38 18 76 0V58q-38 18-76 0z" fill="url(#agCap)" stroke="#0a1a5a" stroke-width="3.5" stroke-linejoin="round"/>
+ <path d="M72 74q38 18 76 0v10q-38 18-76 0z" fill="url(#fbShade)" opacity=".5"/>
+ <path d="M110 14l80 28-80 28-80-28z" fill="url(#agCap)" stroke="#0a1a5a" stroke-width="3.5" stroke-linejoin="round"/>
+ <path d="M110 20l60 22-60 22-60-22z" fill="#fff" opacity=".13"/>
+ <path d="M110 42L188 42" stroke="#ffc92e" stroke-width="4" stroke-linecap="round"/>
+ <path d="M188 42v20" stroke="#ffc92e" stroke-width="4" stroke-linecap="round"/>
+ <path d="M183 62h10l3 16h-16z" fill="url(#agGold)" stroke="#a86a00" stroke-width="2" stroke-linejoin="round"/>
+ <circle cx="110" cy="42" r="7" fill="url(#agGold)" stroke="#a86a00" stroke-width="2.5"/>
+ <!-- head gloss -->
+ <ellipse cx="66" cy="92" rx="12" ry="6" fill="#fff" opacity=".28" transform="rotate(-30 66 92)"/>
+</svg>

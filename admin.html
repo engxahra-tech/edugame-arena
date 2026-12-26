@@ -1,0 +1,74 @@
+<!doctype html><html lang=ar dir=rtl><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>لوحة المشرف</title><link rel=stylesheet href=style.css>
+<style>.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}.kpi{background:#fff;border-radius:14px;padding:12px;text-align:center;box-shadow:0 3px 0 #6d3df522}.kpi b{display:block;font-size:1.7rem;color:var(--p)}.kpi small{color:#6b6490}
+.hm{overflow-x:auto;direction:ltr;padding-bottom:4px}.hb{display:flex;align-items:center;gap:8px;margin:6px 0}.hb i{display:block;height:14px;border-radius:7px;background:var(--p);min-width:3px}.hb span{min-width:150px}.hb em{font-style:normal;font-weight:800;white-space:nowrap}.bar{height:12px;background:#ece6ff;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%}</style><link rel=stylesheet href=skin.css><script src=skin.js defer></script></head><body>
+<header><b>🛠 لوحة المشرف</b><span><span id=me></span> <button id=out class=g>خروج</button></span></header>
+<main>
+<section id=cfg hidden class=card><h2>⚙️ أكمل إعداد Firebase أولاً</h2></section>
+<section id=login class="card c"><h2>دخول المشرف</h2><button id=in>الدخول بحساب Google</button></section>
+<section id=no hidden class=card><h2>⛔ حسابك ليس مشرفاً بعد</h2><p>في Firebase ← Realtime Database ← Data: أضف عقدة <code>admins</code> وتحتها مفتاحاً بهذا المعرّف وقيمته <code>true</code>:</p><p dir=ltr><b id=uid></b></p></section>
+<section id=dash hidden>
+<div class=card><h3>🟢 حالة الموقع</h3><p id=conn></p><div id=st></div></div>
+<div class=kpis id=kp></div>
+<div class=card><h3>💾 مساحة التخزين</h3><div id=sp><small>اضغط الزر لتقدير المساحة المستخدمة والمتبقية.</small></div><button id=spb>🔄 احسب المساحة</button><p><small>تقدير مبني على حجم البيانات مع هامش 25% للفهارس، وقد يختلف قليلاً عن عدّاد Firebase (الدقيق في Console ← Usage). الحساب يحمّل البيانات مرة واحدة عند الضغط. حد الخطة المجانية: 1 جيجابايت.</small></p></div>
+<div class=card><h3>🧹 الحسابات الخاملة (سنة بلا استخدام)</h3><button id=cb>📋 إنشاء التقرير</button><div id=cr></div><p><small>الحذف يمسح اختبارات المعلم وتقاريره وجلساته من قاعدة البيانات. حساب Google نفسه يبقى في Authentication، ويمكنك حذفه من Console بالبريد الظاهر (اختياري). الحسابات التي لم يُسجَّل دخولها بعد تفعيل هذه النسخة لا تظهر هنا.</small></p></div>
+<div class=card><h3>⚙️ حد الألعاب لكل معلم</h3><div class=row><input id=lim type=number min=1 max=500 style="width:120px"><button id=sv>حفظ</button></div><small>ينطبق فوراً على كل المعلمين. عند التخفيض تبقى الاختبارات الزائدة محفوظة لكن لا تُعدَّل (يمكن حذفها فقط).</small></div>
+<div class=card><h3>🟩 نشاط الجلسات (آخر 26 أسبوعاً)</h3><div class=hm id=hm></div></div>
+<div class=card><h3>📈 آخر 30 يوماً</h3><b>جلسات</b><div class=hm id=b1></div><b>معلمون دخلوا</b><div class=hm id=b2></div><b>طلاب لعبوا</b><div class=hm id=b3></div></div>
+<div class=card><h3>🎮 استخدام الألعاب</h3><div id=gm></div><p id=low></p></div>
+<div class=card><h3>🧭 أنماط التشغيل</h3><div id=md></div></div>
+<div class=card><h3>🏅 أنشط المعلمين</h3><div id=tt></div></div>
+</section></main>
+<script type=module>
+import{auth,db,A,D,R,configured}from"./firebase-config.js";
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const V=n=>document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!=n);
+const GM=[[0,"🃏","قلب البلاطات"],[2,"🎯","اختيار من متعدد"],[3,"✅","صح أم خطأ"],[5,"🔗","توصيل ومطابقة"],[6,"🧠","لعبة الذاكرة"],[7,"🎡","عجلة الحظ"],[8,"🔤","ترتيب الحروف"],[9,"🪢","المشنقة"],[10,"⌨️","اكتب الإجابة"],[11,"🎁","صناديق المفاجآت"],[12,"🗂️","تصنيف المجموعات"],[13,"🧩","الكلمة المفقودة"],[17,"🔨","ضرب الخلد"],[18,"👻","مطاردة المتاهة"],[20,"💰","من سيربح المليون"],[21,"✈️","لعبة الطيران"],[22,"🐎","سباق الخيل"],[23,"🐍","الأفعى"],[24,"🎈","فرقعة البالونات"]];
+const MODES={q:"🎯 اختبار حي",mem:"🧠 ذاكرة حية",game:"🎮 لعبة حية",hw:"📝 واجب"},DAY=864e5,iso=t=>new Date(t).toISOString().slice(0,10);
+if(!configured)V("cfg");else{
+ A.onAuthStateChanged(auth,async u=>{if(!u||u.isAnonymous)return V("login");$("#me").textContent=u.displayName||u.email;
+  if((await D.get(R("admins/"+u.uid))).val()!==true){$("#uid").textContent=u.uid;return V("no")}V("dash");load()});
+ D.onValue(D.ref(db,".info/connected"),s=>{$("#conn").textContent=s.val()?"✅ متصل بقاعدة البيانات":"⚠️ غير متصل"})}
+$("#in").onclick=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(e=>alert(e.message));$("#out").onclick=()=>A.signOut(auth);
+$("#sv").onclick=async()=>{const n=Math.floor(+$("#lim").value);if(!(n>=1&&n<=500))return alert("اكتب رقماً من 1 إلى 500");if(!confirm("تغيير الحد إلى "+n+" لعبة لكل معلم؟"))return;const o={};for(let i=0;i<n;i++)o["s"+i]=true;await D.set(R("slots"),o);alert("تم الحفظ ✅");load()};
+const hrow=(l,v,m,c)=>`<div class=hb><span>${l}</span><i style="width:${Math.max(3,v/Math.max(1,m)*55)}%;background:${c||"var(--p)"}"></i><em>${v}</em></div>`;
+const bars=(a,c)=>{const m=Math.max(1,...a.map(x=>x.v));return`<svg width="${a.length*13}" height="100" role=img>${a.map((x,i)=>{const h=Math.round(x.v/m*78);return`<rect x="${i*13}" y="${84-h}" width="10" height="${Math.max(h,2)}" rx="2" fill="${c}"><title>${x.k}: ${x.v}</title></rect>`}).join("")}<text x="0" y="98" font-size="9" fill="#888">${a[0].k.slice(5)}</text><text x="${a.length*13}" y="98" font-size="9" fill="#888" text-anchor="end">${a[a.length-1].k.slice(5)}</text></svg>`};
+async function load(){const[act,tc,lg,sl]=(await Promise.all(["activity","teachers","logins","slots"].map(k=>D.get(R(k))))).map(x=>x.val()||{});
+ const now=Date.now(),AL=Object.values(act),sess={},stu={},byT={},mode={},game={};
+ AL.forEach(a=>{const d=iso(a.d);sess[d]=(sess[d]||0)+1;stu[d]=(stu[d]||0)+(a.np||0);byT[a.uid]=(byT[a.uid]||0)+1;mode[a.m]=(mode[a.m]||0)+1;if((a.m=="game"||a.m=="hw")&&a.g>=0)game[a.g]=(game[a.g]||0)+1});
+ const T=Object.entries(tc),a30=T.filter(([,t])=>t.t>now-30*DAY).length,a7=T.filter(([,t])=>t.t>now-7*DAY).length,sAll=AL.reduce((a,x)=>a+(x.np||0),0),s7=AL.filter(a=>a.d>now-7*DAY).length,conc=AL.filter(a=>a.d>now-36e5).reduce((a,x)=>a+(x.np||0)+1,0);
+ $("#lim").value=Object.keys(sl).length||35;
+ $("#kp").innerHTML=[[T.length,"معلم مسجّل"],[a30,"نشط آخر 30 يوماً"],[a7,"نشط آخر 7 أيام"],[AL.length,"جلسة إجمالاً"],[s7,"جلسة آخر 7 أيام"],[sAll,"لاعب إجمالاً"]].map(([v,l])=>`<div class=kpi><b>${v}</b><small>${l}</small></div>`).join("");
+ const old=T.filter(([,t])=>t.t&&Math.max(t.t,t.keep||0)<now-365*DAY).length,pc=Math.min(100,conc);$("#st").innerHTML=(old?`<p>🧹 <b>${old}</b> حساب خامل لسنة كاملة، راجع قسم «الحسابات الخاملة» بالأسفل.</p>`:"")+`<small>اتصالات تقديرية الآن (جلسات آخر ساعة): <b>${conc}</b> / 100 (حد الخطة المجانية)</small><div class=bar><i style="width:${pc}%;background:${pc>80?"#e21b3c":pc>50?"#d89e00":"#16a34a"}"></i></div>${pc>80?"<small style='color:#e21b3c'>⚠️ اقتربت من الحد، فكّر في الانتقال إلى Blaze.</small>":""}`;
+ // خريطة النشاط
+ const dow=new Date(iso(now)+"T00:00:00Z").getUTCDay(),n=25*7+dow+1,st0=new Date(iso(now)+"T00:00:00Z").getTime()-(n-1)*DAY,COLS=["#ebe7f7","#c9b8ff","#a98bf5","#7c5cf0","#4a24b8"],lv=c=>c?c<2?1:c<4?2:c<7?3:4:0;let cells="";
+ for(let i=0;i<n;i++){const d=iso(st0+i*DAY),c=sess[d]||0;cells+=`<rect x="${Math.floor(i/7)*15}" y="${i%7*15}" width="12" height="12" rx="3" fill="${COLS[lv(c)]}"><title>${d}: ${c} جلسة</title></rect>`}
+ $("#hm").innerHTML=`<svg width="${26*15}" height="105">${cells}</svg><div><small>أقل</small> ${COLS.map(c=>`<span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${c}"></span>`).join(" ")} <small>أكثر</small></div>`;
+ const L30=Array.from({length:30},(_,i)=>iso(now-(29-i)*DAY));
+ $("#b1").innerHTML=bars(L30.map(k=>({k,v:sess[k]||0})),"#7c5cf0");$("#b2").innerHTML=bars(L30.map(k=>({k,v:Object.keys(lg[k]||{}).length})),"#0891b2");$("#b3").innerHTML=bars(L30.map(k=>({k,v:stu[k]||0})),"#16a34a");
+ const gl=GM.map(g=>({n:g[1]+" "+g[2],v:game[g[0]]||0})).sort((a,b)=>b.v-a.v),gm=gl[0].v;
+ $("#gm").innerHTML=gl.map((g,i)=>hrow(g.n,g.v,gm,i<3&&g.v?"#16a34a":"")).join("");
+ $("#low").innerHTML="<b>الأقل استخداماً:</b> "+gl.slice(-3).reverse().map(g=>`${g.n} (${g.v})`).join(" · ");
+ const mm=Math.max(1,...Object.values(mode));$("#md").innerHTML=Object.entries(MODES).map(([k,l])=>hrow(l,mode[k]||0,mm,"#0891b2")).join("");
+ const tt=Object.entries(byT).sort((a,b)=>b[1]-a[1]).slice(0,5);$("#tt").innerHTML=tt.length?tt.map(([u,c])=>hrow(esc((tc[u]||{}).n||u.slice(0,6)),c,tt[0][1],"#d946ef")).join(""):"<small>لا توجد بيانات بعد.</small>"}
+
+// ---- المساحة والحسابات الخاملة
+let ALL=null,CL=[];
+const bsz=v=>new Blob([JSON.stringify(v??null)]).size,MB=b=>"\u2066"+(b>=1e6?(b/1e6).toFixed(1)+" MB":Math.max(1,Math.round(b/1e3))+" KB")+"\u2069";
+const NM={quizzes:"الاختبارات",reports:"التقارير",rooms:"الغرف",players:"اللاعبون",activity:"النشاط",teachers:"المعلمون",logins:"سجل الدخول",slots:"الإعدادات"};
+async function fetchAll(){const ks=Object.keys(NM),v=await Promise.all(ks.map(k=>D.get(R(k))));ALL=Object.fromEntries(ks.map((k,i)=>[k,v[i].val()||{}]));return ALL}
+$("#spb").onclick=async()=>{$("#spb").disabled=true;$("#sp").textContent="⏳ جاري الحساب…";const X=await fetchAll(),sz=Object.keys(X).map(k=>[k,bsz(X[k])]),used=sz.reduce((a,x)=>a+x[1],0)*1.25,CAP=1e9,pc=Math.min(100,used/CAP*100),mx=Math.max(...sz.map(x=>x[1]));
+ $("#sp").innerHTML=`<p>المستخدم تقريباً: <b>${MB(used)}</b> من ${MB(CAP)} · المتبقي: <b>${MB(Math.max(0,CAP-used))}</b> (${(100-pc).toFixed(1)}%)</p><div class=bar><i style="width:${Math.max(1,pc)}%;background:${pc>80?"#e21b3c":pc>50?"#d89e00":"#16a34a"}"></i></div>`+sz.sort((a,b)=>b[1]-a[1]).map(([k,b])=>`<div class=hb><span>${NM[k]}</span><i style="width:${Math.max(3,b/mx*55)}%;background:#0891b2"></i><em>${MB(b)}</em></div>`).join("");$("#spb").disabled=false};
+const inact=(t,now)=>t.t&&Math.max(t.t,t.keep||0)<now-365*DAY;
+async function report(){$("#cb").disabled=true;$("#cr").textContent="⏳ جاري إعداد التقرير…";const X=await fetchAll(),now=Date.now();
+ CL=Object.entries(X.teachers).filter(([,t])=>inact(t,now)).map(([u,t])=>{const pins=Object.keys(X.reports[u]||{});let b=bsz(X.quizzes[u])+bsz(X.reports[u])+bsz(t);pins.forEach(p=>b+=bsz(X.rooms[p])+bsz(X.players[p])+bsz(X.activity[p]));return{u,n:t.n||"—",e:t.e||"",t:t.t,b,ns:pins.length}}).sort((a,b)=>a.t-b.t);
+ $("#cb").disabled=false;rend()}
+function rend(){if(!CL.length){$("#cr").innerHTML="<p>✅ لا توجد حسابات خاملة لسنة كاملة.</p>";return}const tot=CL.reduce((a,x)=>a+x.b,0)*1.25;
+ $("#cr").innerHTML=`<div class=row><b>عدد الحسابات الخاملة: ${CL.length}</b><small>المساحة التي ستتحرر: ${MB(tot)}</small></div><div class=row><button id=da>🗑 حذف الكل (${CL.length})</button><button id=ca class=g>↩️ إلغاء الكل (إبقاؤهم)</button><button id=ds class=g>🗑 حذف المحدد فقط</button></div>`+CL.map((x,i)=>`<label class=lb><span><input type=checkbox class=ck data-u="${esc(x.u)}" checked style="width:auto"> <b>${i+1}.</b> ${esc(x.n)} <small dir=ltr>${esc(x.e)}</small></span><small>آخر استخدام ${iso(x.t)} · ${x.ns} جلسة · ${MB(x.b)}</small></label>`).join("")}
+async function purge(us){for(const u of us){const up={["quizzes/"+u]:null,["reports/"+u]:null,["teachers/"+u]:null};Object.keys(ALL.reports[u]||{}).forEach(p=>{up["rooms/"+p]=null;up["players/"+p]=null;up["activity/"+p]=null});await D.update(R("/"),up)}}
+$("#cb").onclick=report;
+$("#cr").onclick=async e=>{const id=e.target.id;if(!["da","ca","ds"].includes(id))return;const all=CL.map(x=>x.u),sel=[...document.querySelectorAll(".ck:checked")].map(c=>c.dataset.u);
+ if(id=="da"){if(!confirm("حذف جميع بيانات "+all.length+" حساب نهائياً؟ لا يمكن التراجع."))return;await purge(all);alert("تم حذف "+all.length+" حساب ✅")}
+ else if(id=="ca"){if(!confirm("إبقاء جميع الحسابات الخاملة ("+all.length+") وتأجيل المراجعة سنة؟"))return;await D.update(R("/"),Object.fromEntries(all.map(u=>[`teachers/${u}/keep`,D.serverTimestamp()])));alert("تم الإبقاء عليهم ✅")}
+ else{if(!sel.length)return alert("لم تحدد أي حساب");if(!confirm("حذف بيانات "+sel.length+" حساب نهائياً؟"))return;await purge(sel);alert("تم حذف "+sel.length+" حساب ✅")}
+ report();load()};
+</script></body></html>

@@ -1,0 +1,478 @@
+<!doctype html><html lang=ar dir=rtl><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>لوحة المعلم</title><meta name=theme-color content="#15399a"><link rel=manifest href=manifest.json><link rel=stylesheet href=style.css><script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script><style>#login .lgc,#verify .lgc{max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+#login h2,#verify h2{margin:0 0 6px;text-align:center}
+#login .lgb,#verify .lgb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;border:0;border-radius:12px;background:#f2f2f2;color:#1a1a1a;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:none}
+#login .lgb:hover{background:#e8e8e8}
+#login .lgor{display:flex;align-items:center;gap:12px;color:#777;font-size:.9rem}#login .lgor:before,#login .lgor:after{content:"";flex:1;height:1px;background:#e2e2e2}
+#emF{display:flex;flex-direction:column;gap:12px}
+#emF input{min-height:50px;padding:0 14px;border:1px solid #e2e2e2;border-radius:12px;font:inherit;font-size:1rem;background:#fff;box-sizing:border-box;width:100%}
+#emF input:focus{outline:2px solid #1a1a1a;border-color:#1a1a1a}
+#login .lgk,#verify .lgk{min-height:50px;border:0;border-radius:12px;background:#1a1a1a;color:#fff;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:none}
+#login .lgk:hover{background:#333}
+#emL{display:flex;justify-content:space-between;gap:8px}
+#login .lgl,#verify .lgl{border:0;background:none;color:#0b57d0;font:inherit;font-size:.9rem;cursor:pointer;text-decoration:underline;padding:4px;box-shadow:none}
+#login .lgn{margin:6px 0 0;font-size:.8rem;color:#777;text-align:center;line-height:1.7}</style><style>.lkl{margin:6px auto;max-width:100%;word-break:break-all;font-size:.85rem;color:#6b5fa5;user-select:all;text-align:center}.hint2{margin:4px 0 0;font-size:.85rem;color:#6b5fa5;text-align:center}</style><style>
+body.tch{background:linear-gradient(180deg,#7a45f2 0,#6a35e0 420px,#5b2bc9 100%) fixed;color:#1c1450}
+.tch header.th{background:transparent;box-shadow:none;color:#fff;padding:14px 18px;max-width:1040px;margin:0 auto}
+.tch .thl{display:flex;align-items:center;gap:10px}.tch .thl b{font-family:Lalezar,Cairo,sans-serif;font-size:1.35rem;font-weight:400}.tch .thl small{background:#ffffff26;border-radius:99px;padding:2px 10px;font-size:.8rem}
+.tch .mk{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:30px;height:30px;transform:rotate(-8deg)}.tch .mk b{border-radius:6px}.mk b:nth-child(1){background:#ff5a6e}.mk b:nth-child(2){background:#ffb020}.mk b:nth-child(3){background:#2ed3a1}.mk b:nth-child(4){background:#4aa3ff}
+.tch .thr{display:flex;align-items:center;gap:8px;font-size:.9rem}.tch .thr .g{background:#ffffff26;color:#fff;box-shadow:none;padding:7px 14px}
+.tch main{max-width:1040px}
+.tch main>section:not(#lib):not(#login):not(#verify){background:#fff;border-radius:24px;padding:18px;box-shadow:0 10px 30px #1c145033}
+.hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#ffb02e,#ff7a1a);border-radius:28px;padding:26px 28px;color:#fff;box-shadow:0 8px 0 #d85d00,0 18px 30px #1c145040}
+.hero h1{font-family:Lalezar,Cairo,sans-serif;font-weight:400;font-size:clamp(2rem,6vw,3rem);margin:2px 0 6px;line-height:1.1}.hero p{margin:0 0 16px;max-width:30em;opacity:.95;font-weight:600}.hero .kk{display:inline-block;margin-bottom:6px;background:#ffffff33;border-radius:99px;padding:3px 12px;font-weight:800;font-size:.85rem}
+.cta{background:#fff;color:#e25f00;font-size:1.1rem;padding:13px 26px;border-radius:16px;box-shadow:0 5px 0 #f0c9a0}.cta:active{box-shadow:none}
+.hq{display:flex;gap:6px;transform:rotate(8deg)}.hq b{font-family:Lalezar,sans-serif;font-weight:400;font-size:clamp(3rem,10vw,5.5rem);color:#fff;text-shadow:0 5px 0 #c24f00;line-height:1}.hq b:nth-child(2){color:#ffe14d;transform:translateY(-12px)}.hq b:nth-child(3){color:#7affd6}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 8px;border-radius:20px;color:#fff;text-decoration:none;font-weight:800;font-size:1rem;border:0;cursor:pointer;font-family:inherit}
+.tile i{font-style:normal;font-size:2rem;width:52px;height:52px;display:grid;place-items:center;background:#ffffff2e;border-radius:16px}
+.t1{background:linear-gradient(160deg,#9b7cff,#7a55ee);box-shadow:0 6px 0 #5535b8}.t2{background:linear-gradient(160deg,#2fe0a0,#13b57d);box-shadow:0 6px 0 #0b8a5e}.t3{background:linear-gradient(160deg,#ff7a5c,#f0442e);box-shadow:0 6px 0 #b82e1c}
+.tile:active{transform:translateY(4px);box-shadow:none}
+.clsbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border-radius:20px;padding:12px 16px;box-shadow:0 5px 0 #4a24b855}
+.clsbar label{font-weight:800}.clsbar select{font:inherit;padding:9px 12px;border-radius:12px;border:2px solid #d9d0f7;background:#fff;min-width:200px}.clsbar small{flex-basis:100%;color:#6b5fa5}
+.clsbar .sm{padding:8px 14px}
+.tabs2{display:flex;gap:4px;background:#ffffff26;padding:5px;border-radius:18px;margin:18px 0 14px}
+.tabs2 button{flex:1;background:transparent;color:#fff;box-shadow:none;border-radius:14px;padding:11px 8px;font-size:1rem}.tabs2 button.on{background:#fff;color:#6a35e0;box-shadow:0 3px 0 #0003}.tabs2 small{opacity:.8;font-weight:700}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.qcard{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 12px;background:#fff;border-radius:22px;padding:12px;box-shadow:0 5px 0 #4a24b855}
+.qcard .ic{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:2rem}
+.c0 .ic{background:#e6dcff}.c1 .ic{background:#cdf7e6}.c2 .ic{background:#ffe4c2}.c3 .ic{background:#cfe6ff}
+.qcard h3{margin:0;font-size:1.05rem;line-height:1.3;overflow-wrap:anywhere}.qcard small{color:#7a6fb0;font-weight:700}
+.qcard .pa{grid-column:1/-1;display:flex;align-items:center;gap:6px}.qcard .pa .sec{flex:1}
+.qcard .play{width:50px;height:50px;border-radius:50%;padding:0;font-size:1.2rem;background:linear-gradient(160deg,#ffb02e,#ff7a1a);box-shadow:0 4px 0 #d85d00}.qcard .play:active{box-shadow:none}
+.qcard .sec{background:#13b57d;box-shadow:0 4px 0 #0b8a5e;padding:9px 12px;font-size:.9rem}
+.qcard .icb{background:#f1ecff;color:#6a35e0;box-shadow:0 3px 0 #d8cdf8;padding:0;width:38px;height:38px}
+.qcard .mr{grid-column:1/-1;display:none;flex-wrap:wrap;gap:6px;padding-top:8px;border-top:2px dashed #e6dcff}.qcard.open .mr{display:flex}
+.qcard .mr .g{padding:7px 12px;font-size:.88rem}.qcard .mr .dg{color:#d11a2a}
+.addc{display:flex;align-items:center;justify-content:center;gap:8px;min-height:86px;background:#ffffff1f;border:3px dashed #ffffff88;color:#fff;border-radius:22px;box-shadow:none;font-size:1.05rem}.addc span{font-size:1.8rem}
+.rlist{display:grid;gap:10px}.rf{display:flex;background:#fff;border-radius:16px;padding:4px;gap:2px;box-shadow:0 4px 0 #4a24b855}.rf button{flex:1;background:transparent;color:#6b5fa5;box-shadow:none;padding:9px 4px;border-radius:12px}.rf button.on{background:linear-gradient(160deg,#9b7cff,#6a35e0);color:#fff;box-shadow:0 3px 0 #4a24b8}
+.rpd select{font:inherit;font-weight:700;padding:8px 14px;border-radius:99px;border:0;background:#fff;color:#1c1450;box-shadow:0 3px 0 #4a24b855}
+.rrow .go{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(160deg,#ffb02e,#ff7a1a);box-shadow:0 4px 0 #d85d00}.rrow{display:flex;align-items:center;gap:12px;background:#fff;color:#1c1450;text-align:start;border-radius:20px;padding:12px 14px;box-shadow:0 5px 0 #4a24b855}
+.rrow .ri{width:48px;height:48px;border-radius:14px;background:#e6dcff;display:grid;place-items:center;font-size:1.5rem}.rrow .rt{flex:1;display:flex;flex-direction:column}.rrow small{color:#7a6fb0}.rrow .go{color:#6a35e0}
+.empty{grid-column:1/-1;background:#fff;border-radius:24px;padding:30px 18px;text-align:center;box-shadow:0 5px 0 #4a24b855}.empty .eic{font-size:3rem}.empty h3{margin:6px 0}.empty p{color:#6b5fa5;margin:0 0 14px}.empty .cta{background:linear-gradient(160deg,#ffb02e,#ff7a1a);color:#fff;box-shadow:0 5px 0 #d85d00}
+.tch [hidden]{display:none!important}.note2{color:#e3d8ff;font-size:.85rem;text-align:center;margin:18px 0}
+.tch #stage{color:inherit}
+.bnav{display:none}
+@media(max-width:640px){#lib{padding-bottom:84px}.tch #qtb{bottom:96px}.bnav{display:flex;position:fixed;inset:auto 0 0 0;z-index:40;justify-content:space-around;align-items:flex-end;background:#fff;border-radius:26px 26px 0 0;padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px #1c145040}
+.bnav>*{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;color:#9a8fc9;box-shadow:none;border-radius:12px;padding:4px 0;font-size:.72rem;font-weight:800;text-decoration:none;font-family:inherit}.bnav>*:active{transform:none}.bnav i{font-style:normal;font-size:1.3rem}.bnav .on{color:#6a35e0}
+.bnav .fab{flex:0 0 58px;width:58px;height:58px;margin-top:-30px;border-radius:50%;background:linear-gradient(160deg,#9b7cff,#6a35e0);color:#fff;font-size:2rem;padding:0;justify-content:center;box-shadow:0 5px 0 #4a24b8,0 0 0 6px #fff}.hero{padding:20px 18px;border-radius:24px}.hq{display:none}.tiles{gap:8px}.tile{font-size:.85rem;padding:12px 4px}.tile i{width:44px;height:44px;font-size:1.6rem}.qgrid{grid-template-columns:1fr}.clsbar select{min-width:0;flex:1}.tch header.th small{display:none}}
+</style><style id=tch2>
+/* مطابقة التصميم المرجعي: خلفية بنفسجية فاتحة + ورقة بيضاء + ظلال ناعمة */
+body.tch{background:linear-gradient(180deg,#895bf2 0,#9566f8 40%,#a27bfc 100%) fixed;color:#1f2937}
+.tch header.th{color:#fff}
+.tch #lib{background:linear-gradient(180deg,#fff 0,#f8f5ff 100%);border-radius:30px 30px 0 0;padding:18px 16px 22px;margin-top:8px;box-shadow:0 -6px 30px rgba(60,20,140,.18);min-height:60vh}
+.tch .hero{background:linear-gradient(180deg,#ffcd76 0,#fea549 100%);border-radius:22px;padding:22px 24px;box-shadow:0 3px 0 #e28f2f,0 14px 22px -10px rgba(254,150,60,.6)}
+.tch .hero .kk{background:rgba(255,255,255,.28);color:#fff;font-weight:700}
+.tch .hero h1{text-shadow:0 2px 0 rgba(200,110,20,.25)}
+.tch .hero p{color:rgba(255,255,255,.95);font-weight:600}
+.tch .hq b{color:#fff;text-shadow:0 4px 0 rgba(200,110,20,.35)}.tch .hq b:nth-child(2){color:#1dcf9d;text-shadow:0 4px 0 rgba(10,110,80,.25)}.tch .hq b:nth-child(3){color:#a98bfa;text-shadow:0 4px 0 rgba(80,40,170,.25)}
+.tch .cta{background:#fff;color:#1f2937;border-radius:99px;padding:11px 26px;font-size:1rem;box-shadow:0 6px 14px -4px rgba(150,70,0,.35)}
+.tch .cta:active{box-shadow:none}
+.tch .tiles{gap:12px;margin:16px 0}
+.tch .tile{position:relative;overflow:hidden;min-height:150px;border-radius:18px;font-size:.95rem;font-weight:700;justify-content:center;gap:10px;isolation:isolate}
+.tch .tile::before{content:"";position:absolute;inset-inline-end:-26px;top:-26px;width:90px;height:90px;border-radius:50%;box-shadow:0 0 0 10px rgba(255,255,255,.08),0 0 0 22px rgba(255,255,255,.06);z-index:-1}
+.tch .tile::after{content:"";position:absolute;left:50%;bottom:-34px;width:96px;height:62px;margin-left:-48px;border-radius:50%;background:rgba(0,0,0,.14);z-index:-1}
+.tch .tile i{background:rgba(255,255,255,.26);border-radius:50%;width:56px;height:56px;font-size:1.8rem}
+.tch .t1{background:linear-gradient(180deg,#c7affd 0,#996efb 100%);box-shadow:0 2px 0 #7f55e0,0 12px 18px -10px rgba(137,91,242,.8)}
+.tch .t2{background:linear-gradient(180deg,#1de3b0 0,#1a9f68 100%);box-shadow:0 2px 0 #12794f,0 12px 18px -10px rgba(26,159,104,.8)}
+.tch .t3{background:linear-gradient(180deg,#ff883c 0,#fa4844 100%);box-shadow:0 2px 0 #c93a37,0 12px 18px -10px rgba(250,72,68,.75)}
+.tch .tile:active{transform:translateY(2px);box-shadow:none}
+.tch .clsbar{background:#fff;border:1px solid #ece6fb;border-radius:18px;box-shadow:0 8px 20px -12px rgba(137,91,242,.45)}
+.tch .clsbar select{border:1px solid #ddd3fa;border-radius:12px}
+.tch .clsbar .g{background:#f1ecff;color:#7a4df0;box-shadow:none}.tch .clsbar .dg{color:#e11d48}
+.tch .tabs2{background:#f1ecff;border-radius:16px;padding:4px;margin:16px 0 12px}
+.tch .tabs2 button{color:#7a6fb0;box-shadow:none;font-weight:700}
+.tch .tabs2 button.on{background:linear-gradient(180deg,#a07cff,#895bf2);color:#fff;box-shadow:0 5px 12px -4px rgba(137,91,242,.7)}
+.tch .qcard{background:#f6f2ff;border:1px solid #ece6fb;border-radius:18px;box-shadow:none;padding:10px 12px}
+.tch .qcard .ic{border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.tch .qcard h3{color:#1f2937;font-size:1rem}
+.tch .qcard small{color:#8b7fc2;font-weight:600}
+.tch .qcard .play{width:54px;height:38px;border-radius:14px;font-size:1rem;background:linear-gradient(180deg,#ffc15a,#fb9b2a);box-shadow:0 3px 0 #d9791a,0 8px 14px -6px rgba(251,155,42,.7)}
+.tch .qcard .play:active{box-shadow:none;transform:translateY(2px)}
+.tch .qcard .sec{background:linear-gradient(180deg,#1de3b0,#1a9f68);box-shadow:0 3px 0 #12794f;border-radius:12px;font-weight:700}
+.tch .qcard .icb{background:#fff;color:#7a4df0;box-shadow:0 2px 0 #e3dafb,0 0 0 1px #ece6fb;border-radius:12px}
+.tch .qcard .mr{border-top:1px dashed #d9cffa}.tch .qcard .mr .g{background:#fff;color:#6b4de0;box-shadow:0 0 0 1px #e3dafb}.tch .qcard .mr .dg{color:#e11d48}
+.tch .addc{background:#f6f2ff;border:2px dashed #c9b8fb;color:#7a4df0;border-radius:18px}
+.tch .rf{background:#f1ecff;box-shadow:none;border-radius:16px}.tch .rf button{color:#7a6fb0;font-weight:700}.tch .rf button.on{background:linear-gradient(180deg,#a07cff,#895bf2);color:#fff;box-shadow:0 5px 12px -4px rgba(137,91,242,.7)}
+.tch .rpd select{background:#fff;color:#1f2937;box-shadow:0 0 0 1px #ddd3fa}
+.tch .rrow{background:#f6f2ff;border:1px solid #ece6fb;box-shadow:none;border-radius:18px;color:#1f2937}
+.tch .rrow .ri{background:#fff}.tch .rrow small{color:#8b7fc2}
+.tch .rrow .go{width:54px;height:38px;border-radius:14px;color:#fff;background:linear-gradient(180deg,#ffc15a,#fb9b2a);box-shadow:0 3px 0 #d9791a,0 8px 14px -6px rgba(251,155,42,.7)}
+.tch .empty{background:#f6f2ff;box-shadow:none;border:1px solid #ece6fb;border-radius:20px}.tch .empty .cta{background:linear-gradient(180deg,#ffc15a,#fb9b2a);color:#fff;box-shadow:0 3px 0 #d9791a}
+.tch .note2{color:#8b7fc2}
+.tch main>section:not(#lib):not(#login):not(#verify){box-shadow:0 14px 34px -14px rgba(40,10,110,.5);border-radius:24px}
+@media(max-width:640px){.tch #lib{margin:6px -14px 0;border-radius:26px 26px 0 0;padding:16px 14px 90px}.tch .tile{min-height:132px}.tch .bnav{box-shadow:0 -8px 26px rgba(60,20,140,.2)}.tch .bnav .fab{background:linear-gradient(180deg,#a98bfa,#895bf2);box-shadow:0 8px 16px -4px rgba(137,91,242,.8),0 0 0 6px #fff}.tch .hero{padding:18px}}
+</style><style id=tch3>
+.em{font-style:normal;margin-inline-end:5px}
+.tch .tile i .em,.tch .bnav i .em,.tch .fab .em,.tch .qcard .play .em,.tch .qcard .icb .em,.tch .qcard .ic .em,.tch .rrow .ri .em,.tch .rrow .go .em,.tch .eic .em,.tch .addc .em{margin:0}
+.tch .qcard .play,.tch .rrow .go,.tch .qcard .icb{display:grid;place-items:center}
+.tch .tile i .em{font-size:2rem}.tch .qcard .ic .em{font-size:2rem}.tch .eic{font-size:3rem;margin-bottom:4px}
+.tch .addc .em{font-size:1.8rem;margin-inline-end:8px}.tch .fab .em{font-size:2rem;line-height:1}
+.tch .bnav i{font-size:1.3rem;display:block}.tch .bnav i .em{font-size:1.3rem}
+.tch .qcard .play .em{font-size:1rem}.tch .qcard .icb .em{font-size:1.15rem}
+.tch .rf button small{margin-inline-start:5px;background:#ffb02e;color:#fff;border-radius:99px;padding:0 7px;font-size:.7rem}.tch .rf button.on small{background:#fff;color:#895bf2}
+.tch .rrow .chip{display:inline-block;align-self:flex-start;margin-top:3px;background:#fff1da;color:#c2640a;border-radius:99px;padding:1px 10px;font-size:.78rem;font-weight:800}.tch .rrow .chip.dn{background:#dff7ec;color:#0f7a4f}
+.tch .rf button{padding:9px 2px;font-size:.92rem}
+.tch .cm{display:flex;gap:4px;background:#f1ecff;border-radius:14px;padding:4px;flex:1 1 100%}.tch .cm button{flex:1;background:transparent;color:#7a6fb0;box-shadow:none;padding:9px 6px;font-size:.95rem;font-weight:700}.tch .cm button.on{background:linear-gradient(180deg,#a07cff,#895bf2);color:#fff;box-shadow:0 5px 12px -4px rgba(137,91,242,.7)}
+.tch .clsw{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1 1 100%}.tch .clsw[hidden]{display:none}.tch .clsbar #mdh{margin-top:2px}
+.gcw{display:flex;gap:6px;padding:0!important;background:none!important;box-shadow:none!important}.gcw>button{flex:1}.gcw>.gpv{flex:0 0 74px;background:#fff!important;color:#6a35e0!important;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.3rem;padding:6px 4px;box-shadow:0 4px 0 #cfc4f5!important}.gcw>.gpv small{font-size:.7rem;font-weight:700;color:#6a35e0}
+</style><link rel=stylesheet href=skin.css><script src=skin.js defer></script></head><body class=tch>
+<header class=th><div class=thl><i class=mk aria-hidden=true><b></b><b></b><b></b><b></b></i><b>ساحة الألعاب التعليمية</b><small>لوحة المعلم</small></div><span class=thr><span id=me></span> <button id=out class=g>خروج</button></span></header>
+<main>
+<section id=cfg hidden class=card><h2>⚙️ أكمل إعداد Firebase</h2><p>افتح <code>firebase-config.js</code> وضع إعدادات مشروعك (التفاصيل في README).</p></section>
+<section id=verify hidden class="card c"><div class=lgc><h2>📧 تأكيد البريد الإلكتروني</h2><p style="text-align:center;line-height:1.9">أرسلنا رابط تأكيد إلى <b id=vm dir=ltr></b><br>افتح بريدك (وتفقّد الرسائل غير المرغوبة) واضغط على الرابط، ثم ارجع واضغط الزر أدناه.</p><button id=vDone class=lgk type=button>✓ أكّدتُ بريدي</button><button id=vSend class=lgb type=button>إعادة إرسال الرابط</button><button id=vOut class=lgl type=button>استخدام حساب آخر</button></div></section>
+<section id=login hidden class="card c"><div class=lgc><h2>أهلاً بك يا معلم</h2><button id=in class=lgb type=button><svg width=20 height=20 viewBox="0 0 48 48" aria-hidden=true><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.4 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3.1-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>المتابعة باستخدام Google</span></button><div class=lgor><span>أو</span></div><form id=emF autocomplete=on><input id=emE type=email placeholder="أدخل بريدك الإلكتروني" required autocomplete=email dir=ltr><input id=emP type=password placeholder="كلمة المرور (6 أحرف على الأقل)" minlength=6 autocomplete=current-password dir=ltr hidden><button type=submit id=emGo class=lgk>المتابعة بالبريد الإلكتروني</button><div id=emL hidden><button type=button id=emNew class=lgl>إنشاء حساب جديد</button><button type=button id=emRst class=lgl>نسيت كلمة المرور؟</button></div></form><p class=lgn>⚠️ الحساب غير المستخدم لمدة سنة كاملة تُحذف بياناته (الاختبارات والتقارير) بعد موافقة المشرف. أي دخول يجدّد المدة.</p></div></section>
+<section id=lib hidden>
+<div class=hero><div class=hx><span class=kk>جاهز للحصة؟</span><h1 id=hi>أهلاً بك</h1><p>أنشئ اختباراً أو افتح أحد اختباراتك، ثم اضغط ابدأ وشارك الرمز مع طلابك.</p><button id=new class=cta type=button><span data-ic=plus></span>اختبار جديد</button></div><div class=hq aria-hidden=true><b>؟</b><b>؟</b><b>!</b></div></div>
+<div class=tiles><button id=tNew class="tile t1" type=button><i data-ic=quizNew></i><span>اختبار جديد</span></button><a class="tile t2" href="games.html"><i data-ic=gamepad></i><span>جرّب الألعاب</span></a><button id=tRep class="tile t3" type=button><i data-ic=chart></i><span>التقارير</span></button></div>
+<div class=clsbar><div class=cm role=group aria-label="طريقة دخول الطلاب"><button id=mdN type=button>🙂 بدون رقم أكاديمي</button><button id=mdY type=button>🔢 برقم أكاديمي</button></div><div id=clsw class=clsw hidden><label for=cls><span data-ic=users></span>الصف</label><select id=cls><option value="">بدون (الطلاب يكتبون أسماءهم)</option></select><button id=clsn class="g sm" type=button><span data-ic=plus></span>صف جديد</button><button id=clsx class="g sm" type=button><span data-ic=upload></span>استيراد Excel</button><button id=clsv class="g sm" type=button><span data-ic=eye></span>الطلاب</button><button id=clsd class="g sm dg" type=button hidden><span data-ic=trash></span>حذف</button></div><small id=mdh></small><input type=file id=clsf accept=".xlsx,.xls,.csv,.tsv,.txt" hidden></div>
+<div class=tabs2 role=tablist><button id=tbQ class=on type=button role=tab aria-selected=true><span data-ic=book></span>اختباراتي <small id=qc></small></button><button id=tbR type=button role=tab aria-selected=false><span data-ic=chart></span>التقارير <small id=sR></small></button></div>
+<div id=list class=qgrid></div><div id=reps class=rlist hidden></div>
+<nav class=bnav><button data-n=q class=on type=button><i data-ic=home></i>اختباراتي</button><button data-n=r type=button><i data-ic=chart></i>التقارير</button><button data-n=new class=fab type=button aria-label="اختبار جديد"><span data-ic=plus></span></button><a href="games.html"><i data-ic=gamepad></i>ألعاب</a><button data-n=out type=button><i data-ic=logout></i>خروج</button></nav><p class=note2>⚠️ الحساب غير المستخدم لمدة سنة كاملة تُحذف بياناته (الاختبارات والتقارير) بعد موافقة المشرف. أي دخول يجدّد المدة.</p>
+</section>
+<section id=edit hidden><input id=title maxlength=100 placeholder="عنوان الاختبار"><small id=tl>حد أقصى 100 حرف</small><div class=row><small id=qsum></small><span><button id=qimp class="g sm">⬆ استيراد</button> <button id=qpst class="g sm">📋 لصق</button> <button id=qexp class="g sm">⬇ CSV</button></span></div><small class=hint>💡 انسخ أسئلتك ثم اضغط <b>Ctrl+V</b> هنا مباشرة للصقها، أو استخدم زر 📋 لصق لمعرفة الصيغ المقبولة.</small><div class=row><input id=qsrch type=search placeholder="🔍 بحث في الأسئلة" style="flex:1;min-width:150px"><label><input type=checkbox id=qselall style="width:auto"> تحديد الكل</label><button id=qdelsel class="g sm dg" hidden>🗑 حذف المحدد (<span id=qsn>0</span>)</button></div><input type=file id=qimpf accept=".csv,.tsv,.txt,.xlsx,.xls" hidden><input type=file id=qimgf accept="image/*" hidden><div id=qs></div><div class=row><button id=addq class=g>＋ سؤال</button><button id=save>💾 حفظ</button><button id=cancel class=g>رجوع</button></div></section>
+<section id=prev hidden><div class=row><h2 id=pt></h2><button id=pback class=g>رجوع</button></div><div id=pq></div></section>
+<section id=rep hidden><div class=row><h2 id=rt></h2><span class=nopr><button id=csv>⬇ Excel</button> <button id=rpr class=g>🖨 PDF</button> <button id=rcm class=g>⚖ مقارنة</button> <button id=rrv class=g>🎯 اختبار مراجعة</button> <button id=rback class=g>رجوع</button></span></div><div id=rb></div></section>
+<section id=gsel hidden><div class=row><h2 id=gt></h2><button id=gback class=g>رجوع</button></div><div id=gl class=opts></div></section>
+<section id=host hidden><div id=stage></div></section>
+</main>
+<script type=module>
+import{auth,A,D,R,configured}from"./firebase-config.js";
+import{parseAny,rows2items,fill,check,toCards,AI_PROMPT,TEMPLATE_ROWS,LIM}from"./qparse.js";
+import{TL,tlOf,ptsOf,maskOf,isOk,award,dist,ansText,okText,kindName,lite,toImg,imgFromClip,fx,sfx,music,toolbar,badName,imgTag,nrm,AR}from"./qlib.js";
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const V=n=>document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!=n);
+const COL=["#e21b3c","#1368ce","#d89e00","#26890c"],SH=["▲","◆","●","■"];let MAXQ=35,lastNp=-1;
+let CLS={},U,Q={},RP={},RV=null,MD="q",cur=null,pin,P={},state,qi,z,tm,stopP,qr,url,first=true;
+if(!configured)V("cfg");else A.onAuthStateChanged(auth,u=>{
+ if(u&&!u.isAnonymous&&u.providerData.some(p=>p.providerId=="password")&&!u.emailVerified){first=true;$("#vm").textContent=u.email||"";V("verify");return}
+ if(u&&!u.isAnonymous){U=u;$("#me").textContent=u.displayName||u.email;
+  D.onValue(R("quizzes/"+u.uid),s=>{Q=s.val()||{};list()});D.onValue(R("classes/"+u.uid),s=>{CLS=s.val()||{};clsDraw()});D.onValue(R("slots"),s=>{const v=s.val();MAXQ=v?Object.keys(v).length:35;list()});const dy=new Date().toISOString().slice(0,10);D.update(R("/"),{[`teachers/${u.uid}/n`]:u.displayName||u.email||"",[`teachers/${u.uid}/e`]:u.email||"",[`teachers/${u.uid}/t`]:D.serverTimestamp(),[`logins/${dy}/${u.uid}`]:true}).catch(()=>{});D.get(R(`teachers/${u.uid}/c`)).then(x=>x.exists()||D.set(R(`teachers/${u.uid}/c`),D.serverTimestamp())).catch(()=>{});D.onValue(R("reports/"+u.uid),s=>{RP=s.val()||{};reps()});
+  if(first){first=false;V("lib");sharedImport()}}else{first=true;V("login")}});
+const AE={"auth/invalid-credential":"البريد أو كلمة المرور غير صحيحة","auth/wrong-password":"كلمة المرور غير صحيحة","auth/user-not-found":"لا يوجد حساب بهذا البريد","auth/email-already-in-use":"هذا البريد مسجّل مسبقاً، استخدم «دخول»","auth/weak-password":"كلمة المرور ضعيفة (6 أحرف على الأقل)","auth/invalid-email":"صيغة البريد غير صحيحة","auth/too-many-requests":"محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة","auth/operation-not-allowed":"طريقة الدخول هذه غير مفعّلة في Firebase بعد","auth/unauthorized-domain":"أضف نطاق الموقع في Authentication ← Settings ← Authorized domains","auth/popup-closed-by-user":"","auth/cancelled-popup-request":""},aerr=e=>{const m=AE[e.code];if(m!=="")alert(m||e.message)};
+$("#in").onclick=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(aerr);
+$("#emF").onsubmit=e=>{e.preventDefault();const m=$("#emE").value.trim(),pw=$("#emP");if(pw.hidden){pw.hidden=false;$("#emL").hidden=false;$("#emGo").textContent="دخول";pw.required=true;pw.focus();return}A.signInWithEmailAndPassword(auth,m,pw.value).catch(aerr)};
+$("#emNew").onclick=()=>{const m=$("#emE").value.trim(),p=$("#emP").value;if(!m||p.length<6)return alert("اكتب البريد وكلمة مرور من 6 أحرف على الأقل ثم اضغط «إنشاء حساب جديد»");A.createUserWithEmailAndPassword(auth,m,p).then(c=>A.sendEmailVerification(c.user)).catch(aerr)};
+$("#vSend").onclick=()=>A.sendEmailVerification(auth.currentUser).then(()=>alert("أُعيد إرسال الرابط، تفقّد بريدك")).catch(aerr);
+$("#vDone").onclick=async()=>{try{await auth.currentUser.reload();if(auth.currentUser.emailVerified){await auth.currentUser.getIdToken(true);location.reload()}else alert("لم يُؤكَّد البريد بعد. اضغط على الرابط في رسالتك أولاً.")}catch(e){aerr(e)}};
+$("#vOut").onclick=()=>A.signOut(auth);
+$("#emRst").onclick=()=>{const m=$("#emE").value.trim();if(!m)return alert("اكتب بريدك في الخانة أولاً ثم اضغط «نسيت كلمة المرور؟»");A.sendPasswordResetEmail(auth,m).then(()=>alert("أُرسل رابط تغيير كلمة المرور إلى بريدك (راجع الرسائل غير المرغوبة أيضاً)")).catch(aerr)};
+$("#out").onclick=()=>A.signOut(auth);
+const slot=()=>{for(let i=0;i<MAXQ;i++)if(!Q["s"+i])return"s"+i};
+/*ICONS*/const IE={plus:"＋",play:"▶",pen:"✏️",dots:"⋯",quizNew:"📝",gamepad:"🎮",chart:"📊",home:"🏠",logout:"🚪",users:"👥",upload:"📥",eye:"👁",copy:"⧉",link:"🔗",download:"⬇",trash:"🗑",memory:"🧠",hw:"📝",book:"📚",rocket:"🚀"};
+const ic=n=>`<span class=em>${IE[n]??n}</span>`,ICN=["📘","🧪","🌍","🧮","🔤","🎯","🧠","🏆"];
+document.querySelectorAll("[data-ic]").forEach(e=>e.insertAdjacentHTML("afterbegin",ic(e.dataset.ic)));
+const hh=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
+const list=()=>{const e=Object.entries(Q);$("#qc").textContent=e.length+" / "+MAXQ;
+ const nm=(U&&(U.displayName||U.email)||"").split(" ").filter(w=>w.length>2&&!/\.$/.test(w))[0]||"";$("#hi").textContent=nm?"أهلاً "+nm+" 👋":"أهلاً بك 👋";
+ $("#list").innerHTML=e.length?e.map(([id,x])=>{const h=hh(x.title+id);return`<article class="qcard c${h%4}"><span class=ic>${ic(ICN[h%8],30)}</span><div class=cb><h3>${esc(x.title)}</h3><small>${x.qs.length} سؤال${x.qs.some(q=>q.img)?" · 🖼":""}</small></div><button data-a=h data-i=${id} class=play title="ابدأ اختباراً مباشراً" aria-label="ابدأ">${ic("play",20)}</button><div class=pa><button data-a=g data-i=${id} class=sec title="العب بقوالب الألعاب">${ic("gamepad",18)}ألعاب</button><button data-a=e data-i=${id} class=icb title="تعديل" aria-label="تعديل">${ic("pen",18)}</button><button data-a=more data-i=${id} class=icb title="المزيد" aria-label="المزيد">${ic("dots",20)}</button></div><div class=mr><button data-a=m data-i=${id} class=g>${ic("memory",16)}ذاكرة</button><button data-a=w data-i=${id} class=g>${ic("hw",16)}واجب</button><button data-a=p data-i=${id} class=g>${ic("eye",16)}معاينة</button><button data-a=c data-i=${id} class=g>${ic("copy",16)}نسخ</button><button data-a=sh data-i=${id} class=g>${ic("link",16)}مشاركة</button><button data-a=x data-i=${id} class=g>${ic("download",16)}CSV</button><button data-a=d data-i=${id} class="g dg">${ic("trash",16)}حذف</button></div></article>`}).join("")+`<button class=addc id=addc type=button>${ic("plus",26)}اختبار جديد</button>`:`<div class=empty><div class=eic>${ic("quizNew",44)}</div><h3>لا توجد اختبارات بعد</h3><p>أنشئ أول اختبار، أو الصق أسئلتك من Word أو Excel.</p><button id=addc2 type=button class=cta>${ic("plus",18)}أنشئ أول اختبار</button></div>`};
+$("#list").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id=="addc"||b.id=="addc2"){$("#new").click();return}const i=b.dataset.i,a=b.dataset.a;
+ if(a=="more"){b.closest(".qcard").classList.toggle("open");return}if(a=="p")prev(i);else if(a=="e")edit(i);else if(a=="h")hostQ(i);else if(a=="m"){if(Q[i].qs.filter(q=>ptsOf(q)>0).length<2)return alert("لعبة الذاكرة تحتاج سؤالين على الأقل");memAsk().then(o=>{if(!o)return;GOPT=o;DGX="";hostQ(i,"game",6)})}else if(a=="g")pickGame(i);else if(a=="w")pickGame(i,1);else if(a=="c")copyQ(i);else if(a=="sh")shareQ(i);else if(a=="x")expQ(i);else if(confirm("حذف الاختبار؟"))D.remove(R(`quizzes/${U.uid}/${i}`))};
+// ---- قوائم الصفوف
+const clsDraw=()=>{const sel=$("#cls"),v=sel.value,e=Object.entries(CLS);sel.innerHTML='<option value="">بدون (الطلاب يكتبون أسماءهم)</option>'+e.map(([id,c])=>`<option value="${id}">${esc(c.n)} (${(c.l||[]).length})${c.s&&c.s.some(Boolean)?" 🔢":""}</option>`).join("");sel.value=CLS[v]?v:(LSG("qa_cls")&&CLS[LSG("qa_cls")]?LSG("qa_cls"):"");$("#clsd").hidden=!sel.value};
+const LSG=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+$("#cls").onchange=e=>{try{localStorage.setItem("qa_cls",e.target.value)}catch(x){}$("#clsd").hidden=!e.target.value};
+const setMode=m=>{try{localStorage.setItem("qa_mode",m?"1":"0")}catch(x){}$("#mdY").classList.toggle("on",m);$("#mdN").classList.toggle("on",!m);$("#clsw").hidden=!m;$("#mdh").textContent=m?"ارفع ملف Excel بصفوف المدرسة أو اختر صفاً، فيكتب الطالب اسمه أو رقمه الأكاديمي وتتطابق التقارير مع أسماء طلابك.":"يكتب الطلاب أسماءهم بحرية بدون قائمة أو رقم أكاديمي."};$("#mdN").onclick=()=>setMode(0);$("#mdY").onclick=()=>setMode(1);setMode(LSG("qa_mode")=="1");
+$("#clsn").onclick=()=>{if(Object.keys(CLS).length>=30)return alert("الحد الأقصى 30 صفاً");
+ const d=dlg(`<h3>👥 صف جديد</h3><input id=cn maxlength=40 placeholder="اسم الصف (مثال: ٥/أ)"><textarea id=cl rows=9 style="width:100%" placeholder="اكتب اسماء الطلاب، اسم في كل سطر، أو الصقها من Excel"></textarea><small id=cc></small><div><button type=button id=cs>حفظ</button> <button type=button class=g id=cx>إلغاء</button></div>`),t=d.querySelector("#cl"),parse=()=>[...new Set(t.value.split(/[\n\t,،;؛]+/).map(x=>x.replace(/\s+/g," ").trim().slice(0,20)).filter(Boolean))].slice(0,200);
+ t.oninput=()=>d.querySelector("#cc").textContent=parse().length+" اسماً (الحد 200)";d.querySelector("#cx").onclick=()=>d.remove();
+ d.querySelector("#cs").onclick=async()=>{const n=d.querySelector("#cn").value.trim(),l=parse();if(!n||!l.length)return alert("اكتب اسم الصف واسماً واحداً على الأقل");const id="c"+Date.now().toString(36);await D.set(R(`classes/${U.uid}/${id}`),{n,l});try{localStorage.setItem("qa_cls",id)}catch(e){}d.remove();snack("✓ حُفظ الصف")}};
+const dig=s=>String(s??"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).trim();
+const NORMR=r=>r.map(c=>String(c??"").replace(/\s+/g," ").trim()),isId=x=>/رقم|اكاديمي|أكاديمي|^id$|number|^no\b/i.test(x),isNm=x=>/اسم|name/i.test(x),isCl=x=>/صف|فصل|class|شعبة|section/i.test(x);
+const guessCols=rows=>{const h=rows[0]||[];let ci=-1,ii=-1,ni=-1;const hdr=h.some(x=>isId(x)||isNm(x)||isCl(x));
+ if(hdr)h.forEach((x,k)=>{if(ii<0&&isId(x))ii=k;else if(ni<0&&isNm(x))ni=k;else if(ci<0&&isCl(x))ci=k});
+ else{const w=Math.max(0,...rows.map(r=>r.length)),ks=[...Array(w).keys()];ii=ks.find(k=>rows.every(r=>!r[k]||/^[\d٠-٩۰-۹]+$/.test(r[k])))??-1;const tx=ks.filter(k=>k!=ii);if(tx.length>1){ci=tx[0];ni=tx[1]}else ni=tx[0]??-1}
+ return{hdr,ci,ii,ni}};
+const buildCls=(rows,o,dflt)=>{if(o.ni<0)return[];const m={};(o.hdr?rows.slice(1):rows).forEach(r=>{const n=(r[o.ni]||"").slice(0,30),id=o.ii>=0?dig(r[o.ii]).slice(0,20):"",c=(o.ci>=0&&r[o.ci]?r[o.ci]:dflt).slice(0,40);if(!n)return;(m[c]=m[c]||[]).push([id,n])});
+ return Object.entries(m).map(([n,l])=>{const seen=new Set;return{n,s:l.filter(([id])=>!id||!seen.has(id)&&seen.add(id))}})};
+$("#clsx").onclick=()=>{const d=dlg(`<h3>📥 استيراد صفوف المدرسة من Excel</h3><div id=dz tabindex=0 style="border:2px dashed #b9a4f8;border-radius:18px;padding:26px 12px;text-align:center;background:#f6f2ff;cursor:pointer"><div style="font-size:2.4rem">📂</div><b>اضغط لاختيار ملف Excel</b><br><small>أو اسحب الملف وأفلته هنا · xlsx / xls / csv</small></div><p><small>الأعمدة المتوقعة: <b>الصف</b> · <b>الرقم الأكاديمي</b> · <b>اسم الطالب</b>. بعد اختيار الملف تستطيع تغيير الأعمدة واختيار الصفوف التي تريد رفعها.</small></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type=button class=g id=ctp>⬇ نموذج</button><button type=button class=g id=cx2>إلغاء</button></div>`);
+ const z=d.querySelector("#dz");d.querySelector("#cx2").onclick=()=>d.remove();z.onclick=()=>$("#clsf").click();z.onkeydown=e=>{if(e.key=="Enter"||e.key==" ")z.click()};
+ z.ondragover=e=>{e.preventDefault();z.style.background="#e9e0ff"};z.ondragleave=()=>z.style.background="#f6f2ff";z.ondrop=e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f){d.remove();readRoster(f)}};
+ d.querySelector("#ctp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿الصف,الرقم الأكاديمي,اسم الطالب\n٥/أ,1001,أحمد محمد\n٥/أ,1002,سارة علي\n٥/ب,2001,خالد حسن\n"],{type:"text/csv"}));a.download="نموذج-الطلاب.csv";a.click()}};
+$("#clsf").onchange=e=>{const f=e.target.files[0];e.target.value="";document.querySelectorAll(".qdlg").forEach(x=>{if(x.querySelector("#dz"))x.remove()});if(f)readRoster(f)};
+async function readRoster(f){const ext=(f.name.split(".").pop()||"").toLowerCase(),base=f.name.replace(/\.[^.]+$/,"");let sheets=null,wb=null,rows;
+ try{if(ext=="xlsx"||ext=="xls"){snack("⏳ جاري قراءة الملف…");await loadX();wb=XLSX.read(await f.arrayBuffer());sheets=wb.SheetNames;rows=XLSX.utils.sheet_to_json(wb.Sheets[sheets[0]],{header:1,defval:""})}else rows=(await f.text()).replace(/^﻿/,"").split(/\r?\n/).map(l=>l.split(/\t|,|;|،/))}catch(err){return alert("تعذّر قراءة الملف")}
+ let R0=rows.map(NORMR).filter(r=>r.some(Boolean)),o,off=new Set;if(!R0.length)return alert("الملف فارغ");o=guessCols(R0);
+ const d=dlg(`<h3>📥 ${esc(f.name)}</h3><div id=ixs></div><label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type=checkbox id=ixh style="width:auto"> الصف الأول عناوين الأعمدة</label><div id=ixg style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px"></div><div id=ixv style="margin:10px 0"></div><div id=ixw></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type=button id=ixok>استيراد</button><button type=button class=g id=ixno>إلغاء</button></div>`);
+ const $d=s=>d.querySelector(s),w=()=>Math.max(1,...R0.map(r=>r.length)),cn=k=>(o.hdr&&R0[0][k]?R0[0][k]:"")||"عمود "+(k+1),opt=(v,none)=>`<option value=-1>${none}</option>`+[...Array(w()).keys()].map(k=>`<option value=${k} ${k==v?"selected":""}>${esc(cn(k)).slice(0,30)}</option>`).join("");
+ const room=()=>30-Object.keys(CLS).length;
+ const draw=(full)=>{if(full){$d("#ixh").checked=o.hdr;$d("#ixg").innerHTML=`<label>عمود الصف<select id=sc>${opt(o.ci,"— بدون (اسم الملف) —")}</select></label><label>عمود الرقم الأكاديمي<select id=si>${opt(o.ii,"— بدون —")}</select></label><label>عمود الاسم<select id=sn>${opt(o.ni,"— اختر —")}</select></label>`;
+   ["sc","si","sn"].forEach(id=>$d("#"+id).onchange=()=>{o.ci=+$d("#sc").value;o.ii=+$d("#si").value;o.ni=+$d("#sn").value;draw()})}
+  const cs=buildCls(R0,o,base),sel=cs.filter(c=>!off.has(c.n)),tot=sel.reduce((a,c)=>a+c.s.length,0);
+  $d("#ixv").innerHTML=o.ni<0?"<p class=warn>اختر عمود الاسم لعرض الطلاب</p>":`<label class=lb style="font-weight:800"><span><input type=checkbox id=ixa style="width:auto" ${off.size?"":"checked"}> تحديد كل الصفوف (${cs.length})</span><span>${tot} طالباً</span></label><div style="max-height:34vh;overflow:auto">${cs.map(c=>`<label class=lb><span><input type=checkbox data-k="${esc(c.n)}" style="width:auto" ${off.has(c.n)?"":"checked"}> <b>${esc(c.n)}</b></span><span>${c.s.length} طالباً${c.s.some(x=>x[0])?"":" · بلا أرقام"}</span></label>`).join("")}</div><small style="color:#6b5fa5">مثال: ${esc(((cs[0]||{s:[]}).s[0]||["",""]).join(" — "))}</small>`;
+  const a=$d("#ixa");if(a)a.onchange=()=>{off.clear();if(!a.checked)cs.forEach(c=>off.add(c.n));draw()};
+  $d("#ixv").querySelectorAll("[data-k]").forEach(x=>x.onchange=()=>{x.checked?off.delete(x.dataset.k):off.add(x.dataset.k);draw()});
+  $d("#ixw").innerHTML=sel.length>room()?`<p class=warn>الحد الأقصى 30 صفاً؛ سيُستورد أول ${Math.max(room(),0)} فقط.</p>`:"";
+  const ok=$d("#ixok");ok.disabled=!sel.length||o.ni<0;ok.textContent=sel.length?`استيراد ${sel.length} صف · ${tot} طالباً`:"اختر صفاً واحداً على الأقل";ok._sel=sel};
+ if(sheets&&sheets.length>1){$d("#ixs").innerHTML=`<label>الورقة<select id=sh>${sheets.map((s,i)=>`<option value=${i}>${esc(s)}</option>`).join("")}</select></label>`;$d("#sh").onchange=()=>{const r=XLSX.utils.sheet_to_json(wb.Sheets[sheets[+$d("#sh").value]],{header:1,defval:""}).map(NORMR).filter(x=>x.some(Boolean));if(!r.length)return alert("هذه الورقة فارغة");R0=r;o=guessCols(R0);off.clear();draw(true)}}
+ $d("#ixh").onchange=()=>{o.hdr=$d("#ixh").checked;draw(true)};draw(true);$d("#ixno").onclick=()=>d.remove();
+ $d("#ixok").onclick=async()=>{const sel=$d("#ixok")._sel.slice(0,Math.max(room(),0));let last="";for(const c of sel){const s=c.s.slice(0,200),id="c"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);await D.set(R(`classes/${U.uid}/${id}`),{n:c.n,l:s.map(x=>x[1]),s:s.map(x=>x[0])});last=id}if(last)try{localStorage.setItem("qa_cls",last)}catch(e){}d.remove();snack("✓ تم استيراد "+sel.length+" صف")}}
+$("#clsv").onclick=()=>{const c=CLS[$("#cls").value];if(!c)return alert("اختر صفاً من القائمة أولاً");const s=c.s||[];dlg(`<h3>👥 ${esc(c.n)} · ${(c.l||[]).length} طالباً</h3><div style="max-height:55vh;overflow:auto"><table style="width:100%;border-collapse:collapse"><tr><th>#</th><th>الرقم الأكاديمي</th><th>الاسم</th></tr>${(c.l||[]).map((n,i)=>`<tr style="border-top:1px solid #eee"><td>${i+1}</td><td dir=ltr style="text-align:center">${esc(s[i]||"—")}</td><td>${esc(n)}</td></tr>`).join("")}</table></div><div style="margin-top:10px"><button type=button class=g onclick="this.closest('.qdlg').remove()">إغلاق</button></div>`)};
+$("#clsd").onclick=()=>{const id=$("#cls").value;if(id&&confirm("حذف هذا الصف؟"))D.remove(R(`classes/${U.uid}/${id}`))};
+// ---- مشاركة اختبار برابط واستيراده
+async function shareQ(id){const x=Q[id];let code=x.sh;try{if(!code){code=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>"abcdefghjkmnpqrstuvwxyz23456789"[b%31]).join("")}
+ await D.set(R("shared/"+code),{t:x.title,qs:x.qs,by:U.uid,d:Date.now()});if(!x.sh)await D.update(R(`quizzes/${U.uid}/${id}`),{sh:code})}catch(e){return alert("تعذّرت المشاركة: "+e.message)}
+ const u=location.origin+location.pathname+"?import="+code;await copyTxt(u);const d=dlg(`<h3>🔗 رابط المشاركة</h3><p>نُسخ الرابط. أي معلم يفتحه بعد تسجيل الدخول يحصل على <b>نسخة مستقلة</b> من الاختبار، ولا يستطيع تعديل نسختك.</p><input dir=ltr readonly value="${esc(u)}" onclick="this.select()"><p><small>يتحدّث الرابط تلقائياً عند حفظك تعديلاً على الاختبار. للإيقاف احذف الاختبار ثم أعد إنشاءه.</small></p>${shareHtml(u,x.title)}<div><button type=button class=g id=cx>إغلاق</button></div>`);d.querySelector("#cx").onclick=()=>d.remove();d.onclick=e=>{if(e.target===d)d.remove();const c=e.target.closest("[data-cp]");if(c)copyTxt(c.dataset.cp).then(()=>flash(c,"✔ نُسخ"))}}
+async function sharedImport(){const code=new URLSearchParams(location.search).get("import");if(!code||!/^[a-z0-9]{6,12}$/.test(code))return;history.replaceState(null,"",location.pathname);
+ try{const v=(await D.get(R("shared/"+code))).val();if(!v||!v.qs)return alert("الرابط غير صالح أو أُلغي");Q=(await D.get(R("quizzes/"+U.uid))).val()||{};const sl=(await D.get(R("slots"))).val();if(sl)MAXQ=Object.keys(sl).length;const f=slot();if(!f)return alert("وصلت للحد الأقصى ("+MAXQ+" لعبة). احذف اختباراً ثم افتح الرابط مجدداً.");
+  if(await ask('إضافة نسخة من الاختبار «'+v.t+'» ('+v.qs.length+' سؤال) إلى اختباراتك؟',{ok:"إضافة",no:"إلغاء"})===true){await D.set(R(`quizzes/${U.uid}/${f}`),{title:String(v.t).slice(0,100),qs:v.qs});snack("✓ أُضيف الاختبار إلى اختباراتك")}}catch(e){alert("تعذّر فتح الرابط")}}
+// ---- المحرر
+let QN=0;
+const hue=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))%360;return h};
+function snack(msg,fn){let e=$("#snk");if(!e){e=document.createElement("div");e.id="snk";e.innerHTML="<span></span><button type=button>↩ تراجع</button>";document.body.appendChild(e);e.querySelector("button").onclick=()=>{if(e._f)e._f();e._f=null;e.classList.remove("on")}}e.firstChild.textContent=msg;e._f=fn;e.querySelector("button").hidden=!fn;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>{e.classList.remove("on");e._f=null},7000)}
+const ask=(msg,o={})=>new Promise(r=>{const d=document.createElement("div");d.className="qdlg";d.innerHTML=`<div class="qbox"><p>${esc(msg)}</p>${o.ta?'<textarea id=qdt rows=7 style="width:100%"></textarea>':''}<div><button type=button class=g data-v=1>${o.ok||"موافق"}</button> <button type=button class=g data-v=0>${o.no||"إلغاء"}</button></div></div>`;document.body.appendChild(d);const t=d.querySelector("#qdt"),end=v=>{d.remove();r(v)};if(t)t.focus();d.onclick=e=>{const b=e.target.closest("button");if(b)end(b.dataset.v=="1"?(t?(t.value.trim()||null):true):false);else if(e.target===d)end(null)}});
+const cards=()=>[...document.querySelectorAll("[data-q]")];
+const TY=[["s","اختيار واحد"],["m","أكثر من إجابة صحيحة"],["tf","خياران (صح أم خطأ)"],["x","كتابة الإجابة"]],PT=[[1,"نقاط عادية"],[2,"نقاط ×٢"],[0,"استطلاع بلا نقاط"]];
+const cardOf=q=>{const ty=q.ty||(q.t==="m"?"m":q.t==="x"?"x":(q.o||[]).length===2?"tf":"s"),pad=a=>[...(a||[]),"","","",""].slice(0,4);return{q:q.q||"",h:q.h||"",k:q.k||"",ty,o:pad(q.o),oi:pad(q.oi).map(x=>x||""),img:q.img||"",c:q.c||0,cs:q.cs||(ty==="m"?[q.c||0]:[]),tl:+q.tl||20,p:q.p===0?0:q.p===2?2:1}};
+const readCard=d=>{const g=t=>d.querySelector(t);return{q:g(".qq").value.trim(),k:g(".kk").value.trim(),h:g(".hh").value.trim().slice(0,80),ty:g(".qt").value,o:[...d.querySelectorAll(".oo")].map(x=>x.value.trim()),oi:[...d.querySelectorAll(".oiv")].map(x=>x.value),img:g(".qiv").value,c:Math.max(0,[...d.querySelectorAll(".rc")].findIndex(r=>r.checked)),cs:[...d.querySelectorAll(".cc")].map((x,i)=>x.checked?i:-1).filter(i=>i>=0),tl:+g(".ql").value||20,p:+g(".qp").value}};
+// يحوّل شكل البطاقة إلى سؤال محفوظ، أو يعيد err إن كان ناقصاً
+const chk=x=>{if(!x.q)return{err:"ناقص: اكتب نص السؤال"};const ex=q=>{if(x.tl&&x.tl!==20)q.tl=x.tl;if(x.p!==1)q.p=x.p;if(x.img)q.img=x.img;if(x.h)q.h=x.h;if(x.k)q.k=x.k;return q};
+ if(x.ty==="x"){const a=x.o.filter(Boolean);return a.length?{q:ex({q:x.q,o:a,c:0,t:"x"})}:{err:"ناقص: اكتب إجابة مقبولة واحدة على الأقل"}}
+ const idx=(x.ty==="tf"?[0,1]:[0,1,2,3]).filter(i=>x.o[i]);if(idx.length<2||(x.ty==="tf"&&idx.length<2))return{err:"ناقص: خياران على الأقل"};
+ const mp=new Map(idx.map((i,n)=>[i,n])),poll=x.p===0,q={q:x.q,o:idx.map(i=>x.o[i]),c:0};
+ if(x.ty==="m"){const cs=x.cs.filter(i=>mp.has(i)).map(i=>mp.get(i));if(!poll&&!cs.length)return{err:"حدّد إجابة صحيحة واحدة على الأقل (✔ بجانب خيار مكتوب)"};q.t="m";q.cs=cs.length?cs:[0];q.c=q.cs[0]}
+ else{if(!poll&&!mp.has(x.c))return{err:"حدّد الإجابة الصحيحة (الدائرة بجانب خيار مكتوب)"};q.c=mp.has(x.c)?mp.get(x.c):0}
+ const oi=idx.map(i=>x.oi[i]||"");if(oi.some(Boolean))q.oi=oi;return{q:ex(q)}};
+const qH=(q,u)=>{q=cardOf(q);const tls=TL.includes(q.tl)?TL:[...TL,q.tl].sort((a,b)=>a-b),ph=j=>q.ty==="x"?"إجابة مقبولة "+(j+1)+(j?" (اختياري)":""):"الخيار "+(j+1);
+ return`<div class="card qc t-${q.ty}" data-q data-p="${q.p}"><div class="qh2"><b class="qnum"></b><label class="qsel"><input type=checkbox class="qck" style="width:auto" aria-label="تحديد"></label><span class="qtb"><button type=button class="g sm" data-a="up" aria-label="أعلى">▲</button><button type=button class="g sm" data-a="dn" aria-label="أسفل">▼</button><button type=button class="g sm" data-a="dup" aria-label="نسخ السؤال">⧉</button><button type=button class="g sm dg" data-a="del" aria-label="حذف السؤال">✕</button></span></div><input class=qq maxlength=300 placeholder="نص السؤال" value="${esc(q.q)}">
+<div class=qim><input type=hidden class=qiv value="${esc(q.img)}"><img class=qthumb ${q.img?`src="${esc(q.img)}"`:"hidden"} alt=""><button type=button class="g sm" data-a=im>📷 صورة للسؤال</button><button type=button class="g sm dg" data-a=imx ${q.img?"":"hidden"}>إزالة</button><small>الصق صورة بـCtrl+V بعد النقر داخل هذا السؤال، أو اسحبها إليه</small></div>
+<div class=qset><label>النوع <select class=qt>${TY.map(([v,n])=>`<option value=${v} ${v===q.ty?"selected":""}>${n}</option>`).join("")}</select></label><label>الوقت <select class=ql>${tls.map(t=>`<option value=${t} ${t===q.tl?"selected":""}>${t} ث</option>`).join("")}</select></label><label>النقاط <select class=qp>${PT.map(([v,n])=>`<option value=${v} ${v===q.p?"selected":""}>${n}</option>`).join("")}</select></label></div>
+<div class="og">${q.o.map((o,j)=>`<label class=ol><input type=radio class=rc name=c${u} ${j==q.c?"checked":""}><input type=checkbox class=cc ${q.cs.includes(j)?"checked":""}><input class=oo maxlength=120 placeholder="${ph(j)}" value="${esc(o)}"><input type=hidden class=oiv value="${esc(q.oi[j])}"><img class=othumb ${q.oi[j]?`src="${esc(q.oi[j])}"`:"hidden"} alt=""><button type=button class="g sm oib" data-a=oim data-j=${j} title="صورة للخيار">${q.oi[j]?"✕":"🖼"}</button></label>`).join("")}</div><input class=hh maxlength=80 placeholder="تلميح (اختياري) يظهر عند طلب الطالب في لعبة اكتب الإجابة" value="${esc(q.h||"")}"><input class=kk maxlength=30 placeholder="الفئة (اختياري، للتصنيف: يُصنَّف نص السؤال تحت هذه الفئة)" value="${esc(q.k||"")}"><small class=qhelp>حدّد الدائرة (أو ✔ في «أكثر من إجابة») بجانب الإجابة الصحيحة</small><div class="qwarn"></div></div>`};
+function qbar(){const n=cards().filter(d=>d.querySelector(".qck").checked).length;$("#qdelsel").hidden=!n;$("#qsn").textContent=n}
+function renum(){const cs=cards(),rd=cs.map(readCard),cnt={};rd.forEach(x=>{const k=x.q.toLowerCase();if(k)cnt[k]=(cnt[k]||0)+1});let ok=0,wn=0;
+ cs.forEach((d,i)=>{const x=rd[i],w=[],r=chk(x);if(r.err)w.push(r.err);else ok++;if(x.q&&cnt[x.q.toLowerCase()]>1)w.push("سؤال مكرر");const f=(x.ty==="tf"?x.o.slice(0,2):x.o).filter(Boolean);if(new Set(f.map(o=>o.toLowerCase())).size<f.length)w.push(x.ty==="x"?"إجابتان مقبولتان متطابقتان":"خياران متطابقان");if(x.q.length>160)w.push("السؤال طويل جداً");
+  d.querySelector(".qnum").textContent=i+1;d.querySelector(".qwarn").textContent=w.join(" · ");d.classList.toggle("bad",w.length>0);if(w.length)wn++;if(x.k)d.style.setProperty("--cc","hsl("+hue(x.k)+" 65% 50%)");else d.style.removeProperty("--cc")});
+ $("#qsum").textContent=cs.length+" سؤال · ✅ "+ok+" مكتمل"+(wn?" · ⚠️ "+wn+" ملاحظة":"");qbar()}
+const setQs=arr=>{$("#qs").innerHTML=arr.map(q=>qH(q,QN++)).join("");renum()};
+const addQ=q=>{$("#qs").insertAdjacentHTML("beforeend",qH(q||{},QN++));renum()};
+$("#qs").addEventListener("input",renum);$("#qs").addEventListener("change",e=>{const t=e.target,d=t.closest&&t.closest("[data-q]");if(!d)return;
+ if(t.classList.contains("qck")){qbar();return}
+ if(t.classList.contains("qt")){const ty=t.value,oo=d.querySelectorAll(".oo");d.className=d.className.replace(/\bt-\w+/,"t-"+ty);oo.forEach((x,j)=>x.placeholder=ty==="x"?"إجابة مقبولة "+(j+1)+(j?" (اختياري)":""):"الخيار "+(j+1));
+  if(ty==="tf"&&!oo[0].value&&!oo[1].value){oo[0].value="صح";oo[1].value="خطأ"}
+  if(ty==="m"&&!d.querySelector(".cc:checked")){const r=[...d.querySelectorAll(".rc")].findIndex(x=>x.checked);d.querySelectorAll(".cc")[Math.max(0,r)].checked=true}}
+ if(t.classList.contains("qp"))d.dataset.p=t.value;
+ if(t.matches&&t.matches("select,.cc,.rc"))renum()});
+// ---- صور الأسئلة: ملف أو لصق أو سحب، مع تصغير تلقائي
+let IT=null,LC=null;
+const setImg=(d,j,u)=>{const t=j<0?d.querySelector(".qthumb"):d.querySelectorAll(".othumb")[j];(j<0?d.querySelector(".qiv"):d.querySelectorAll(".oiv")[j]).value=u;if(u){t.src=u;t.hidden=false}else{t.removeAttribute("src");t.hidden=true}if(j<0)d.querySelector("[data-a=imx]").hidden=!u;else d.querySelectorAll(".oib")[j].textContent=u?"✕":"🖼"};
+async function attach(d,j,f){try{snack("⏳ تصغير الصورة…");const u=await toImg(f,j<0?{max:480,bytes:60000}:{max:240,bytes:25000});setImg(d,j,u);renum();snack("✓ أُضيفت الصورة ("+Math.round(u.length*.75/1024)+" ك.ب)")}catch(e){alert("تعذّر قراءة الصورة")}}
+$("#qimgf").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f&&IT&&document.contains(IT.d))attach(IT.d,IT.j,f)};
+$("#qs").addEventListener("focusin",e=>{LC=e.target.closest("[data-q]")});$("#qs").addEventListener("click",e=>{LC=e.target.closest("[data-q]")||LC});
+$("#qs").addEventListener("dragover",e=>{if([...(e.dataTransfer||{}).types||[]].includes("Files"))e.preventDefault()});
+$("#qs").addEventListener("drop",e=>{const f=[...(e.dataTransfer||{}).files||[]].find(x=>/^image\//.test(x.type)),d=e.target.closest("[data-q]");if(f&&d){e.preventDefault();attach(d,-1,f)}});
+$("#qs").onclick=e=>{const b=e.target.closest("button[data-a]");if(!b)return;const d=b.closest("[data-q]"),a=b.dataset.a;
+ if(a=="up"&&d.previousElementSibling)d.parentNode.insertBefore(d,d.previousElementSibling);
+ else if(a=="dn"&&d.nextElementSibling)d.parentNode.insertBefore(d.nextElementSibling,d);
+ else if(a=="im"){IT={d,j:-1};$("#qimgf").click()}
+ else if(a=="imx"){setImg(d,-1,"");renum()}
+ else if(a=="oim"){const j=+b.dataset.j;if(d.querySelectorAll(".oiv")[j].value){setImg(d,j,"");renum()}else{IT={d,j};$("#qimgf").click()}}
+ else if(a=="dup"){const x=readCard(d);x.q=(x.q+" (نسخة)").slice(0,300);d.insertAdjacentHTML("afterend",qH(x,QN++))}
+ else if(a=="del"){const sn=cards().map(readCard);d.remove();snack("تم حذف السؤال",()=>setQs(sn))}
+ renum()};
+$("#qsrch").oninput=e=>{const t=e.target.value.trim().toLowerCase();cards().forEach(d=>{const x=readCard(d);d.style.display=!t||(x.q+" "+x.o.join(" ")+" "+x.k+" "+x.h).toLowerCase().includes(t)?"":"none"})};
+$("#qselall").onchange=e=>{cards().forEach(d=>{if(d.style.display!="none")d.querySelector(".qck").checked=e.target.checked});qbar()};
+$("#qdelsel").onclick=()=>{const sn=cards().map(readCard),del=cards().filter(d=>d.querySelector(".qck").checked);del.forEach(d=>d.remove());$("#qselall").checked=false;renum();snack("تم حذف "+del.length+" سؤال",()=>setQs(sn))};
+const tlu=()=>{const n=$("#title").value.length,e=$("#tl");e.textContent="العنوان: "+n+" / 100 حرف (الحد الأقصى 100)";e.style.color=n>=90?"#e21b3c":""};
+$("#title").oninput=tlu;
+function edit(id){if(!id&&!slot())return alert("وصلت للحد الأقصى ("+MAXQ+" لعبة). احذف اختباراً قديماً لإضافة جديد.");
+ cur=id||null;$("#title").value=id?Q[id].title:"";$("#qsrch").value="";$("#qselall").checked=false;setQs(id?Q[id].qs.map(cardOf):[cardOf({})]);tlu();V("edit")}
+$("#new").onclick=()=>edit();$("#addq").onclick=()=>{addQ();cards().pop().querySelector(".qq").focus()};$("#cancel").onclick=()=>V("lib");
+$("#save").onclick=async()=>{const all=cards().map(readCard),res=all.map(chk),qs=res.filter(r=>r.q).map(r=>r.q),t=$("#title").value.trim();
+ if(t.length>100)return alert("العنوان طويل: الحد الأقصى 100 حرف (عنوانك "+t.length+")");
+ if(!t||!qs.length)return alert("أضف عنواناً وسؤالاً كاملاً على الأقل");
+ if(JSON.stringify(qs).length>3.5e6)return alert("حجم الصور كبير جداً في هذا الاختبار. احذف بعض الصور أو قسّمه إلى اختبارين.");
+ if(qs.length<all.length&&(await ask((all.length-qs.length)+" سؤالاً ناقصاً لن يُحفظ. هل تتابع الحفظ؟",{ok:"حفظ بدونها",no:"رجوع للتعديل"}))!==true)return;
+ const id=cur||slot();if(!id)return alert("وصلت للحد الأقصى ("+MAXQ+" لعبة)");const old=Q[id]||{},v={title:t,qs};if(old.sh)v.sh=old.sh;await D.set(R(`quizzes/${U.uid}/${id}`),v);if(old.sh)D.update(R("shared/"+old.sh),{t,qs}).catch(()=>{});V("lib")};
+// ---- استيراد وتصدير ونسخ
+const shuf=a=>[...a].sort(()=>Math.random()-.5);
+const loadX=()=>window.XLSX?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s.onload=ok;s.onerror=()=>no(new Error("x"));document.head.appendChild(s)});
+const dl=(n,t,ty)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:ty}));a.download=n;document.body.appendChild(a);a.click();a.remove()};
+const csvOf=(title,qs)=>{const f=v=>{v=String(v||"");if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},rows=[["سؤال","الإجابة الصحيحة","خطأ 1","خطأ 2","خطأ 3","تلميح","فئة"],...qs.map(x=>{const w=x.o.filter((_,i)=>i!=x.c);return[x.q,x.o[x.c]||"",w[0]||"",w[1]||"",w[2]||"",x.h||"",x.k||""]})];dl((title.trim()||"اختبار")+".csv","\uFEFF"+rows.map(r=>r.map(f).join(",")).join("\r\n"),"text/csv;charset=utf-8")};
+// ---- استيراد ذكي: لصق أو ملف ← معاينة وتصحيح ← بطاقات
+const dlg=(h,cls="")=>{const d=document.createElement("div");d.className="qdlg";d.innerHTML=`<div class="qbox qwide ${cls}">${h}</div>`;document.body.appendChild(d);return d};
+const copyTxt=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(x){}a.remove();return ok}};
+const flash=(b,t)=>{const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,2200)};
+const tplCsv=()=>{const f=v=>'"'+String(v).replace(/"/g,'""')+'"';dl("قالب-الأسئلة.csv","﻿"+TEMPLATE_ROWS.map(r=>r.map(f).join(",")).join("\r\n"),"text/csv;charset=utf-8")};
+const pasteDlg=()=>new Promise(r=>{
+ const d=dlg(`<h3>📋 لصق الأسئلة</h3><textarea id=pdt rows=9 style="width:100%" placeholder="ما عاصمة مصر؟&#10;أ) الرياض&#10;ب) القاهرة *&#10;ج) عمّان&#10;د) الرباط&#10;&#10;(اترك سطراً فارغاً بين الأسئلة)"></textarea>
+<details class=pfm><summary>الصيغ المقبولة</summary>
+<p><b>1) أسطر:</b> السؤال ثم الخيارات أ) ب) ج) د) (أو A B C D أو 1 2 3 4). علّم الصحيح بـ <b>*</b> أو ✓، أو اكتب سطر «الجواب: ب». سطرا «تلميح:» و«فئة:» اختياريان.</p>
+<pre>ما عاصمة مصر؟\nأ) الرياض\nب) القاهرة *\nج) عمّان\nد) الرباط</pre>
+<p><b>2) سطر واحد:</b> الفاصل | وضع <b>*</b> قبل الخيار الصحيح في أي مكان.</p>
+<pre>ما عاصمة مصر؟ | الرياض | *القاهرة | عمّان | الرباط</pre>
+<p><b>3) جدول من Excel أو Google Sheets:</b> سؤال، الإجابة الصحيحة، خطأ 1، خطأ 2، خطأ 3، تلميح، فئة. الخيار الخاطئ الناقص يُعبَّأ تلقائياً.</p></details>
+<div class=prow><button type=button class=g id=pai>🤖 نسخ تعليمات للذكاء الاصطناعي</button><button type=button class=g id=ptp>⬇ قالب CSV</button></div>
+<div><button type=button id=pok>متابعة للمعاينة</button> <button type=button class=g id=pno>إلغاء</button></div>`),t=d.querySelector("#pdt"),end=v=>{d.remove();r(v)};
+ t.focus();
+ d.querySelector("#pai").onclick=async e=>flash(e.target,(await copyTxt(AI_PROMPT))?"✔ تم النسخ — الصقها في الذكاء الاصطناعي":"تعذّر النسخ");
+ d.querySelector("#ptp").onclick=tplCsv;
+ d.querySelector("#pok").onclick=()=>end(t.value.trim()||null);d.querySelector("#pno").onclick=()=>end(null);
+ d.onclick=e=>{if(e.target===d)end(null)}});
+function openPreview(items){
+ const cur0=cards().map(readCard).filter(x=>x.q||x.o.some(Boolean)),anyFixed=items.some(x=>!x.classic),S={mode:"cat",sh:false};
+ items.forEach(x=>x.sel=null);
+ const d=dlg(`<h3>👀 معاينة قبل الاستيراد</h3><div id=psum class=psum></div>
+<div class=pctl><label>تعبئة الخيارات الناقصة <select id=pfm><option value=cat>من نفس الفئة أولاً</option><option value=all>من كل الأسئلة</option><option value=none>لا تعبّئ</option></select></label><label>فئة افتراضية <input id=pdk maxlength=${LIM.k} placeholder="اختياري"></label>${anyFixed?'<label><input type=checkbox id=psh style="width:auto"> اخلط ترتيب الخيارات أيضاً</label>':""}</div>
+<small class=hint>اضغط أي خيار لتجعله الإجابة الصحيحة. الخيارات المعبّأة تلقائياً بحدود متقطعة. ما فيه ⛔ لا يُستورد حتى تصحّحه.</small>
+<div id=plist class=plist></div>
+${cur0.length?`<div class=prow><label><input type=radio name=prp value=0 checked style="width:auto"> إضافة إلى الأسئلة الحالية (${cur0.length})</label><label><input type=radio name=prp value=1 style="width:auto"> استبدالها</label></div>`:""}
+<div><button type=button id=pgo>استيراد</button> <button type=button class=g id=pcx>إلغاء</button></div>`,"pvw"),L=d.querySelector("#plist"),sum=d.querySelector("#psum"),go=d.querySelector("#pgo");
+ const render=()=>{fill(items,S.mode);const dup={};items.forEach(x=>{const k=x.q.toLowerCase();dup[k]=(dup[k]||0)+1});const st=L.scrollTop;
+  L.innerHTML=items.map((x,i)=>{const c=check(x,dup[x.q.toLowerCase()]);x._e=c.errs.length;if(x.sel===null)x.sel=!c.errs.length;else if(c.errs.length)x.sel=false;
+   const msg=c.errs.map(m=>"⛔ "+esc(m)).concat(c.warns.map(m=>"⚠️ "+esc(m))).join(" · ");
+   return`<div class="pit${c.errs.length?" bad":c.warns.length?" wn":""}" data-i="${i}"><div class=pqh><label><input type=checkbox class=pck ${x.sel?"checked":""} ${c.errs.length?"disabled":""} style="width:auto"> <span><b>${i+1}.</b> ${esc(x.q)}</span></label><button type=button class="g sm dg pdel" aria-label="حذف">✕</button></div><div class=po>${x.o.map((o,j)=>`<button type=button class="pop${j==x.c?" ok":""}${x.auto.includes(j)?" au":""}" data-j="${j}">${j==x.c?"✔ ":""}${esc(o)}${x.auto.includes(j)?" <i>معبأ</i>":""}</button>`).join("")}</div>${msg?`<div class=pw>${msg}</div>`:""}</div>`}).join("");
+  L.scrollTop=st;const n=items.filter(x=>x.sel).length,er=items.filter(x=>x._e).length,au=items.filter(x=>x.sel&&x.auto.length).length;
+  sum.textContent=items.length?`${items.length} سؤال · ✅ ${n} جاهز للاستيراد`+(er?` · ⛔ ${er} يحتاج تصحيحاً`:"")+(au?` · 🧩 ${au} عُبّئت خياراتها تلقائياً`:""):"لا توجد أسئلة";
+  go.textContent="استيراد ("+n+")";go.disabled=!n};
+ L.onclick=e=>{const it=e.target.closest(".pit");if(!it)return;const i=+it.dataset.i,x=items[i];
+  if(e.target.closest(".pdel")){items.splice(i,1);render();return}
+  const b=e.target.closest(".pop");if(b){x.base=[...x.o];x.auto=[];x.c=+b.dataset.j;x.badAns=false;x.marks=0;if(!check(x).errs.length)x.sel=true;render()}};
+ L.onchange=e=>{if(e.target.classList.contains("pck")){items[+e.target.closest(".pit").dataset.i].sel=e.target.checked;render()}};
+ d.querySelector("#pfm").onchange=e=>{S.mode=e.target.value;render()};
+ const sh=d.querySelector("#psh");if(sh)sh.onchange=()=>S.sh=sh.checked;
+ d.querySelector("#pcx").onclick=()=>d.remove();d.onclick=e=>{if(e.target===d)d.remove()};
+ go.onclick=()=>{const pick=items.filter(x=>x.sel);if(!pick.length)return;const defK=d.querySelector("#pdk").value.trim(),rp=cur0.length&&(d.querySelector("input[name=prp]:checked")||{}).value=="1",nq=toCards(pick,{shuffle:S.sh,defK}),sn=cards().map(readCard),au=pick.filter(x=>x.auto.length).length;
+  d.remove();setQs(rp?nq:[...cur0,...nq]);snack("تم استيراد "+nq.length+" سؤال"+(au?" · "+au+" منها عُبّئت خياراتها تلقائياً":""),()=>setQs(sn))};
+ render()}
+const importItems=items=>{if(!items.length)return alert("لم أجد أسئلة. اضغط 📋 لصق لمعرفة الصيغ المقبولة (أسطر أ) ب) ج) د)، أو سطر واحد بفاصل |، أو جدول).");openPreview(items)};
+$("#qimp").onclick=()=>$("#qimpf").click();
+$("#qimpf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const ext=(f.name.split(".").pop()||"").toLowerCase();try{let items;if(ext=="xlsx"||ext=="xls"){snack("⏳ جاري قراءة الملف…");await loadX();const wb=XLSX.read(await f.arrayBuffer());items=rows2items(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:""}))}else items=parseAny(await f.text());importItems(items)}catch(err){alert("تعذّر قراءة الملف")}};
+$("#qpst").onclick=async()=>{const t=await pasteDlg();if(t)importItems(parseAny(t))};
+document.addEventListener("paste",e=>{if($("#edit").hidden||document.querySelector(".qdlg"))return;const t=e.target,im=imgFromClip(e);
+ if(im){const d=(t&&t.closest&&t.closest("[data-q]"))||(LC&&document.contains(LC)?LC:null);e.preventDefault();if(d)attach(d,-1,im);else snack("انقر داخل السؤال المطلوب أولاً ثم الصق الصورة");return}
+ if(t&&/^(input|textarea|select)$/i.test(t.tagName))return;const txt=(e.clipboardData||window.clipboardData).getData("text");if(!txt||!txt.trim())return;e.preventDefault();importItems(parseAny(txt))});
+$("#qexp").onclick=()=>csvOf($("#title").value,cards().map(readCard).map(chk).filter(r=>r.q).map(r=>r.q));
+function expQ(id){csvOf(Q[id].title,Q[id].qs)}
+async function copyQ(id){const f=slot();if(!f)return alert("وصلت للحد الأقصى ("+MAXQ+" لعبة). احذف اختباراً لإضافة نسخة.");const x=Q[id];await D.set(R(`quizzes/${U.uid}/${f}`),{title:(x.title+" (نسخة)").slice(0,100),qs:x.qs});snack("✓ نُسخ الاختبار")}
+// ---- المعاينة
+const qView=(q,i)=>{const isC=j=>ptsOf(q)!==0&&(maskOf(q)&(1<<j));return`<div class=card><div class=az><div class=aq><div class=am><span class=abadge>سؤال ${i+1}</span><span class=ains>${kindName(q)} · ${tlOf(q)} ث${ptsOf(q)==2?" · نقاط ×٢":""}</span></div><h3 class=atxt>${esc(q.q)}</h3>${imgTag(q.img)}</div>${q.t==="x"?`<div class=xans>✓ ${q.o.map(esc).join(" / ")}</div>`:`<div class="aopts${q.o.some(t=>String(t).length>26)?" one":""}">${q.o.map((o,j)=>`<div class="aopt ${isC(j)?"right":""}" style="--i:${j}"><span class=altr>${AR[j]}</span><span class=otx>${imgTag(q.oi&&q.oi[j],"oimg")}${esc(o)} ${isC(j)?"✓":""}</span></div>`).join("")}</div>`}</div></div>`};
+function prev(id){const x=Q[id];$("#pt").textContent="👁 "+x.title;$("#pq").innerHTML=x.qs.map(qView).join("");V("prev")}
+$("#pback").onclick=()=>V("lib");
+// ---- إحصاءات وتقارير
+const stats=(qs,P)=>{const pl=Object.entries(P).map(([id,p])=>{let c=0,a=0;qs.forEach((q,i)=>{const x=p.a&&p.a[i];if(x){a++;if(isOk(q,x))c++}});return{...p,id,c,n:a,s:p.score||0}}).sort((x,y)=>y.s-x.s);
+ const qd=qs.map((q,i)=>{const ans=pl.map(p=>p.a&&p.a[i]),gr=ptsOf(q)>0,t=ans.filter(Boolean).length,ok=gr?ans.filter(a=>isOk(q,a)).length:0;return{q,d:dist(q,ans),t,gr,pct:gr&&t?Math.round(ok/t*100):0}});return{pl,qd}};
+const live=()=>stats(z.qs,P).pl.map(p=>`<div class=lb><span>${p.icon||"🙂"} ${esc(p.name)} ${state=="q"?(p.a&&p.a[qi]?"✍️":"⏳"):""}</span><span>✔ ${p.c} من ${p.n} <button type=button class=kick data-k="${p.id}" title="طرد">✕</button></span></div>`).join("");
+let RF="auto",RPD="all";
+const isOn=r=>r.hw&&r.due&&r.due>Date.now();
+const reps=()=>{const now=Date.now(),lim={week:7,month:30}[RPD],all=Object.entries(RP).sort((a,b)=>b[1].date-a[1].date);$("#sR").textContent=all.length||"";
+ const per=all.filter(([,r])=>!lim||now-r.date<lim*864e5),F={on:per.filter(([,r])=>isOn(r)),done:per.filter(([,r])=>!isOn(r)),hw:per.filter(([,r])=>r.hw),all:per};
+ const f=RF=="auto"?(F.on.length?"on":"done"):RF,e=F[f];
+ const tb=[["on","جارية"],["done","مكتملة"],["hw","واجبات"],["all","الكل"]].map(([k,n])=>`<button type=button data-rf=${k} class="${f==k?"on":""}">${n}${F[k].length?`<small>${F[k].length}</small>`:""}</button>`).join("");
+ const left=r=>{const m=Math.max(1,Math.round((r.due-now)/6e4));return m<60?m+" د":m<1440?Math.round(m/60)+" س":Math.round(m/1440)+" يوم"};
+ const m=r=>r.mode=="game"?"game":r.mode=="mem"?"mem":"q";
+ const rows=e.map(([id,r])=>`<button class=rrow data-r=${id} type=button><span class=ri>${ic(r.hw?"hw":m(r)=="game"?"gamepad":m(r)=="mem"?"memory":"rocket")}</span><span class=rt><b>${esc(r.title)}</b><small>${(r.qs||[]).length} سؤال · ${new Date(r.date).toLocaleDateString("ar")}</small>${isOn(r)?`<span class=chip>⏳ ينتهي بعد ${left(r)}</span>`:r.hw?`<span class="chip dn">✓ انتهى الواجب</span>`:""}</span><span class=go aria-label="عرض التقرير">${ic("play")}</span></button>`).join("");
+ $("#reps").innerHTML=`<div class=rf>${tb}</div><div class=rpd><select id=rpd aria-label="الفترة"><option value=all>كل الفترات</option><option value=week>هذا الأسبوع</option><option value=month>هذا الشهر</option></select></div>`+(rows||`<div class=empty><div class=eic>${ic("chart")}</div><h3>${f=="on"?"لا توجد واجبات جارية":"لا توجد تقارير هنا"}</h3><p>${f=="on"?"الواجبات المفتوحة للطلاب تظهر هنا حتى ينتهي موعدها.":"ستظهر نتائج كل لعبة بعد انتهائها."}</p></div>`);$("#rpd").value=RPD;RF0=f};
+let RF0="done";
+$("#reps").addEventListener("click",e=>{const b=e.target.closest("[data-rf]");if(b){RF=b.dataset.rf;reps()}});$("#reps").addEventListener("change",e=>{if(e.target.id=="rpd"){RPD=e.target.value;reps()}});
+const tabs=w=>{const q=w=="q";$("#list").hidden=!q;$("#reps").hidden=q;$("#tbQ").classList.toggle("on",q);$("#tbR").classList.toggle("on",!q);$("#tbQ").setAttribute("aria-selected",q);$("#tbR").setAttribute("aria-selected",!q)};$("#tbQ").onclick=()=>tabs("q");$("#tbR").onclick=()=>tabs("r");
+document.querySelectorAll(".bnav [data-n]").forEach(b=>b.onclick=()=>{const n=b.dataset.n;if(n=="new")$("#new").click();else if(n=="out")$("#out").click();else{tabs(n);document.querySelectorAll(".bnav [data-n]").forEach(x=>x.classList.toggle("on",x.dataset.n==n));$("#tbQ").scrollIntoView({behavior:"smooth",block:"start"})}});
+$("#tNew").onclick=()=>$("#new").click();$("#tRep").onclick=()=>{tabs("r");$("#tbR").scrollIntoView({behavior:"smooth",block:"center"})};
+$("#reps").onclick=e=>{const b=e.target.closest("[data-r]");if(b)openRep(b.dataset.r)};
+const pctBar=p=>`<div style="background:#eee;border-radius:99px;overflow:hidden;margin:8px 0"><div style="width:${p}%;min-width:46px;background:${p<50?"#e21b3c":"#16a34a"};color:#fff;padding:2px 10px">${p}%</div></div>`;
+const qRep=x=>`<div class=card><small>${kindName(x.q)}</small><br><b>${x.i+1}. ${esc(x.q.q)}</b>${x.gr?pctBar(x.pct):""}${x.q.t==="x"?`<small>✓ ${x.q.o.map(esc).join(" / ")} · ${x.t} إجابة</small>`:`<small>${x.q.o.map((o,j)=>`${SH[j]} ${esc(o)}: ${(x.d||[])[j]||0}${x.gr&&(maskOf(x.q)&(1<<j))?" ✓":""}`).join(" | ")}</small>`}</div>`;
+async function openRep(id){const r=RP[id],ps=(await D.get(R("players/"+id))).val()||{},{pl,qd}=stats(r.qs,ps);RV={r,pl,qd,id,ps};const mem=r.mode=="mem",gm=r.mode=="game",gq=r.qs.filter(q=>ptsOf(q)>0).length,tot=mem?Math.min(6,gq):gq;
+ if(gm)pl.forEach(p=>p.s=(p.x&&p.x.s)||0);if(mem)pl.forEach(p=>{p.c=(p.g&&p.g.m)||0});if(r.hw||mem||gm)pl.sort((x,y)=>y.s-x.s);RV.tot=tot;
+ const avg=pl.length&&tot?Math.round(pl.reduce((a,p)=>a+p.c,0)/pl.length/tot*100):0,live=!mem&&!gm,idx=qd.map((x,i)=>({...x,i}));$("#rt").textContent="📊 "+r.title;
+ $("#rrv").hidden=!live||!idx.some(x=>x.gr&&x.t&&x.pct<50);$("#rcm").hidden=!live;
+ $("#rb").innerHTML=`<div class="card c"><b>${pl.length}</b> لاعب · ${gm?`متوسط النقاط <b>${Math.round(pl.reduce((a,p)=>a+p.s,0)/(pl.length||1))}</b>`:`متوسط الدقة <b>${avg}%</b>`}${r.date?`<br><small>${new Date(r.date).toLocaleString("ar")}</small>`:""}</div><h3>الطلاب${live?" <small>(اضغط على اسم لعرض تفاصيله)</small>":""}</h3>${pl.map((p,i)=>`<div class="lb${live?" rs":""}" data-s="${p.id}"><b>${i+1}</b><span>${p.icon||"🙂"} ${esc(p.name)}</span><span>${p.s} نقطة${gm?"":` · ✔ ${p.c}/${tot}`}</span></div>`).join("")||"<p>لا يوجد لاعبون.</p>"}${live?`<h3>الأسئلة (الأصعب أولاً)</h3>`+idx.filter(x=>x.gr).sort((a,b)=>a.pct-b.pct).map(qRep).join("")+(idx.some(x=>!x.gr)?`<h3>📊 أسئلة الاستطلاع</h3>`+idx.filter(x=>!x.gr).map(qRep).join(""):""):""}`;
+ if(gm){const cf={};pl.forEach(p=>(p.x&&p.x.m||"").split("|").filter(Boolean).forEach(z=>{const i=z.lastIndexOf("×");if(i>0){const k=z.slice(0,i);cf[k]=(cf[k]||0)+(+z.slice(i+1)||1)}}));const e=Object.entries(cf).sort((a,b)=>b[1]-a[1]).slice(0,10);if(e.length)$("#rb").insertAdjacentHTML("beforeend","<h3>🔀 الأخطاء الأشيع (السؤال ← ما اختاره أو كتبه الطلاب)</h3>"+e.map(([k,v])=>`<div class=lb><span>${esc(k)}</span><b>${v}</b></div>`).join(""))}V("rep")}
+$("#rb").onclick=e=>{const b=e.target.closest("[data-s]");if(!b||!RV||RV.r.mode=="mem"||RV.r.mode=="game")return;const p=RV.pl.find(x=>x.id==b.dataset.s);if(!p)return;
+ const d=dlg(`<h3>${p.icon||"🙂"} ${esc(p.name)}</h3><p>${p.s} نقطة · ✔ ${p.c} من ${RV.tot}</p><div class=plist style="max-height:55vh">${RV.r.qs.map((q,i)=>{const a=p.a&&p.a[i],ok=isOk(q,a);return`<div class="pit ${ok===null?"":ok?"":"bad"}"><b>${i+1}. ${esc(q.q)}</b><br><small>${ok===null?"📊":ok?"✅":"❌"} إجابته: <b>${esc(ansText(q,a))}</b>${ok===false?` · الصحيحة: <b>${esc(okText(q))}</b>`:""}</small></div>`}).join("")}</div><div><button type=button class=g id=cx>إغلاق</button></div>`,"pvw");d.querySelector("#cx").onclick=()=>d.remove();d.onclick=e=>{if(e.target===d)d.remove()}};
+$("#rpr").onclick=()=>window.print();
+$("#rrv").onclick=async()=>{const {r,qd}=RV,hard=qd.filter(x=>x.gr&&x.t&&x.pct<50).map(x=>x.q);if(!hard.length)return;if(!slot())return alert("وصلت للحد الأقصى ("+MAXQ+" لعبة). احذف اختباراً لإضافة مراجعة.");
+ if(await ask("إنشاء اختبار «مراجعة» من "+hard.length+" سؤالاً أخطأ فيه أكثر من نصف الصف؟ (الصور لا تُنقل من التقارير).",{ok:"إنشاء",no:"إلغاء"})!==true)return;await D.set(R(`quizzes/${U.uid}/${slot()}`),{title:("مراجعة: "+r.title).slice(0,100),qs:hard});snack("✓ أُنشئ اختبار المراجعة في اختباراتي")};
+$("#rcm").onclick=async()=>{const {r,id,qd}=RV,others=Object.entries(RP).filter(([k,x])=>k!=id&&x.mode!="mem"&&x.mode!="game");if(!others.length)return alert("لا توجد جلسة أخرى للمقارنة");
+ const d=dlg(`<h3>⚖ مقارنة جلستين</h3><p>قارن «${esc(r.title)}» مع:</p><select id=cs>${others.map(([k,x])=>`<option value=${k}>${esc(x.title)} — ${new Date(x.date).toLocaleDateString("ar")}</option>`).join("")}</select><div id=cr></div><div><button type=button id=cg>قارن</button> <button type=button class=g id=cx>إغلاق</button></div>`,"pvw");d.querySelector("#cx").onclick=()=>d.remove();
+ d.querySelector("#cg").onclick=async()=>{const k=d.querySelector("#cs").value,o=RP[k],ps=(await D.get(R("players/"+k))).val()||{},b=stats(o.qs,ps),avg=(st,qs)=>{const g=qs.filter(q=>ptsOf(q)>0).length;return st.pl.length&&g?Math.round(st.pl.reduce((a,p)=>a+p.c,0)/st.pl.length/g*100):0},a0=avg({pl:RV.pl},r.qs),b0=avg(b,o.qs),m=new Map(b.qd.map(x=>[nrm(x.q.q),x]));
+  d.querySelector("#cr").innerHTML=`<div class=cmp><div><b>${a0}%</b><small>${esc(r.title)}<br>${RV.pl.length} طالب</small></div><div class=arr>${b0>a0?"⬆":b0<a0?"⬇":"="}</div><div><b>${b0}%</b><small>${esc(o.title)}<br>${b.pl.length} طالب</small></div></div>`+(qd.filter(x=>x.gr&&m.has(nrm(x.q.q))).map(x=>{const y=m.get(nrm(x.q.q));return`<div class=lb><span>${esc(x.q.q)}</span><b>${x.pct}% ← ${y.pct}%</b></div>`}).join("")||"<small>لا توجد أسئلة مشتركة بين الجلستين.</small>")}};
+$("#rback").onclick=()=>V("lib");
+$("#csv").onclick=()=>{const{r,pl,tot}=RV,f=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return`"${v.replace(/"/g,'""')}"`},live=r.mode!="mem"&&r.mode!="game";
+ const rows=[["الاسم","النقاط","الصحيحة","الدقة %",...(live?r.qs.map((_,i)=>"س"+(i+1)):[])],...pl.map(p=>[p.name,p.s,p.c,tot?Math.round(p.c/tot*100):0,...(live?r.qs.map((q,i)=>{const o=isOk(q,p.a&&p.a[i]);return o===null?"استطلاع":o?1:0}):[])])];
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+rows.map(x=>x.map(f).join(",")).join("\n")],{type:"text/csv;charset=utf-8"}));a.download=r.title+".csv";a.click()};
+// ---- الذاكرة والواجب
+const GM=[[0,"🃏","قلب البلاطات",1],[2,"🎯","اختيار من متعدد",2],[3,"✅","صح أم خطأ",2],[5,"🔗","توصيل ومطابقة",2],[6,"🧠","لعبة الذاكرة",2],[7,"🎡","عجلة الحظ",2],[8,"🔤","ترتيب الحروف",1],[9,"🪢","المشنقة",1],[10,"⌨️","اكتب الإجابة",1],[11,"🎁","صناديق المفاجآت",1],[12,"🗂️","تصنيف المجموعات",2],[13,"🧩","الكلمة المفقودة",1],[17,"🔨","ضرب الخلد",2],[18,"👻","مطاردة المتاهة",2],[20,"💰","من سيربح المليون",2],[21,"✈️","لعبة الطيران",2],[22,"🐎","سباق الخيل",2],[23,"🐍","الأفعى",2],[24,"🎈","فرقعة البالونات",2],[4,"🃏","بطاقات تعليمية",1],[14,"📝","ترتيب الجمل",1],[15,"🔠","كلمات متقاطعة",2],[16,"🔍","بحث عن الكلمات",1],[19,"🖼️","أسئلة بالصور",2],[25,"🧩","اكتشف الأجزاء",0]];
+let DGX="",GOPT=null;
+const memAsk=()=>new Promise(r=>{let v={mmn:"6",mpk:"3"};try{v=Object.assign(v,JSON.parse(localStorage.getItem("qa_mem")||"{}"))}catch(e){}
+ const d=dlg(`<h3>🧠 إعدادات لعبة الذاكرة</h3><label style="display:block;margin:8px 0">عدد الأزواج في كل جولة<select id=mo1 style="width:100%;font:inherit;padding:9px;border-radius:12px;border:2px solid #d9d0f7"><option value=4>٤ أزواج</option><option value=6>٦ أزواج</option><option value=8>٨ أزواج</option></select></label><label style="display:block;margin:8px 0">👁 نظرة خاطفة لحفظ الأماكن قبل بدء كل جولة<select id=mo2 style="width:100%;font:inherit;padding:9px;border-radius:12px;border:2px solid #d9d0f7"><option value=0>بدون</option><option value=3>٣ ثوانٍ</option><option value=5>٥ ثوانٍ</option><option value=8>٨ ثوانٍ</option></select></label><div style="display:flex;gap:8px;margin-top:12px"><button type=button id=mok>▶ ابدأ</button><button type=button class=g id=mno>إلغاء</button></div>`);
+ d.querySelector("#mo1").value=v.mmn;d.querySelector("#mo2").value=v.mpk;d.querySelector("#mno").onclick=()=>{d.remove();r(null)};
+ d.querySelector("#mok").onclick=()=>{const o={mmn:d.querySelector("#mo1").value,mpk:d.querySelector("#mo2").value};try{localStorage.setItem("qa_mem",JSON.stringify(o))}catch(e){}d.remove();r(o)}});
+const gPrev=(id,gi)=>{const g=GM.find(x=>x[0]==gi),qs=Q[id].qs;let dg="";if(gi==25){try{dg=localStorage.getItem("qa_dg_"+id)||""}catch(e){}}
+ const body=gi==25&&!dg?`<div class=empty style="margin:10px 0"><div class=eic>🧩</div><h3>هذه اللعبة تحتاج صورة وتسميات</h3><p>اضغط «ابدأ بهذه اللعبة» لتجهيز الصورة، ثم تظهر لك اللعبة جاهزة.</p></div>`:`<iframe id=gpf src="games.html?live=1" title="معاينة اللعبة" style="width:100%;height:min(68vh,640px);border:2px solid #ece6fb;border-radius:14px;background:#fff"></iframe>`;
+ const d=dlg(`<h3>👁 معاينة: ${g[1]} ${g[2]}</h3><small>هكذا ستظهر اللعبة لطلابك بأسئلة هذا الاختبار. يمكنك تجربتها هنا.</small>${body}<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button type=button id=gpgo>▶ ابدأ بهذه اللعبة</button><button type=button class=g id=gpx>إغلاق</button></div>`);
+ const f=d.querySelector("#gpf");if(f)f.onload=()=>f.contentWindow.postMessage({t:"start",gi,items:gameItems(qs),dg},location.origin);
+ d.querySelector("#gpx").onclick=()=>d.remove();d.querySelector("#gpgo").onclick=()=>{d.remove();const b=$(`#gl button[data-g="${gi}"]`);if(b)b.click()}};
+const gLen=s=>[...String(s).replace(/[ً-ْـ\s]/g,"")].length,gckx=(g,qs)=>{const it=qs.filter(q=>ptsOf(q)>0).map(q=>({q:q.q,a:q.o[q.c]||"",img:q.img}));if(g==14&&!it.some(x=>x.a.split(/\s+/).length>=3||x.q.split(/\s+/).length>=3))return"يحتاج سؤالاً أو إجابة من ٣ كلمات على الأقل";if(g==15&&it.filter(x=>gLen(x.a)>=2&&gLen(x.a)<=12).length<2)return"يحتاج إجابتين (٢ إلى ١٢ حرفاً)";if(g==16&&!it.some(x=>gLen(x.a)>=2&&gLen(x.a)<=9))return"يحتاج إجابات من ٢ إلى ٩ أحرف";if(g==19&&!it.some(x=>x.img))return"أضف صورة لسؤال واحد على الأقل";return""};
+const dgAsk=id=>new Promise(r=>{let saved="";try{saved=localStorage.getItem("qa_dg_"+id)||""}catch(e){}const d=dlg(`<h3>🧩 اكتشف الأجزاء: جهّز الصورة</h3><p><small>اختر صورة (من جهازك أو رابط) وضع تسميات على أجزائها بالنقر، ثم اضغط «ابدأ».</small></p><iframe id=dgf src="games.html?dged=1" style="width:100%;height:min(68vh,640px);border:2px solid #ece6fb;border-radius:14px"></iframe><div style="display:flex;gap:8px;margin-top:10px"><button type=button id=dgok disabled>ابدأ بهذا الرسم</button><button type=button class=g id=dgno>إلغاء</button></div>`);let cur=saved;const f=d.querySelector("#dgf"),h=e=>{if(e.origin!==location.origin||!e.data)return;if(e.data.t=="dgready")f.contentWindow.postMessage({t:"dgload",dg:saved},location.origin);if(e.data.t=="dg"){cur=e.data.dg;d.querySelector("#dgok").disabled=!e.data.ok}};addEventListener("message",h);const end=v=>{removeEventListener("message",h);d.remove();r(v)};d.querySelector("#dgno").onclick=()=>end(null);d.querySelector("#dgok").onclick=()=>{try{localStorage.setItem("qa_dg_"+id,cur)}catch(e){}end(cur)}});
+function pickGame(id,h){z=Q[id];$("#gt").textContent=(h?"📝 اختر لعبة الواجب: ":"🎮 اختر لعبة: ")+z.title;$("#gl").innerHTML=GM.map(g=>{const gq=z.qs.filter(q=>ptsOf(q)>0).length,r=gq<g[3]?"تحتاج "+g[3]+" أسئلة على الأقل":(g[0]==12&&new Set(z.qs.map(q=>q.k).filter(Boolean)).size<2?"أضف فئتين مختلفتين في الاختبار":gckx(g[0],z.qs));return`<div class=gcw><button data-g=${g[0]} data-m=${g[3]} data-i=${id} data-h=${h?1:0}${r?" disabled":""}>${g[1]} ${g[2]}${r?`<small>${r}</small>`:""}</button><button class=gpv data-pv=${g[0]} data-i=${id} title="معاينة اللعبة بأسئلتك" aria-label="معاينة"${r?" disabled":""}>👁<small>معاينة</small></button></div>`}).join("");V("gsel")}
+$("#gl").onclick=async e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.pv!=null){gPrev(b.dataset.i,+b.dataset.pv);return}if(Q[b.dataset.i].qs.filter(q=>ptsOf(q)>0).length<+b.dataset.m)return alert("هذه اللعبة تحتاج "+b.dataset.m+" أسئلة على الأقل");if(+b.dataset.g==12&&new Set(Q[b.dataset.i].qs.map(q=>q.k).filter(Boolean)).size<2)return alert("لعبة التصنيف تحتاج فئتين مختلفتين على الأقل في حقل «الفئة» داخل الاختبار");{const er=gckx(+b.dataset.g,Q[b.dataset.i].qs);if(er)return alert(er)}DGX="";GOPT=null;if(+b.dataset.g==6){GOPT=await memAsk();if(!GOPT)return}if(+b.dataset.g==25){const dg=await dgAsk(b.dataset.i);if(!dg)return;DGX=dg}+b.dataset.h?hwQ(b.dataset.i,+b.dataset.g):hostQ(b.dataset.i,"game",+b.dataset.g)};$("#gback").onclick=()=>V("lib");
+const fin1=p=>MD=="game"?p.x&&p.x.d:p.g&&p.g.d;
+const syncNp=()=>{const n=Object.keys(P).length;if(n!==lastNp){lastNp=n;D.set(R(`activity/${pin}/np`),n).catch(()=>{})}};
+const gs=p=>{if(MD=="game")return(p.x&&p.x.s)||0;const g=p.g||{};return Math.max(0,(g.m||0)*1000-(g.e||0)*50+(g.d?Math.max(0,Math.round((90000-g.d)/90)):0))};
+const startMem=()=>{state="g";D.update(R("rooms/"+pin),{state:"g"});clearTimeout(tm);tm=setTimeout(endMem,MD=="game"?300000:180000);draw()};
+async function endMem(){if(state!="g")return;state="end";clearTimeout(tm);const up={};for(const[id,p]of Object.entries(P))up[`players/${pin}/${id}/score`]=gs(p);up[`rooms/${pin}/state`]="end";await D.update(R("/"),up);draw()}
+const dueAsk=()=>new Promise(r=>{const d=dlg(`<h3>📝 موعد تسليم الواجب</h3><p>بعد هذا الموعد يُغلق الواجب تلقائياً على الطلاب.</p><select id=dq><option value=0>بدون موعد</option><option value=1>بعد ساعة</option><option value=24 selected>بعد يوم</option><option value=72>بعد 3 أيام</option><option value=168>بعد أسبوع</option><option value=c>تاريخ محدد…</option></select><input type=datetime-local id=dc hidden style="direction:ltr"><div><button type=button id=dok>متابعة</button> <button type=button class=g id=dno>إلغاء</button></div>`),q=d.querySelector("#dq"),c=d.querySelector("#dc");q.onchange=()=>c.hidden=q.value!="c";d.querySelector("#dno").onclick=()=>{d.remove();r(null)};
+ d.querySelector("#dok").onclick=()=>{let t=0;if(q.value=="c"){t=new Date(c.value).getTime();if(!t||t<Date.now())return alert("اختر تاريخاً قادماً")}else if(+q.value)t=Date.now()+(+q.value)*36e5;d.remove();r(t)}});
+async function hwQ(id,gi){z=Q[id];const due=await dueAsk();if(due===null)return;cur=id;MD="game";stopP&&stopP();clearTimeout(tm);do{pin=String(Math.floor(1e5+Math.random()*9e5))}while((await D.get(R("rooms/"+pin))).exists());
+ await D.set(R("rooms/"+pin),{host:U.uid,title:z.title,state:"hw",n:z.qs.length,mode:"game",gi,items:gameItems(z.qs),...(gi==25&&DGX?{dg:DGX}:{}),...(gi==6&&GOPT?{opt:GOPT}:{}),...(due?{due}:{}),...(rosterNow()?{roster:rosterNow(),...ridsOf(pin)}:{})});lastNp=-1;P={};D.set(R("activity/"+pin),{uid:U.uid,d:Date.now(),m:"hw",g:gi,np:0}).catch(()=>{});
+ await D.set(R(`reports/${U.uid}/${pin}`),{title:z.title,date:Date.now(),qs:z.qs.map(lite),mode:"game",hw:1,...(due?{due}:{})});
+ url=location.origin+location.pathname.replace(/[^/]*$/,"")+"play.html?pin="+pin;const q=qrcode(0,"M");q.addData(url);q.make();state="hw";const gn=(GM.find(g=>g[0]==gi)||[])[2]||"";
+ $("#stage").innerHTML=`<div class="card c"><h2>📝 واجب: ${esc(z.title)}</h2><p>🎮 ${esc(gn)} · يلعب كل طالب بمفرده في أي وقت</p><p dir=ltr><b>${esc(url)}</b></p>${due?`<p>⏰ آخر موعد: <b>${new Date(due).toLocaleString("ar")}</b></p>`:""}<div class=pin>${pin}</div>${q.createSvgTag(5)}${shareHtml(url,z.title)}<div><button id=hr>📊 النتائج الآن</button> <button id=hc class=g>🔒 إغلاق الواجب</button> <button id=fin class=g>رجوع</button></div></div><div class=card id=hwb></div>`;
+ stopP=D.onValue(R("players/"+pin),s=>{P=s.val()||{};syncNp();const S=Object.values(P).map(p=>({...p,s:(p.x&&p.x.s)||0})).sort((a,b)=>b.s-a.s),e=$("#hwb");if(e)e.innerHTML=`<p>${S.length} طالب انضموا · أنهى ${S.filter(p=>p.x&&p.x.d).length}</p>`+rows(S,5)});V("host")}
+// ---- الغرفة الحية
+let OFF=0,T0=0,paused=false,remMs=0,tkI=null,locked=false;
+D.onValue(R(".info/serverTimeOffset"),s=>{OFF=s.val()||0});
+const now=()=>Date.now()+OFF;
+const cyr=(s,x=0)=>{let a=0xdeadbeef^x,b=0x41c6ce57^x;for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
+const ridsOf=pin=>{const c=CLS[($("#cls")||{}).value];return c&&LSG("qa_mode")=="1"&&c.s&&c.s.some(Boolean)?{rids:c.s.map(i=>i?cyr(pin+":"+i):"")}:{}};
+const rosterNow=()=>{const c=CLS[($("#cls")||{}).value];return c&&c.l&&c.l.length&&LSG("qa_mode")=="1"?c.l:null};
+const gameItems=qs=>{const g=qs.filter(q=>ptsOf(q)>0),big=g.reduce((a,q)=>a+(q.img||"").length,0)>1.2e6;return g.map(q=>({q:q.q,a:q.o[q.c],k:q.k||"",h:q.h||"",...(q.t!=="m"&&q.t!=="x"&&q.o.length>2?{w:q.o.filter((_,i)=>i!==q.c)}:{}),...(q.img&&!big?{img:q.img}:{})}))};
+const shareHtml=(u,t)=>{const m=encodeURIComponent((t?t+" — ":"")+u);return`<div class=share>${navigator.share?`<button type=button data-sh="${esc(u)}" data-st="${esc(t||"")}">📤 مشاركة</button>`:""}<a target=_blank rel=noopener href="https://wa.me/?text=${m}">💬 واتساب</a><a target=_blank rel=noopener href="https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(t||"انضم للعبة")}">✈️ تيليجرام</a><a target=_blank rel=noopener href="https://classroom.google.com/share?url=${encodeURIComponent(u)}">🎓 Google Classroom</a><button type=button class=g data-cp="${esc(u)}">📋 نسخ الرابط</button></div><p class=lkl dir=ltr>${esc(u)}</p><p class=hint2>الطالب يفتح الرابط فيجد الرمز مكتوباً، ويكتب اسمه فقط.</p>`};
+let skin="";
+async function hostQ(id,mode,gi){skin="";MD=mode||"q";z=Q[id];cur=id;locked=false;paused=false;clearInterval(tkI);do{pin=String(Math.floor(1e5+Math.random()*9e5))}while((await D.get(R("rooms/"+pin))).exists());
+ const rm={host:U.uid,title:z.title,state:"lobby",qi:-1,n:z.qs.length,mode:MD},ro=rosterNow();if(ro){rm.roster=ro;Object.assign(rm,ridsOf(pin))}if(MD=="mem")rm.pairs=z.qs.filter(q=>ptsOf(q)>0).slice(0,6).map(q=>[q.q,q.o[q.c]]);if(MD=="game"){rm.gi=gi;rm.items=gameItems(z.qs);if(gi==25&&DGX)rm.dg=DGX;if(gi==6&&GOPT)rm.opt=GOPT}await D.set(R("rooms/"+pin),rm);lastNp=-1;D.set(R("activity/"+pin),{uid:U.uid,d:Date.now(),m:MD,g:MD=="game"?gi:-1,np:0}).catch(()=>{});
+ await D.set(R(`reports/${U.uid}/${pin}`),{title:z.title,date:Date.now(),qs:z.qs.map(lite),mode:MD});
+ state="lobby";qi=-1;P={};url=location.origin+location.pathname.replace(/[^/]*$/,"")+"play.html?pin="+pin;
+ const q=qrcode(0,"M");q.addData(url);q.make();qr=q.createSvgTag(5);
+ stopP&&stopP();stopP=D.onValue(R("players/"+pin),s=>{P=s.val()||{};syncNp();
+  if(state=="q"&&Object.keys(P).length&&Object.values(P).every(p=>p.a&&p.a[qi]))reveal();else if(state=="g"&&Object.keys(P).length&&Object.values(P).every(fin1))endMem();else draw()});
+ V("host");draw();music(fx.musicOn())}
+window.addEventListener("qa-music",()=>music(state=="lobby"&&fx.musicOn()));
+const rows=(S,n,m)=>S.slice(0,n).map((p,i)=>`<div class=lb><b>${m?["🥇","🥈","🥉"][i]||i+1:i+1}</b><span>${p.icon||"🙂"} ${esc(p.name)} ${(p.streak||0)>=3?"🔥"+p.streak:""}</span><b>${p.s}</b></div>`).join("");
+const left=()=>{const q=z.qs[qi];return paused?remMs:Math.max(0,T0+tlOf(q)*1000-now())};
+function startTick(){clearInterval(tkI);let last=-1;tkI=setInterval(()=>{if(state!="q"){clearInterval(tkI);return}const l=left(),sec=Math.ceil(l/1000),tl=tlOf(z.qs[qi])*1000,b=$("#rng"),t=$("#tt"),rg=$("#tring");if(b)b.style.strokeDashoffset=163.36*(1-l/tl);if(t)t.textContent=sec;if(rg)rg.classList.toggle("low",sec<=5);if(!paused&&sec!==last&&sec<=5&&sec>0)sfx.tick();last=sec},250)}
+function draw(){const S=Object.entries(P).map(([id,p])=>({...p,id,s:p.score||0})).sort((a,b)=>b.s-a.s),q=z.qs[qi],st=$("#stage");
+ const chips=S.map(p=>`<span class=pl>${p.icon||"🙂"} ${esc(p.name)} <button type=button class=kick data-k="${p.id}" title="طرد ${esc(p.name)}">✕</button></span>`).join("")||"بانتظار الطلاب…";
+ if(state=="lobby"){st.innerHTML=`<div class="card c"><h2>${esc(z.title)}</h2><p>ادخل على <b dir=ltr>${esc(url.split("?")[0])}</b> واكتب الرمز</p><div class=pin>${pin}</div><div id=qr>${qr}</div>${S.length>=80?`<p class=warn>⚠️ ${S.length} لاعباً: الخطة المجانية في Firebase تحدّ الاتصالات المتزامنة بنحو 100.</p>`:""}<div class=chips>${chips}</div>${MD=="q"?`<p class=skinp>🎨 قالب العرض عند الطلاب: <select id=skin><option value="">كلاسيكي (مثل القالب)</option><option value=bal ${skin=="bal"?"selected":""}>🎈 بالونات</option><option value=mil ${skin=="mil"?"selected":""}>💰 من سيربح المليون</option></select></p>`:""}<button id=go ${S.length?"":"disabled"}>▶ ابدأ (${S.length} لاعب)</button> <button id=lk class=g>${locked?"🔓 فتح الغرفة":"🔒 قفل الغرفة"}</button> <button id=fin class=g>↩ إلغاء الغرفة</button>${shareHtml(url,z.title)}</div>`}
+
+ else if(state=="q"){const n=S.filter(p=>p.a&&p.a[qi]).length,tl=tlOf(q)*1000,l=left(),kd=ptsOf(q)===0?["📊 استطلاع (بلا نقاط)","poll"]:q.t==="m"?["اختر كل الإجابات الصحيحة",""]:q.t==="x"?["اكتب الإجابة",""]:["اختر الإجابة الصحيحة",""],long=q.t!=="x"&&q.o.some(t=>String(t).length>26);
+  const ring=`<div class="tring${Math.ceil(l/1000)<=5?" low":""}" id=tring><svg viewBox="0 0 64 64"><circle class=trk cx=32 cy=32 r=26 /><circle class=rng id=rng cx=32 cy=32 r=26 style="stroke-dashoffset:${163.36*(1-l/tl)}" /></svg><b id=tt>${Math.ceil(l/1000)}</b></div>`;
+  st.innerHTML=`<div class="card c"><div class=az><div class=aq><div class=am><span class=abadge>سؤال ${qi+1} من ${z.qs.length}</span><span class="ains ${kd[1]}">${kd[0]}</span>${ptsOf(q)==2?'<span class=ains>⭐ نقاط ×٢</span>':""}${ring}</div><h3 class=atxt>${esc(q.q)}</h3>${imgTag(q.img)}</div>${q.t==="x"?`<p class=xhint>الطلاب يكتبون إجاباتهم…</p>`:`<div class="aopts${long?" one":""}">${q.o.map((o,j)=>`<div class=aopt style="--i:${j}"><span class=altr>${AR[j]}</span><span class=otx>${imgTag(q.oi&&q.oi[j],"oimg")}${esc(o)}</span></div>`).join("")}</div>`}</div><div class=statline><span>✍️ أجاب ${n} من ${S.length}</span></div><button id=pz class=g>${paused?"▶ استئناف":"⏸ إيقاف مؤقت"}</button> <button id=rv>⏱ اكشف الإجابة</button><h4>📈 تقدم الطلاب</h4>${live()}</div>`}
+ else if(state=="r"){const ans=S.map(p=>p.a&&p.a[qi]),d=dist(q,ans),tot=ans.filter(Boolean).length,isC=j=>ptsOf(q)!==0&&(maskOf(q)&(1<<j));let body;
+  if(q.t==="x"){const f={};ans.forEach(a=>{if(a&&a.s){const k=nrm(a.s);f[k]=f[k]||{t:a.s,n:0,ok:isOk(q,a)};f[k].n++}});body=`<div class=xans>✓ ${q.o.map(esc).join(" / ")}</div>`+Object.values(f).sort((a,b)=>b.n-a.n).slice(0,8).map(x=>`<div class=lb><span>${x.ok?"✅":"❌"} ${esc(x.t)}</span><b>${x.n}</b></div>`).join("")}
+  else body=`<div class="aopts${q.o.some(t=>String(t).length>26)?" one":""}">${q.o.map((o,j)=>`<div class="aopt ${isC(j)?"right":ptsOf(q)===0?"":"dim"}" style="--i:${j}"><span class=altr>${AR[j]}</span><span class=otx>${imgTag(q.oi&&q.oi[j],"oimg")}${esc(o)} ${isC(j)?"✓":""}</span><span class=dn>${d[j]} (${tot?Math.round(d[j]/tot*100):0}٪)</span><i class=dbar style="width:${tot?d[j]/tot*100:0}%"></i></div>`).join("")}</div>`;
+  st.innerHTML=`<div class="card c"><div class=az><div class=aq><h3 class=atxt>${esc(q.q)}</h3>${imgTag(q.img)}</div>${body}</div><h3>🏆 المتصدرون</h3>${rows(S,5)}<button id=go>${qi+1<z.qs.length?"السؤال التالي ◀":"النتيجة النهائية 🏁"}</button></div>`}
+ else if(state=="g"){const M=Math.min(6,z.qs.length);st.innerHTML=`<div class="card c"><h2>${MD=="game"?"🎮 اللعبة جارية…":"🧠 الذاكرة جارية…"}</h2>${S.map(p=>({...p,gs:gs(p)})).sort((a,b)=>b.gs-a.gs).map(p=>`<div class=lb><span>${p.icon||"🙂"} ${esc(p.name)} ${fin1(p)?"🏁":"⏳"}</span><span>${MD=="game"?"":`✔ ${(p.g&&p.g.m)||0}/${M} · ✘ ${(p.g&&p.g.e)||0} · `}${p.gs}</span></div>`).join("")}<button id=eg>⏹ إنهاء الآن</button></div>`}
+ else{const top=S.slice(0,3),pd=(p,i)=>p?`<div class="pd p${i+1}"><b><em>${p.icon||"🙂"} ${esc(p.name)}</em></b><small>${p.s}</small></div>`:"";
+  st.innerHTML=`<div class="card c"><h2>🏁 انتهت اللعبة</h2><div class=podium>${pd(top[1],1)}${pd(top[0],0)}${pd(top[2],2)}</div>${S.length>3?S.slice(3).map((p,i)=>`<div class=lb><b>${i+4}</b><span>${p.icon||"🙂"} ${esc(p.name)}</span><b>${p.s}</b></div>`).join(""):""}<button id=rp>📊 التقرير</button> <button id=fin class=g>العودة لاختباراتي</button></div>`}}
+const revOf=qs=>qs.map(q=>({q:q.q,o:q.o,t:q.t||null,c:q.c,cs:q.t==="m"?(q.cs||[q.c]):null,p:ptsOf(q)}));
+function finish(){state="end";clearInterval(tkI);D.update(R("rooms/"+pin),{state:"end",rev:revOf(z.qs)});sfx.win();draw()}
+const next=()=>{qi++;clearTimeout(tm);music(false);if(qi>=z.qs.length)return finish();
+ state="q";paused=false;const q=z.qs[qi];T0=now();
+ D.update(R("rooms/"+pin),{state:"q",qi,ans:null,dist:null,paused:null,rem:null,cur:{q:q.q,o:q.t==="x"?null:q.o,t:q.t||null,p:ptsOf(q),img:q.img||null,oi:q.oi||null},t0:T0,tl:tlOf(q)});
+ tm=setTimeout(reveal,tlOf(q)*1000);startTick();draw()};
+function togglePause(){if(state!="q")return;const q=z.qs[qi];if(!paused){remMs=left();paused=true;clearTimeout(tm);D.update(R("rooms/"+pin),{paused:true,rem:remMs})}else{paused=false;T0=now()-(tlOf(q)*1000-remMs);D.update(R("rooms/"+pin),{paused:null,rem:null,t0:T0});tm=setTimeout(reveal,remMs)}draw()}
+async function reveal(){if(state!="q")return;state="r";clearTimeout(tm);clearInterval(tkI);paused=false;const q=z.qs[qi],ents=Object.entries(P),rk0={};
+ [...ents].sort((a,b)=>(b[1].score||0)-(a[1].score||0)).forEach(([id],i)=>rk0[id]=i+1);
+ const res={};ents.forEach(([id,p])=>{const a=p.a&&p.a[qi],ok=isOk(q,a),pts=award(q,a,T0);res[id]={ok,pts,s:(p.score||0)+pts,st:ok===true?(p.streak||0)+1:ok===false?0:(p.streak||0)}});
+ const rk1={};Object.entries(res).sort((a,b)=>b[1].s-a[1].s).forEach(([id],i)=>rk1[id]=i+1);
+ const up={};for(const[id,r]of Object.entries(res)){up[`players/${pin}/${id}/score`]=r.s;up[`players/${pin}/${id}/streak`]=r.st;up[`players/${pin}/${id}/r/${qi}`]={o:r.ok===null?-1:r.ok?1:0,p:r.pts,k:rk1[id],d:(rk0[id]||rk1[id])-rk1[id]}}
+ up[`rooms/${pin}/state`]="r";up[`rooms/${pin}/paused`]=null;up[`rooms/${pin}/ans`]=q.t==="x"?q.o:q.t==="m"?maskOf(q):q.c;up[`rooms/${pin}/dist`]=dist(q,ents.map(([,p])=>p.a&&p.a[qi]));
+ await D.update(R("/"),up);draw()}
+$("#stage").addEventListener("change",e=>{if(e.target.id=="skin"){skin=e.target.value;D.update(R("rooms/"+pin),{skin:skin||null})}});
+$("#stage").onclick=e=>{const t=e.target,i=t.id,cp=t.closest("[data-cp]"),kk=t.closest("[data-k]");
+ const sh=t.closest("[data-sh]");if(sh){navigator.share({title:sh.dataset.st||"انضم للعبة",text:(sh.dataset.st?sh.dataset.st+" — ":"")+"انضم للعبة",url:sh.dataset.sh}).catch(()=>{});return}
+ if(cp){copyTxt(cp.dataset.cp).then(()=>flash(cp,"✔ نُسخ"));return}
+ if(kk){const id=kk.dataset.k,p=P[id];if(confirm("طرد "+(p?p.name:"اللاعب")+" من الغرفة؟"))D.update(R("/"),{[`players/${pin}/${id}`]:null,[`rooms/${pin}/ban/${id}`]:true});return}
+ if(i=="go"){music(false);(MD!="q"&&state=="lobby"?startMem():next())}else if(i=="lk"){locked=!locked;D.update(R("rooms/"+pin),{locked:locked||null});draw()}else if(i=="pz")togglePause();else if(i=="eg")endMem();else if(i=="hr")openRep(pin);else if(i=="hc"){D.update(R("rooms/"+pin),{state:"closed"});t.disabled=true}else if(i=="rv")reveal();else if(i=="rp")openRep(pin);else if(i=="fin"){clearInterval(tkI);music(false);stopP&&stopP();V("lib")}};
+toolbar({musicBtn:true});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>

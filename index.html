@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ساحة الألعاب التعليمية</title>
+<meta name="description" content="العب مع صفّك: أدخل رمز اللعبة، أو ادخل كمعلم لإنشاء اختبار وإدارة اللعبة.">
+<meta name="theme-color" content="#0f2a78">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#160f3a;--ink2:#221856;--line:rgba(255,255,255,.16);
+  --coral:#ff4d6d;--cobalt:#3b82f6;--amber:#ffc233;--mint:#22c55e;
+  --acc:var(--amber);--acc-ink:#2a1d00;
+  --display:Lalezar,Cairo,sans-serif;--body:Cairo,Tahoma,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--body);color:#fff;background:var(--ink);min-height:100vh;min-height:100dvh;overflow-x:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(60% 50% at 50% 38%,color-mix(in srgb,var(--acc) 26%,transparent),transparent 70%),radial-gradient(40% 40% at 8% 100%,rgba(255,77,109,.18),transparent 70%),radial-gradient(40% 40% at 100% 0,rgba(59,130,246,.2),transparent 70%);transition:background .6s}
+body[data-role=student]{--acc:var(--amber);--acc-ink:#2a1d00}
+body[data-role=teacher]{--acc:var(--cobalt);--acc-ink:#fff}
+
+/* ===== الأشكال الطافية ===== */
+#shapes{position:fixed;inset:0;z-index:1;overflow:hidden}
+.sh{position:absolute;display:block;cursor:pointer;will-change:transform;-webkit-tap-highlight-color:transparent;
+  animation:drop .9s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--dl,0s)}
+.sh i{display:block;width:100%;height:100%;animation:bob var(--bd,7s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+.sh svg{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 0 rgba(0,0,0,.28))}
+.sh.pop{animation:popout .35s ease-in forwards}
+@keyframes drop{from{opacity:0;transform:translateY(-120vh) rotate(-140deg)}to{opacity:1}}
+@keyframes bob{from{transform:translateY(-10px) rotate(-6deg)}to{transform:translateY(12px) rotate(8deg)}}
+@keyframes popout{to{transform:scale(1.7);opacity:0}}
+.sh.back{animation:drop .7s cubic-bezier(.2,1.4,.4,1) both}
+.pt{position:fixed;z-index:60;width:10px;height:10px;border-radius:2px;pointer-events:none;animation:pt .8s ease-out forwards}
+@keyframes pt{to{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.2);opacity:0}}
+
+/* ===== التخطيط ===== */
+.wrap{position:relative;z-index:5;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:max(18px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+.top{width:100%;max-width:980px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:1.25rem;letter-spacing:.2px}
+.mark{width:34px;height:34px;display:grid;grid-template:1fr 1fr/1fr 1fr;gap:3px;transform:rotate(-8deg)}
+.mark b{border-radius:4px}.mark b:nth-child(1){background:var(--coral);border-radius:50% 4px 4px 4px}.mark b:nth-child(2){background:var(--cobalt)}.mark b:nth-child(3){background:var(--amber)}.mark b:nth-child(4){background:var(--mint);border-radius:4px 4px 50% 4px}
+.snd{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font-size:1.2rem;cursor:pointer;backdrop-filter:blur(6px)}
+.snd:hover{background:rgba(255,255,255,.16)}
+
+main{width:100%;max-width:560px;margin:auto;padding:22px 0;text-align:center}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,9vw,4.4rem);line-height:1.1;margin:0 0 8px;text-shadow:0 5px 0 rgba(0,0,0,.28);animation:rise .8s .55s cubic-bezier(.2,1.2,.4,1) both}
+.sub{margin:0 auto 22px;max-width:30em;color:rgba(255,255,255,.82);font-size:1.08rem;line-height:1.8;animation:rise .8s .7s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96)}}
+
+.box{background:rgba(22,15,58,.72);border:2px solid var(--line);border-radius:28px;padding:10px 10px 22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 22px 60px rgba(0,0,0,.4),0 8px 0 rgba(0,0,0,.25);animation:rise .8s .85s cubic-bezier(.2,1.2,.4,1) both}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:4px;background:rgba(255,255,255,.07);border-radius:20px;margin-bottom:20px}
+.tab{position:relative;border:0;border-radius:16px;background:none;color:rgba(255,255,255,.75);font:inherit;font-weight:800;font-size:1rem;padding:12px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:color .2s,background .2s,transform .15s}
+.tab span{font-size:1.5rem;line-height:1.1;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+.tab:hover{color:#fff}
+.tab[aria-selected=true]{background:var(--acc);color:var(--acc-ink);box-shadow:0 5px 0 color-mix(in srgb,var(--acc) 55%,#000);transform:translateY(-2px)}
+.tab[aria-selected=true] span{transform:scale(1.25) rotate(-6deg)}
+.tab:focus-visible,.btn:focus-visible,.snd:focus-visible,#pin:focus-visible,.lnk:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.panel{padding:0 12px;animation:swap .38s cubic-bezier(.2,1.3,.4,1)}
+.panel[hidden]{display:none}
+@keyframes swap{from{opacity:0;transform:translateY(12px) scale(.97)}}
+.lab{display:block;font-weight:800;margin-bottom:10px;color:rgba(255,255,255,.9)}
+#pin{width:100%;font-family:var(--display);font-size:clamp(2.2rem,10vw,3.2rem);text-align:center;letter-spacing:.28em;padding:12px 6px 6px 6px;border-radius:20px;border:3px solid transparent;background:#fff;color:#2a1f5c;caret-color:var(--coral);box-shadow:inset 0 -6px 0 rgba(0,0,0,.08);direction:ltr}
+#pin::placeholder{color:#c9c2e6;letter-spacing:.28em}
+#pin.bad{animation:shake .45s;border-color:var(--coral)}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.dots{display:flex;gap:8px;justify-content:center;margin:12px 0 18px}
+.dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.2);transition:background .15s,transform .2s cubic-bezier(.3,2,.5,1)}
+.dots i.on{background:var(--amber);transform:scale(1.35)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;border:0;border-radius:18px;font:inherit;font-family:var(--display);font-size:1.45rem;cursor:pointer;text-decoration:none;
+  background:var(--acc);color:var(--acc-ink);box-shadow:0 7px 0 color-mix(in srgb,var(--acc) 50%,#000);transition:transform .08s,box-shadow .08s,filter .2s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(5px);box-shadow:0 2px 0 color-mix(in srgb,var(--acc) 50%,#000)}
+.btn.ghost{background:rgba(255,255,255,.1);color:#fff;box-shadow:0 7px 0 rgba(0,0,0,.28);font-size:1.15rem;min-height:52px;margin-top:16px;font-family:var(--body);font-weight:800}
+.btn.ghost:active{box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.note{margin:14px 0 0;font-size:.92rem;color:rgba(255,255,255,.7);line-height:1.8}
+.desc{margin:0 0 20px;font-size:1.05rem;line-height:1.9;color:rgba(255,255,255,.9)}
+.steps{display:flex;justify-content:center;gap:16px;margin:16px 0 0;padding:0;list-style:none;font-size:.9rem;color:rgba(255,255,255,.75);flex-wrap:wrap}
+.steps li{display:flex;align-items:center;gap:6px}
+.steps b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.16);font-size:.8rem}
+.foot{margin-top:14px;font-size:.85rem;color:rgba(255,255,255,.55)}
+.lnk{color:inherit}
+
+@media (max-width:520px){.brand span{display:none}.panel{padding:0 6px}.tab{font-size:.92rem}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .sh i{animation:none}
+}
+</style>
+<link rel=stylesheet href=skin.css><script src=skin.js defer></script></head>
+<body data-role="student">
+<div id="shapes" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="mark" aria-hidden="true"><b></b><b></b><b></b><b></b></div><span>ساحة الألعاب التعليمية</span></div>
+    <button class="snd" id="snd" type="button" aria-label="كتم الصوت" title="الصوت">🔊</button>
+  </header>
+
+  <main>
+    <img class="hero-banner" src="art/hero.webp" width="1112" height="300" alt="ساحة الألعاب التعليمية: تعلّم .. العب .. تميّز" fetchpriority="high">
+    <div class="hero">
+      <div class="plaque-wrap">
+        <h1 class="plaque"><span>ساحة</span><span>الألعاب التعليمية</span></h1>
+        <div class="tagr">تعلّم .. العب .. تميّز</div>
+      </div>
+      <img class="hero-falcon" src="art/falcon-hello.webp" alt="" width="265" height="250">
+    </div>
+    <p class="sub">تعلّم باللعب مع صفّك. اختر دورك وابدأ.</p>
+
+    <section class="box" aria-label="الدخول">
+      <div class="tabs" role="tablist" aria-label="اختر دورك">
+        <button class="tab" role="tab" id="t-student" aria-selected="true" aria-controls="p-student" data-role="student"><span aria-hidden="true">🎮</span>طالب</button>
+        <button class="tab" role="tab" id="t-teacher" aria-selected="false" aria-controls="p-teacher" data-role="teacher" tabindex="-1"><span aria-hidden="true">🎓</span>معلم</button>
+      </div>
+
+      <div class="panel" id="p-student" role="tabpanel" aria-labelledby="t-student">
+        <form id="jf" autocomplete="off">
+          <label class="lab" for="pin">رمز اللعبة</label>
+          <input id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="······" aria-describedby="pinh" enterkeyhint="go">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <button class="btn" type="submit">انضم إلى اللعبة</button>
+        </form>
+        <p class="note" id="pinh">يظهر الرمز على شاشة المعلم.</p>
+        <ol class="steps"><li><b>1</b>أدخل الرمز</li><li><b>2</b>اكتب اسمك</li><li><b>3</b>العب</li></ol>
+      </div>
+
+      <div class="panel" id="p-teacher" role="tabpanel" aria-labelledby="t-teacher" hidden>
+        <p class="desc">أنشئ اختباراً، وشارك رمزه مع الصف، وتابع النتائج لحظة بلحظة.</p>
+        <a class="btn" href="teacher.html" data-go>دخول المعلم</a>
+        <a class="btn ghost" href="games.html" data-go>جرّب الألعاب بلا حساب</a>
+      </div>
+    </section>
+
+    <p class="foot">اضغط على الأشكال لتجرّبها · <a class="lnk" href="admin.html">دخول المشرف</a></p>
+  </main>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let AC=null,muted=false;try{muted=localStorage.getItem('arena_mute')==='1'}catch(e){}
+const sb=$('#snd'),paint=()=>{sb.textContent=muted?'🔇':'🔊';sb.setAttribute('aria-label',muted?'تشغيل الصوت':'كتم الصوت')};paint();
+const ctx=()=>{if(AC)return AC;try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}return AC};
+const tone=(f,d=.12,type='sine',v=.07,at=0)=>{if(muted)return;const c=ctx();if(!c)return;if(c.state==='suspended')c.resume();const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.02)};
+const SC=[523.25,587.33,659.25,783.99,880,1046.5,1174.66];
+const sfx={
+  pop:i=>{tone(SC[i%SC.length],.18,'triangle',.09);tone(SC[i%SC.length]*2,.1,'sine',.04,.04)},
+  tick:n=>tone(440+n*55,.06,'triangle',.06),
+  back:()=>tone(300,.07,'triangle',.05),
+  tab:i=>{tone(392+i*130,.09,'square',.04);tone(523+i*130,.12,'triangle',.06,.07)},
+  err:()=>{tone(180,.2,'sawtooth',.07);tone(140,.25,'sawtooth',.07,.12)},
+  ok:()=>[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,.16,'triangle',.08,i*.08)),
+  go:()=>[392,523.25,659.25].forEach((f,i)=>tone(f,.1,'triangle',.06,i*.06))
+};
+sb.onclick=()=>{muted=!muted;try{localStorage.setItem('arena_mute',muted?'1':'0')}catch(e){}paint();if(!muted)sfx.ok()};
+
+/* ===== الأشكال ===== */
+const COL=['#ff4d6d','#3b82f6','#ffc233','#22c55e'];
+const SVG=[
+ c=>`<svg viewBox="0 0 100 100"><path d="M50 8 94 88H6z" fill="${c}" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linejoin="round"/></svg>`,
+ c=>`<svg viewBox="0 0 100 100"><path d="M50 4 96 50 50 96 4 50z" fill="${c}" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linejoin="round"/></svg>`,
+ c=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="${c}" stroke="#fff" stroke-opacity=".5" stroke-width="3"/></svg>`,
+ c=>`<svg viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" rx="10" fill="${c}" stroke="#fff" stroke-opacity=".5" stroke-width="3"/></svg>`
+];
+const layer=$('#shapes'),mob=innerWidth<700,N=mob?11:18,shapes=[];
+const pos=[];for(let i=0;i<N;i++){let x,y,tries=0;do{x=Math.random()*94+1;y=Math.random()*92+2;if(mob)y=Math.random()<.45?Math.random()*9+1:Math.random()*11+86;tries++}while(tries<60&&!mob&&x>20&&x<76&&y>6&&y<96);pos.push([x,y])}
+pos.forEach(([x,y],i)=>{
+  const s=document.createElement('span'),sz=(mob?26:30)+Math.random()*(mob?44:64),d=.2+Math.random()*.8;
+  s.className='sh';s.style.cssText=`left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;opacity:${.55+d*.4};--dl:${(i*.07).toFixed(2)}s;--bd:${(5+Math.random()*6).toFixed(1)}s;z-index:${Math.round(d*10)}`;
+  s.dataset.d=d.toFixed(2);s.dataset.i=i;s.innerHTML='<i>'+SVG[i%4](COL[(i+(i>>2))%4])+'</i>';
+  layer.appendChild(s);shapes.push(s);
+});
+const burst=(x,y,col)=>{if(RM)return;for(let i=0;i<14;i++){const p=document.createElement('i');p.className='pt';const a=Math.random()*6.28,r=40+Math.random()*80;p.style.cssText=`left:${x}px;top:${y}px;background:${col};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;--r:${Math.random()*540-270}deg`;document.body.appendChild(p);setTimeout(()=>p.remove(),850)}};
+shapes.forEach(s=>s.addEventListener('pointerdown',e=>{
+  e.preventDefault();const r=s.getBoundingClientRect(),col=COL[(+s.dataset.i+((+s.dataset.i)>>2))%4];
+  sfx.pop(+s.dataset.i);burst(r.left+r.width/2,r.top+r.height/2,col);
+  s.classList.add('pop');setTimeout(()=>{s.classList.remove('pop');s.classList.add('back')},900);setTimeout(()=>s.classList.remove('back'),1700);
+}));
+if(!RM&&matchMedia('(hover:hover)').matches){let raf=0,mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(!raf)raf=requestAnimationFrame(()=>{raf=0;shapes.forEach(s=>{const d=+s.dataset.d;s.style.transform=`translate(${(-mx*60*d).toFixed(1)}px,${(-my*40*d).toFixed(1)}px)`})})},{passive:true})}
+
+/* ===== الأدوار ===== */
+const tabs=$$('.tab'),roles=tabs.map(t=>t.dataset.role);
+function setRole(r,snd){const i=roles.indexOf(r);if(i<0)return;document.body.dataset.role=r;
+  tabs.forEach((t,k)=>{const on=k===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
+  roles.forEach(x=>{const p=$('#p-'+x);p.hidden=x!==r});
+  try{localStorage.setItem('arena_role',r)}catch(e){}
+  if(snd)sfx.tab(i);history.replaceState(null,'','#'+r);}
+tabs.forEach((t,k)=>{t.onclick=()=>{setRole(t.dataset.role,1)};
+  t.onkeydown=e=>{let n=-1;if(e.key==='ArrowLeft')n=(k+1)%roles.length;else if(e.key==='ArrowRight')n=(k+roles.length-1)%roles.length;if(n>=0){e.preventDefault();tabs[n].focus();setRole(roles[n],1)}}});
+
+/* ===== رمز اللعبة ===== */
+const pin=$('#pin'),dots=$$('.dots i');let last=0;
+const sync=()=>{const n=pin.value.length;dots.forEach((d,i)=>d.classList.toggle('on',i<n));if(n>last)sfx.tick(n);else if(n<last)sfx.back();last=n};
+pin.addEventListener('input',()=>{pin.value=pin.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'').slice(0,6);sync()});
+$('#jf').onsubmit=e=>{e.preventDefault();const v=pin.value.trim();
+  if(v.length<4){pin.classList.remove('bad');void pin.offsetWidth;pin.classList.add('bad');sfx.err();if(navigator.vibrate)navigator.vibrate(80);pin.focus();return}
+  sfx.ok();burst(innerWidth/2,innerHeight/2,'#ffc233');setTimeout(()=>{location.href='play.html?pin='+encodeURIComponent(v)},RM?0:420)};
+$$('[data-go]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();sfx.go();setTimeout(()=>{location.href=a.href},RM?0:260)}));
+
+/* ===== البداية ===== */
+const q=new URLSearchParams(location.search);let r=location.hash.slice(1);
+if(!roles.includes(r)){r='student';try{const s=localStorage.getItem('arena_role');if(roles.includes(s))r=s}catch(e){}}
+if(q.get('pin')){r='student';pin.value=q.get('pin').replace(/\D/g,'').slice(0,6);sync()}
+setRole(r,0);
+if(r==='student'&&!matchMedia('(pointer:coarse)').matches)setTimeout(()=>pin.focus({preventScroll:true}),1200);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>
