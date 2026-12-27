@@ -2,7 +2,7 @@
 if(window!==top||/live=1|dged/.test(location.search))return;
 const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],home=q('#home'),list=q('#tlist');
 if(!home||!list)return;
-const ART={'من سيربح المليون':'mill','اختيار من متعدد':'quiz','عجلة الحظ':'wheel','صح أم خطأ':'tf','صناديق المفاجآت':'boxes','سباق الخيل':'race','فرقعة البالونات':'balloon','لعبة الطيران':'plane'};
+const ART={'من سيربح المليون':'mill','اختيار من متعدد':'quiz','عجلة الحظ':'wheel','صح أم خطأ':'tf','صناديق المفاجآت':'boxes','سباق الخيل':'race','فرقعة البالونات':'balloon','لعبة الطيران':'plane','أسئلة بالصور':'pic','اكتب الإجابة':'type','توصيل ومطابقة':'match','لعبة الذاكرة':'memory','تصنيف المجموعات':'groups','اكتشف الأجزاء':'parts','ترتيب الحروف':'letters','المشنقة':'hang','الكلمة المفقودة':'missing','ترتيب الجمل':'order','كلمات متقاطعة':'cross','بحث عن الكلمات':'search','ضرب الخلد':'mole','مطاردة المتاهة':'maze','الأفعى':'snake','وضع المعلّم':'team','قلب البلاطات':'tiles','بطاقات تعليمية':'flash'};
 const TABS=['أسئلة وإجابات','مطابقة وتصنيف','كلمات','حركة','أدوات الفصل'];
 const gx=document.createElement('div');gx.id='gx';
 gx.innerHTML=`<button class=gs type=button aria-label="الصوت"></button><div class=gh><img class=gf src=art/games/bird.webp alt=""><div><h1>اختر لعبتك</h1><p>تعلّم .. العب .. تميّز</p></div></div>
@@ -12,10 +12,10 @@ gx.innerHTML=`<button class=gs type=button aria-label="الصوت"></button><div
 <div class=gp><div class=gg></div><div class=gd></div></div>`;
 const bar=document.createElement('nav');bar.id='gbar';
 bar.innerHTML='<button data-go=tabQl>الأسئلة</button><button data-go=tabPv>المعاينة</button><button data-go=tabSt>إعدادات القالب</button>';
-home.prepend(gx);home.append(bar);document.body.classList.add('gskin');
+const lay=q('.layout'),wide=matchMedia('(min-width:900px)');lay.firstElementChild.classList.add('gold');lay.prepend(gx);home.append(bar);document.body.classList.add('gskin');
 const grid=gx.querySelector('.gg'),src=all('#tlist .tc');
 const board=()=>q('#tabPv').closest('.board')||q('#tabPv').parentElement;
-const show=el=>el.scrollIntoView({behavior:'smooth',block:'start'});
+const show=el=>{if(wide.matches&&el===board())return;el.scrollIntoView({behavior:'smooth',block:'start'})};
 let cat=0,page=0;
 const FIRST=['اختيار من متعدد','من سيربح المليون','صح أم خطأ','عجلة الحظ','سباق الخيل','صناديق المفاجآت','لعبة الطيران','فرقعة البالونات'];
 const nm=t=>t.querySelector('b').textContent;
