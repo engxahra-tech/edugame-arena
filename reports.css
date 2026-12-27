@@ -1,0 +1,31 @@
+/* شاشة التقارير */
+#lib #reps.rlist:not([hidden]){display:flex;flex-direction:column;gap:10px;max-width:780px;margin:30px auto 16px;padding:0 14px 14px;background:#fff8e8;border:5px solid #ffb81f;border-radius:28px;box-shadow:0 8px 0 rgba(0,0,0,.2);direction:rtl}
+#reps .rhead{margin:-28px auto 0;width:min(100%,430px);padding:10px 30px 18px;text-align:center;background:url(art/home/ribbon.webp) center/100% 100%;color:#0f2a78;font:800 1.15rem "Baloo Bhaijaan 2",Cairo,sans-serif}
+#lib #reps .rf{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0;padding:0;background:none;border:0;box-shadow:none}
+#lib #reps .rf button{display:flex;align-items:center;justify-content:center;gap:6px;height:52px;min-width:0;padding:0 2px 3px;border:0;border-radius:30px;box-shadow:none;background:url(art/rep/f-off.webp) center/100% 100%;color:#0f2a78;font:900 1rem Cairo,sans-serif}
+#lib #reps .rf button.on{background-image:url(art/rep/f-on.webp);color:#3a2300}
+#lib #reps .rf small{background:none;color:inherit;font-size:1rem;padding:0}
+#lib #reps .rpd{display:flex;justify-content:center;margin:0}
+#lib #reps select{width:min(100%,360px);height:44px;border:2px solid #c9d3ee;border-radius:30px;background-color:#f3f6ff;color:#0f2a78;font:900 1rem Cairo,sans-serif;text-align:center;text-align-last:center}
+#lib #reps .rrow{display:grid;grid-template-columns:54px 1fr 62px;grid-template-areas:none;align-items:center;column-gap:8px;width:100%;min-height:96px;margin:0;padding:8px 10px;background:#fdf0cf;border:2px solid #efc56a;border-radius:20px;box-shadow:0 4px 0 rgba(160,100,0,.2)}
+#lib #reps .rrow .go{grid-area:1/1;width:52px;height:52px;margin:0;border:0;box-shadow:none;background:url(art/rep/play.webp) center/contain no-repeat}
+#lib #reps .rrow .go::before,#lib #reps .rrow .go::after{content:none}
+#lib #reps .rrow .rt{grid-area:1/2;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;color:#0f2a78}
+#lib #reps .rrow .rt b{font:900 1.05rem Cairo,sans-serif;color:#0f2a78;overflow-wrap:anywhere}
+#lib #reps .rrow .rt small{font:700 .82rem Cairo,sans-serif;color:#1d2f66}
+#lib #reps .rrow .ri{grid-area:1/3;width:62px;height:56px;margin:0;padding:0;background:none;border:0;box-shadow:none}
+#lib #reps .ri img{width:100%;height:100%;object-fit:contain}
+#lib #reps .chip{display:flex;align-items:center;justify-content:center;width:164px;max-width:100%;height:44px;margin:0;padding:0 8px 3px;border:0;border-radius:0;background:url(art/rep/c-hw.webp) center/100% 100%;color:#3a2300;font:900 .85rem Cairo,sans-serif;white-space:nowrap}
+#lib #reps .chip.dn{background:url(art/rep/c-done.webp) center/100% 100%;color:#fff}
+#lib #reps .chip.go2{background:url(art/rep/c-go.webp) center/100% 100%;color:#fff}
+#reps .rinfo{margin:0;text-align:center;font:800 .82rem Cairo,sans-serif;color:#0f2a78}
+@media (min-width:640px){
+#lib #reps .rrow{grid-template-columns:54px 176px 1fr 70px}
+#lib #reps .rrow .rt{display:contents}
+#lib #reps .rrow .chip{grid-area:1/2/3/3}
+#lib #reps .rrow .rt b{grid-area:1/3;align-self:end;text-align:right}
+#lib #reps .rrow .rt small{grid-area:2/3;align-self:start;text-align:right}
+#lib #reps .rrow .go,#lib #reps .rrow .ri{grid-row:1/3}
+#lib #reps .rrow .ri{grid-column:4}
+}
+@media (min-width:640px){#lib #reps .rrow .chip{align-self:center!important}}
