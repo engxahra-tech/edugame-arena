@@ -29,3 +29,11 @@
 #lib #reps .rrow .ri{grid-column:4}
 }
 @media (min-width:640px){#lib #reps .rrow .chip{align-self:center!important}}
+
+/* إصلاح: تقارب العنوان والتاريخ، ومساحة للشريط السفلي */
+#lib #reps.rlist:not([hidden]){margin-bottom:calc(130px + env(safe-area-inset-bottom))}
+#lib #reps .rrow{align-content:center}
+@media (min-width:640px){
+#lib #reps .rrow{row-gap:2px;grid-template-rows:auto auto}
+#lib #reps .rrow .rt b,#lib #reps .rrow .rt small{line-height:1.5;margin:0}
+}
