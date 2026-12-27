@@ -1,0 +1,31 @@
+#fx{position:fixed;top:0;left:50%;translate:-50%;width:max(100vw,56.28vh);aspect-ratio:941/1672;pointer-events:none;z-index:0;overflow:hidden}
+#fx i{position:absolute;display:block;translate:-50% -50%;border-radius:50%}
+.lamp{width:20%;aspect-ratio:1;background:radial-gradient(#ffd86a99,#ffb02e33 40%,transparent 70%);animation:glow 3s ease-in-out infinite alternate}
+.star{width:11px;height:11px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 2.4s ease-in-out infinite}
+.dust{width:6px;height:6px;background:#ffe27a;box-shadow:0 0 8px 2px #ffc233;animation:float 9s linear infinite}
+@keyframes glow{from{opacity:.25;scale:.85}to{opacity:1;scale:1.1}}
+@keyframes twinkle{0%,100%{opacity:0;scale:.3}50%{opacity:1;scale:1.2}}
+@keyframes float{from{opacity:0;transform:translateY(0)}20%,75%{opacity:.9}to{opacity:0;transform:translate(30px,-160px)}}
+@keyframes breathe{50%{transform:translateY(-7px) rotate(1.2deg)}}
+@keyframes hop{30%{transform:translateY(-26px) rotate(-5deg)}60%{transform:translateY(0) scale(1.06,.94)}}
+@keyframes pulse{50%{scale:1.035;filter:brightness(1.12)}}
+@keyframes step{0%,24%,100%{translate:0 0}12%{translate:0 -10px}}
+@keyframes enter{from{opacity:0;transform:translateY(30px) scale(.94)}}
+.falcon{animation:breathe 3.6s ease-in-out infinite;transform-origin:50% 100%;cursor:pointer}
+.falcon.hop{animation:hop .7s ease}
+.title{animation:enter .7s both}
+.box{animation:enter .7s .15s backwards}
+#jf .btn,#p-teacher .btn:not(.ghost){animation:pulse 1.8s ease-in-out infinite}
+.steps li{animation:step 4.5s ease-in-out infinite}
+.steps li:nth-child(2){animation-delay:1.5s}.steps li:nth-child(3){animation-delay:3s}
+@media (min-width:900px) and (min-aspect-ratio:4/3){
+#fx{top:50%;translate:-50% -50%;width:min(100vw,177.68vh);aspect-ratio:1672/941;z-index:4}
+.lamp{width:11%}
+.shine{width:19%;height:13%;border-radius:18%!important;box-shadow:0 0 22px 8px #fff3a0;opacity:0;animation:shine 4.5s infinite}
+.box,.title{animation:none}
+.wrap::before{content:"";position:absolute;inset:0;pointer-events:none;background:inherit;clip-path:polygon(10% 27%,15% 17%,28% 16%,33% 33%,33% 60%,31% 75%,27% 82%,13% 82%,10% 70%,8% 55%)}
+.wrap::before,.wrap::after{transform-origin:22% 81%;animation:idle 3.6s ease-in-out infinite}
+}
+@keyframes idle{50%{transform:scale(1.014)}}
+@keyframes shine{0%,30%,100%{opacity:0}12%{opacity:.8}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.star,.dust,.shine{display:none!important}}
