@@ -321,3 +321,14 @@ body #pin.bad{filter:drop-shadow(0 0 6px #e5484d)}
 .qbox.pst button[id]:active{background:rgba(0,0,0,.12);transform:none;box-shadow:none}
 .qbox.pst #pai.said{background:#0f2a78;color:#fff;font:800 max(10px,2cqw) var(--display)}
 .qbox.pst .pst-tip{padding:0 2.2cqw;font-size:max(8.5px,2.15cqw)}
+
+/* شريط تمرير واحد بمقاس المرسوم في التصميم */
+.qbox.qwide.pst textarea#pdt{position:absolute!important;left:3.32%!important;top:43.7%!important;width:93%!important;height:38.9%!important;overflow-y:scroll!important;scrollbar-width:auto!important;scrollbar-color:auto!important;}
+.qbox.qwide.pst textarea#pdt::-webkit-scrollbar{width:min(37px,4.4vw,calc((100vh - 16px)*.05))}
+.qbox.qwide.pst textarea#pdt::-webkit-scrollbar-track{background:#c3ddff}
+.qbox.qwide.pst textarea#pdt::-webkit-scrollbar-thumb{background:#77787f;background-clip:padding-box;border:solid transparent;border-width:0 calc(min(37px,4.4vw,calc((100vh - 16px)*.05))*.22);border-radius:999px;min-height:40px}
+.qbox.qwide.pst textarea#pdt::-webkit-scrollbar-button{display:none}
+.qbox.qwide.pst textarea#pdt::-webkit-scrollbar-button:single-button{display:block;width:min(37px,4.4vw,calc((100vh - 16px)*.05));height:calc(min(37px,4.4vw,calc((100vh - 16px)*.05))*1.2)}
+.qbox.qwide.pst textarea#pdt::-webkit-scrollbar-button:single-button:vertical:decrement{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath fill='%23104bd0' stroke='%23104bd0' stroke-width='4' stroke-linejoin='round' d='M11 34L25 15L39 34Z'/%3E%3C/svg%3E") center/100% 100% no-repeat #c3ddff}
+.qbox.qwide.pst textarea#pdt::-webkit-scrollbar-button:single-button:vertical:increment{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath fill='%23104bd0' stroke='%23104bd0' stroke-width='4' stroke-linejoin='round' d='M11 16L25 35L39 16Z'/%3E%3C/svg%3E") center/100% 100% no-repeat #c3ddff}
+@supports not selector(::-webkit-scrollbar){.qbox.qwide.pst textarea#pdt{scrollbar-color:#77787f #c3ddff!important}}
