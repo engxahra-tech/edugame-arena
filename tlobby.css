@@ -1,0 +1,129 @@
+/* ===== شاشة انتظار الطلاب (الردهة) — مطابقة للوحة ChatGPT المعتمدة =====
+   عرض البطاقة المرجعي 517px ← الوحدة --u = عرض البطاقة / 517
+   تنطبق فقط عندما يكون المعلم في غرفة الانتظار: body[data-v=host][data-hs=lobby] */
+
+body.tch[data-v=host][data-hs=lobby]{
+ --cw:min(calc(100vw - 12px),calc((100vh - 26px)/2.04),700px);
+ --cw:min(calc(100vw - 12px),calc((100dvh - 26px)/2.04),700px);
+ --u:calc(var(--cw)/517);
+ background:transparent!important}
+/* خلفية مكتبة المدرسة نفسها المستخدمة في لوحة المعلم */
+body.tch[data-v=host][data-hs=lobby]::before,body.tch[data-v=host][data-hs=lobby]::after{display:block}
+body.tch[data-v=host][data-hs=lobby] .th{display:none}
+body.tch[data-v=host][data-hs=lobby] main{max-width:none;margin:0;padding:calc(var(--u)*12) 0 calc(var(--u)*40)}
+body.tch[data-v=host][data-hs=lobby] #host{margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+body.tch[data-v=host][data-hs=lobby] #stage{display:block}
+
+@keyframes lbPop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes lbPulse{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.12) saturate(1.15)}}
+@keyframes lbTw{0%,100%{opacity:.1;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1) rotate(25deg)}}
+@keyframes lbPlop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes lbBob{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(var(--u)*-4))}}
+
+/* ---------- البطاقة ---------- */
+.card.c.lob,body.tch main>section#host .card.c.lob{position:relative;isolation:isolate;width:var(--cw);max-width:none;margin:0 auto;padding:calc(var(--u)*23) calc(var(--u)*23) calc(var(--u)*34);
+ box-sizing:border-box;border:0!important;border-radius:calc(var(--u)*52);background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:#fff;text-align:center;
+ box-shadow:0 calc(var(--u)*16) calc(var(--u)*44) rgba(2,8,50,.6)!important;animation:lbPop .5s ease both}
+.card.c.lob::after{content:"";position:absolute;inset:calc(var(--u)*21);border-radius:calc(var(--u)*34);z-index:-1;
+ background:url(art/lobby/bg.webp) center top/100% auto no-repeat,#101e5a}
+.card.c.lob::before{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;box-sizing:border-box;border:calc(var(--u)*23) solid transparent;
+ border-image-source:url(art/lobby/frame.webp);border-image-slice:80;border-image-width:calc(var(--u)*80);border-image-repeat:stretch}
+
+/* ---------- الغلاف: الصقر + لوحة «رمز اللعبة» ---------- */
+.lob .lhero{position:relative;height:calc(var(--u)*198);z-index:1}
+.lob .lfal{position:absolute;left:calc(var(--u)*12);top:calc(var(--u)*-4);width:calc(var(--u)*256);height:auto;z-index:1;pointer-events:none;user-select:none;-webkit-mask-image:linear-gradient(#000 90%,transparent);mask-image:linear-gradient(#000 90%,transparent)}
+.lob .lplq{position:absolute;left:calc(var(--u)*241);top:calc(var(--u)*66);width:calc(var(--u)*224);aspect-ratio:433/144;background:url(art/lobby/plaque.webp) center/100% 100% no-repeat;z-index:2}
+.lob .ltt{position:absolute;left:calc(var(--u)*236);top:calc(var(--u)*146);width:calc(var(--u)*234);z-index:2;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1)}
+.lob .ltt b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 max(11px,calc(var(--u)*19))/1.25 var(--display);color:#fff;text-shadow:0 calc(var(--u)*2) 0 rgba(5,15,80,.85),0 0 calc(var(--u)*8) rgba(5,15,80,.7)}
+.lob .ltt small{max-width:100%;overflow:hidden;word-break:break-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font:700 max(9px,calc(var(--u)*13))/1.25 var(--display);color:#ffe9a0;opacity:.95;text-shadow:0 1px 0 rgba(5,15,80,.8);direction:ltr;text-align:center}
+
+/* ---------- شريط الرمز ---------- */
+.lob .lcode{position:relative;z-index:3;width:calc(var(--u)*400);aspect-ratio:606/137;margin:0 auto;background:url(art/lobby/codebar.webp) center/100% 100% no-repeat;display:grid;place-items:center}
+.lob .lcode b{display:block;font:800 max(26px,calc(var(--u)*62))/1 var(--display);letter-spacing:.06em;padding-inline-start:.06em;
+ background:linear-gradient(180deg,#fffbd6 0%,#ffe760 36%,#ffc41c 62%,#f39200 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(calc(var(--u)*1.5) 0 0 #6a2e00) drop-shadow(calc(var(--u)*-1.5) 0 0 #6a2e00) drop-shadow(0 calc(var(--u)*1.5) 0 #6a2e00) drop-shadow(0 calc(var(--u)*-1.5) 0 #6a2e00) drop-shadow(0 calc(var(--u)*4) 0 #5a2600);
+ transform:skewX(-6deg);margin-top:calc(var(--u)*-2)}
+
+/* ---------- QR ---------- */
+.lob .lqr{position:relative;z-index:3;width:calc(var(--u)*202);aspect-ratio:287/280;margin:calc(var(--u)*-2) auto 0;background:url(art/lobby/qrframe.webp) center/100% 100% no-repeat;padding:calc(var(--u)*23);box-sizing:border-box;
+ filter:drop-shadow(0 calc(var(--u)*5) calc(var(--u)*6) rgba(0,0,0,.35))}
+.lob #qr{width:100%;height:100%;background:#fff;border-radius:calc(var(--u)*6);overflow:hidden;display:grid;place-items:center;margin:0}
+.lob #qr svg{width:100%;height:100%;display:block}
+
+/* ---------- الطلاب المتصلون (وجوه بأسماء حيّة) ---------- */
+.lob .lgrid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,calc(var(--u)*122));column-gap:calc(var(--u)*17);row-gap:0;justify-content:center;align-content:start;
+ margin:calc(var(--u)*-12) auto 0;min-height:calc(var(--u)*238);max-height:calc(var(--u)*358);overflow-y:auto;overflow-x:hidden;padding:calc(var(--u)*10) calc(var(--u)*4) 0;box-sizing:content-box;
+ overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffd23f transparent}
+.lob .lgrid::-webkit-scrollbar{width:6px}.lob .lgrid::-webkit-scrollbar-thumb{background:#ffd23f;border-radius:6px}
+.lob .av{position:relative;aspect-ratio:135/132;background:center/100% 100% no-repeat;animation:lbPlop .45s cubic-bezier(.2,.9,.3,1.2) both;filter:drop-shadow(0 calc(var(--u)*3) calc(var(--u)*3) rgba(0,0,0,.35))}
+.lob .av.f1{background-image:url(art/lobby/av1.webp)}.lob .av.f2{background-image:url(art/lobby/av2.webp)}.lob .av.f3{background-image:url(art/lobby/av3.webp)}
+.lob .av.f4{background-image:url(art/lobby/av4.webp)}.lob .av.f5{background-image:url(art/lobby/av5.webp)}.lob .av.f6{background-image:url(art/lobby/av6.webp)}
+.lob .avn{position:absolute;left:20%;width:56%;top:65.5%;height:17.5%;display:grid;place-items:center;box-sizing:border-box;padding:0 1%;overflow:hidden;
+ font:800 max(10px,calc(var(--u)*16.5))/calc(var(--u)*21) var(--display);color:#13296f;text-shadow:none}
+.lob .avn i{font-style:normal;display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center}
+/* اسم طويل: أول 3 كلمات في سطرين داخل لوحة عاجية أكبر قليلاً */
+.lob .avn.lg{left:8%;width:82%;top:58%;height:32%;padding:0 4%;font-size:max(8.5px,calc(var(--u)*13.5));line-height:1.12;overflow:hidden;
+ background:linear-gradient(180deg,#fffef6,#f6ecd2);border:calc(var(--u)*1.5) solid #e3b53c;border-radius:calc(var(--u)*14);box-shadow:0 calc(var(--u)*2) 0 rgba(120,70,0,.4)}
+.lob .avn.lg i{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.12;word-break:break-word;text-wrap:balance}
+.lob .av .kick{position:absolute!important;left:69%;top:2%;width:30%;height:32%;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;
+ background:transparent!important;box-shadow:none!important;font-size:0!important;color:transparent!important;cursor:pointer;transition:transform .12s}
+.lob .av .kick:hover{transform:scale(1.18);background:rgba(255,255,255,.18)!important}
+.lob .lwait{grid-column:1/-1;align-self:center;margin:calc(var(--u)*70) 0 0;padding:0 calc(var(--u)*18);font:800 max(12px,calc(var(--u)*20))/1.5 var(--display);color:#e9f0ff;text-shadow:0 calc(var(--u)*2) 0 rgba(5,15,80,.8);opacity:.9;animation:lbPulse 2.4s ease-in-out infinite}
+
+/* ---------- شريط العدد ---------- */
+.lob .lcnt{position:relative;z-index:3;box-sizing:border-box;width:calc(var(--u)*404);height:calc(var(--u)*64);margin:calc(var(--u)*6) auto 0;display:flex;align-items:center;justify-content:center;
+ border-style:solid;border-width:0 calc(var(--u)*92) 0 calc(var(--u)*30);border-color:transparent;
+ border-image-source:url(art/lobby/count.webp);border-image-slice:0 145 0 48 fill;border-image-width:0 calc(var(--u)*92) 0 calc(var(--u)*30);border-image-repeat:stretch;
+ font:800 max(12px,calc(var(--u)*27))/1 var(--display);color:#fff;text-shadow:0 calc(var(--u)*2) 0 #0a1a62,0 0 calc(var(--u)*6) rgba(10,26,98,.7);white-space:nowrap}
+
+/* ---------- زر بدء اللعبة ---------- */
+.lob button.lgo{display:block;position:relative;z-index:3;width:calc(var(--u)*414);aspect-ratio:540/137;height:auto;min-height:0!important;margin:calc(var(--u)*8) auto 0;padding:0!important;border:0!important;border-radius:0!important;
+ background:url(art/lobby/start.webp) center/100% 100% no-repeat!important;box-shadow:none!important;font-size:0!important;color:transparent!important;text-shadow:none!important;cursor:pointer;
+ transition:transform .12s,filter .2s;animation:lbPulse 2.8s ease-in-out infinite}
+.lob button.lgo:hover{transform:translateY(calc(var(--u)*-2));filter:brightness(1.08)}
+.lob button.lgo:active{transform:translateY(calc(var(--u)*3)) scale(.99);animation:none}
+.lob button.lgo:disabled{filter:grayscale(.9) brightness(.7);animation:none;cursor:not-allowed;transform:none;opacity:.9}
+
+/* ---------- الرابط + المشاركة ---------- */
+.lob .lrow{position:relative;z-index:3;display:flex;justify-content:center;gap:calc(var(--u)*14);margin:calc(var(--u)*10) auto 0}
+.lob button.lbtn{position:relative;flex:0 0 calc(var(--u)*204);width:calc(var(--u)*204);aspect-ratio:262/94;height:auto;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;margin:0!important;
+ background:center/100% 100% no-repeat!important;box-shadow:none!important;font-size:0!important;color:transparent!important;cursor:pointer;transition:transform .12s,filter .15s}
+.lob button.lbtn.lk1{background-image:url(art/lobby/link.webp)!important}.lob button.lbtn.lsh{background-image:url(art/lobby/share.webp)!important}
+.lob button.lbtn:hover{transform:translateY(calc(var(--u)*-2));filter:brightness(1.05)}.lob button.lbtn:active{transform:translateY(calc(var(--u)*2))}
+.lob button.lbtn.ok::after{content:"✔ تم النسخ";position:absolute;inset:8% 6%;display:grid;place-items:center;border-radius:999px;background:linear-gradient(180deg,#38d15a,#16a03a);color:#fff;font:800 max(11px,calc(var(--u)*19))/1 var(--display);text-shadow:0 1px 0 rgba(0,0,0,.3)}
+
+/* ---------- خيارات إضافية (قفل/إلغاء/قالب/واتساب…) ---------- */
+#stage .lopt{position:relative;z-index:3;width:calc(var(--u)*404);box-sizing:border-box;margin:calc(var(--u)*14) auto 0;border-radius:calc(var(--u)*22);border:calc(var(--u)*3) solid #f4c63d;background:linear-gradient(180deg,#fffaf0,#fff0c9);color:#18286b;text-align:center;box-shadow:0 calc(var(--u)*4) 0 #b9852a}
+#stage .lopt summary{list-style:none;cursor:pointer;padding:calc(var(--u)*10) calc(var(--u)*12);font:800 max(12px,calc(var(--u)*18))/1.3 var(--display);color:#18286b}
+#stage .lopt summary::-webkit-details-marker{display:none}
+#stage .lopt[open] summary{border-bottom:2px dashed #e6c46a}
+#stage .lo{padding:calc(var(--u)*10) calc(var(--u)*10) calc(var(--u)*12);display:flex;flex-direction:column;gap:calc(var(--u)*8);align-items:center}
+#stage .lo p{margin:0;color:#3a4a8a}#stage .lo .warn{color:#8a2a00;background:#fff1d6;border-radius:10px;padding:6px 10px;font-size:max(11px,calc(var(--u)*15))}
+#stage .lo .skinp{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:800;font-size:max(11px,calc(var(--u)*16))}
+#stage .lo select{max-width:100%}
+#stage .lob2{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#stage .lo .share{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0}
+#stage .lo .lkl{font-size:max(10px,calc(var(--u)*13));word-break:break-all;color:#4a5a9a;max-width:100%}
+#stage .lo .hint2{font-size:max(10px,calc(var(--u)*13));color:#4a5a9a}
+
+/* ---------- نجوم تتلألأ فوق الغلاف ---------- */
+.lob .lhero::after{content:"✦";position:absolute;right:calc(var(--u)*70);top:calc(var(--u)*8);font-size:max(12px,calc(var(--u)*26));color:#ffe27a;text-shadow:0 0 calc(var(--u)*8) #fff3b0,0 0 calc(var(--u)*16) #ffc928;opacity:.1;z-index:2;pointer-events:none}
+.lob .lhero::before{content:"✦";position:absolute;left:calc(var(--u)*210);top:calc(var(--u)*6);font-size:max(10px,calc(var(--u)*20));color:#ffe27a;text-shadow:0 0 calc(var(--u)*8) #fff3b0;opacity:.1;z-index:2;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ .lob .lhero::after{animation:lbTw 3.6s ease-in-out infinite}
+ .lob .lhero::before{animation:lbTw 4.4s ease-in-out 1.3s infinite}
+ .lob .lfal{animation:lbBob 4.2s ease-in-out infinite}
+}
+@media(prefers-reduced-motion:reduce){.card.c.lob,.lob *{animation:none!important;transition:none!important}.lob .lhero::after,.lob .lhero::before{opacity:.7}}
+
+/* زر الترس: يفتح خيارات الغرفة (قفل/إلغاء/قالب العرض/واتساب…) */
+.lob button.lgear{position:absolute;right:calc(var(--u)*4);top:calc(var(--u)*34);z-index:4;width:calc(var(--u)*44);height:calc(var(--u)*44);min-height:0!important;padding:0!important;margin:0!important;border-radius:50%!important;
+ border:calc(var(--u)*3) solid #ffd23f!important;background:radial-gradient(circle at 35% 28%,#3f7cff,#0c3bb8 62%,#082a8a)!important;box-shadow:0 calc(var(--u)*3) 0 #8a5a00,inset 0 calc(var(--u)*2) 0 rgba(255,255,255,.45)!important;cursor:pointer;font-size:0!important;color:transparent!important;transition:transform .15s}
+.lob button.lgear::after{content:"\2699\FE0E";position:absolute;inset:0;display:grid;place-items:center;font-size:max(16px,calc(var(--u)*27));color:#fff;text-shadow:0 1px 0 rgba(0,0,40,.5)}
+.lob button.lgear:hover{transform:rotate(60deg) scale(1.06)}
+/* لوحة الصوت/السمة: تنتقل لأعلى اليمين كي لا تغطي الأزرار */
+body.tch[data-v=host][data-hs=lobby] #qtb{top:max(6px,env(safe-area-inset-top));right:6px;bottom:auto;left:auto;inset-inline-start:auto;transform:scale(.8);transform-origin:top right;flex-direction:row-reverse;z-index:80}
+
+/* على الجوال: مساحة صغيرة أعلى البطاقة لأزرار الصوت/السمة كي لا تغطي الإطار */
+@media(max-width:700px){body.tch[data-v=host][data-hs=lobby] main{padding-top:calc(var(--u)*12 + 34px)}
+ body.tch[data-v=host][data-hs=lobby]{--cw:min(calc(100vw - 12px),calc((100vh - 70px)/2.04),700px);--cw:min(calc(100vw - 12px),calc((100dvh - 70px)/2.04),700px)}}
