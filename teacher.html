@@ -253,6 +253,12 @@ $("#qs").addEventListener("input",renum);$("#qs").addEventListener("change",e=>{
  if(t.matches&&t.matches("select,.cc,.rc"))renum()});
 // ---- صور الأسئلة: ملف أو لصق أو سحب، مع تصغير تلقائي
 let IT=null,LC=null;
+/* إرفاق صورة: ملف من الجهاز أو رابط */
+function pickImg(d,j){const m=dlg(`<h3>${j<0?"صورة السؤال":"صورة الخيار"}</h3><div class=row><button type=button class=g data-m=file>📁 ملف</button><button type=button class=g data-m=url aria-pressed=false>🔗 رابط</button></div>
+<div data-u hidden><input type=url dir=ltr placeholder="https://…" aria-label="رابط الصورة"><button type=button data-m=ok>تم</button></div><small data-e role=status></small><div class=row><button type=button class="g sm" data-m=no>إلغاء</button></div>`),i=m.querySelector("input"),er=m.querySelector("[data-e]");
+ const go=()=>{const u=i.value.trim();if(!/^https:\/\/\S+$/i.test(u)){er.textContent="الرابط يجب أن يبدأ بـ https://";return}er.textContent="⏳ جاري فحص الرابط…";const t=new Image();t.onload=()=>{if(!m.isConnected||!d.isConnected)return;setImg(d,j,u);renum();m.remove();snack("✓ أُضيفت الصورة")};t.onerror=()=>{er.textContent="تعذّر فتح الصورة من هذا الرابط. استخدم رابطاً مباشراً للصورة."};t.src=u};
+ m.onclick=e=>{const k=e.target.closest("[data-m]")?.dataset.m;if(k=="file"){IT={d,j};m.remove();$("#qimgf").click()}else if(k=="url"){m.querySelector("[data-u]").hidden=false;i.focus()}else if(k=="ok")go();else if(k=="no"||e.target===m)m.remove()};
+ m.onkeydown=e=>{if(e.key==="Escape")m.remove();else if(e.key==="Enter"&&e.target===i){e.preventDefault();go()}}}
 const setImg=(d,j,u)=>{const t=j<0?d.querySelector(".qthumb"):d.querySelectorAll(".othumb")[j];(j<0?d.querySelector(".qiv"):d.querySelectorAll(".oiv")[j]).value=u;if(u){t.src=u;t.hidden=false}else{t.removeAttribute("src");t.hidden=true}if(j<0)d.querySelector("[data-a=imx]").hidden=!u;else d.querySelectorAll(".oib")[j].textContent=u?"✕":"🖼"};
 async function attach(d,j,f){try{snack("⏳ تصغير الصورة…");const u=await toImg(f,j<0?{max:480,bytes:60000}:{max:240,bytes:25000});setImg(d,j,u);renum();snack("✓ أُضيفت الصورة ("+Math.round(u.length*.75/1024)+" ك.ب)")}catch(e){alert("تعذّر قراءة الصورة")}}
 $("#qimgf").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f&&IT&&document.contains(IT.d))attach(IT.d,IT.j,f)};
@@ -262,9 +268,9 @@ $("#qs").addEventListener("drop",e=>{const f=[...(e.dataTransfer||{}).files||[]]
 $("#qs").onclick=e=>{const b=e.target.closest("button[data-a]");if(!b)return;const d=b.closest("[data-q]"),a=b.dataset.a;
  if(a=="up"&&d.previousElementSibling)d.parentNode.insertBefore(d,d.previousElementSibling);
  else if(a=="dn"&&d.nextElementSibling)d.parentNode.insertBefore(d.nextElementSibling,d);
- else if(a=="im"){IT={d,j:-1};$("#qimgf").click()}
+ else if(a=="im")pickImg(d,-1)
  else if(a=="imx"){setImg(d,-1,"");renum()}
- else if(a=="oim"){const j=+b.dataset.j;if(d.querySelectorAll(".oiv")[j].value){setImg(d,j,"");renum()}else{IT={d,j};$("#qimgf").click()}}
+ else if(a=="oim"){const j=+b.dataset.j;if(d.querySelectorAll(".oiv")[j].value){setImg(d,j,"");renum()}else pickImg(d,j)}
  else if(a=="dup"){const x=readCard(d);x.q=(x.q+" (نسخة)").slice(0,300);d.insertAdjacentHTML("afterend",qH(x,QN++))}
  else if(a=="del"){const sn=cards().map(readCard);d.remove();snack("تم حذف السؤال",()=>setQs(sn))}
  renum()};
