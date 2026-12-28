@@ -292,21 +292,27 @@ const dlg=(h,cls="")=>{const d=document.createElement("div");d.className="qdlg";
 const copyTxt=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(x){}a.remove();return ok}};
 const flash=(b,t)=>{const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,2200)};
 const tplCsv=()=>{const f=v=>'"'+String(v).replace(/"/g,'""')+'"';dl("قالب-الأسئلة.csv","﻿"+TEMPLATE_ROWS.map(r=>r.map(f).join(",")).join("\r\n"),"text/csv;charset=utf-8")};
+let PT="";
+const PEX="ما أكبر كواكب المجموعة الشمسية؟ | المشتري\nما أسرع حيوان بري؟ | الفهد\nكم يساوي 7 × 8؟ | 56\nكم عدد أيام الأسبوع؟ | 7";
+const qn=n=>n==1?"سؤالاً واحداً":n==2?"سؤالين":n%100>=3&&n%100<=10?n+" أسئلة":n+" سؤالاً";
 const pasteDlg=()=>new Promise(r=>{
- const d=dlg(`<h3>📋 لصق الأسئلة</h3><textarea id=pdt rows=9 style="width:100%" placeholder="ما عاصمة مصر؟&#10;أ) الرياض&#10;ب) القاهرة *&#10;ج) عمّان&#10;د) الرباط&#10;&#10;(اترك سطراً فارغاً بين الأسئلة)"></textarea>
-<details class=pfm><summary>الصيغ المقبولة</summary>
-<p><b>1) أسطر:</b> السؤال ثم الخيارات أ) ب) ج) د) (أو A B C D أو 1 2 3 4). علّم الصحيح بـ <b>*</b> أو ✓، أو اكتب سطر «الجواب: ب». سطرا «تلميح:» و«فئة:» اختياريان.</p>
-<pre>ما عاصمة مصر؟\nأ) الرياض\nب) القاهرة *\nج) عمّان\nد) الرباط</pre>
-<p><b>2) سطر واحد:</b> الفاصل | وضع <b>*</b> قبل الخيار الصحيح في أي مكان.</p>
-<pre>ما عاصمة مصر؟ | الرياض | *القاهرة | عمّان | الرباط</pre>
-<p><b>3) جدول من Excel أو Google Sheets:</b> سؤال، الإجابة الصحيحة، خطأ 1، خطأ 2، خطأ 3، تلميح، فئة. الخيار الخاطئ الناقص يُعبَّأ تلقائياً.</p></details>
-<div class=prow><button type=button class=g id=pai>🤖 نسخ تعليمات للذكاء الاصطناعي</button><button type=button class=g id=ptp>⬇ قالب CSV</button></div>
-<div><button type=button id=pok>متابعة للمعاينة</button> <button type=button class=g id=pno>إلغاء</button></div>`),t=d.querySelector("#pdt"),end=v=>{d.remove();r(v)};
- t.focus();
- d.querySelector("#pai").onclick=async e=>flash(e.target,(await copyTxt(AI_PROMPT))?"✔ تم النسخ — الصقها في الذكاء الاصطناعي":"تعذّر النسخ");
+ const d=dlg(`<h3 class=sr>لصق قائمة الأسئلة</h3><input id=pttl maxlength=100 placeholder="عنوان النشاط (اختياري)" aria-label="عنوان النشاط (اختياري)">
+<div class=pst-tip><p>أضف كل سؤال في سطر، بالترتيب: السؤال <b>|</b> الإجابة — أو الصق جدولاً من Excel / Google Sheets (عمود للسؤال وعمود للإجابة).</p>
+<details class=pfm><summary>صيغ أخرى</summary>
+<p>اختيار من متعدد: السؤال ثم الخيارات أ) ب) ج) د) كلٌّ في سطر، وضع <b>*</b> بعد الصحيح، واترك سطراً فارغاً بين الأسئلة.</p>
+<p>أعمدة الجدول الإضافية: خطأ 1، خطأ 2، خطأ 3، تلميح، فئة.</p>
+<button type=button class="g sm" id=ptp>⬇ قالب CSV</button></details></div>
+<button type=button id=pex>✨ أدرج مثالاً</button><button type=button id=pfl aria-label="من ملف Excel / CSV"></button>
+<textarea id=pdt placeholder="الصق أسئلتك هنا…" aria-label="نص الأسئلة"></textarea>
+<button type=button id=pai>نسخ تعليمات للذكاء الاصطناعي</button><button type=button id=pok>معاينة الأسئلة</button><button type=button id=pno>إلغاء</button>`,"pst"),t=d.querySelector("#pdt"),ttl=d.querySelector("#pttl"),ok=d.querySelector("#pok"),end=v=>{PT=v?ttl.value.trim():"";d.remove();r(v)};
+ ttl.value=$("#title").value;t.focus();
+ d.querySelector("#pex").onclick=()=>{t.value=(t.value.trim()?t.value.trimEnd()+"\n":"")+PEX;t.focus()};
+ d.querySelector("#pfl").onclick=()=>{end(null);$("#qimpf").click()};
+ d.querySelector("#pai").onclick=async e=>{const b=e.currentTarget;flash(b,(await copyTxt(AI_PROMPT))?"✔ تم النسخ":"تعذّر النسخ");b.classList.add("said");setTimeout(()=>b.classList.remove("said"),2200)};
  d.querySelector("#ptp").onclick=tplCsv;
- d.querySelector("#pok").onclick=()=>end(t.value.trim()||null);d.querySelector("#pno").onclick=()=>end(null);
- d.onclick=e=>{if(e.target===d)end(null)}});
+ ok.onclick=()=>{if(t.value.trim())end(t.value.trim());else t.focus()};d.querySelector("#pno").onclick=()=>end(null);
+ d.onkeydown=e=>{if(e.key==="Escape")end(null)};
+ d.onclick=e=>{if(e.target===d&&!t.value.trim())end(null)}});
 function openPreview(items){
  const cur0=cards().map(readCard).filter(x=>x.q||x.o.some(Boolean)),anyFixed=items.some(x=>!x.classic),S={mode:"cat",sh:false};
  items.forEach(x=>x.sel=null);
@@ -331,11 +337,11 @@ ${cur0.length?`<div class=prow><label><input type=radio name=prp value=0 checked
  const sh=d.querySelector("#psh");if(sh)sh.onchange=()=>S.sh=sh.checked;
  d.querySelector("#pcx").onclick=()=>d.remove();d.onclick=e=>{if(e.target===d)d.remove()};
  go.onclick=()=>{const pick=items.filter(x=>x.sel);if(!pick.length)return;const defK=d.querySelector("#pdk").value.trim(),rp=cur0.length&&(d.querySelector("input[name=prp]:checked")||{}).value=="1",nq=toCards(pick,{shuffle:S.sh,defK}),sn=cards().map(readCard),au=pick.filter(x=>x.auto.length).length;
-  d.remove();setQs(rp?nq:[...cur0,...nq]);snack("تم استيراد "+nq.length+" سؤال"+(au?" · "+au+" منها عُبّئت خياراتها تلقائياً":""),()=>setQs(sn))};
+  d.remove();setQs(rp?nq:[...cur0,...nq]);if(PT){$("#title").value=PT;PT="";tlu()}snack("تم استيراد "+nq.length+" سؤال"+(au?" · "+au+" منها عُبّئت خياراتها تلقائياً":""),()=>setQs(sn))};
  render()}
 const importItems=items=>{if(!items.length)return alert("لم أجد أسئلة. اضغط 📋 لصق لمعرفة الصيغ المقبولة (أسطر أ) ب) ج) د)، أو سطر واحد بفاصل |، أو جدول).");openPreview(items)};
 $("#qimp").onclick=()=>$("#qimpf").click();
-$("#qimpf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const ext=(f.name.split(".").pop()||"").toLowerCase();try{let items;if(ext=="xlsx"||ext=="xls"){snack("⏳ جاري قراءة الملف…");await loadX();const wb=XLSX.read(await f.arrayBuffer());items=rows2items(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:""}))}else items=parseAny(await f.text());importItems(items)}catch(err){alert("تعذّر قراءة الملف")}};
+$("#qimpf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;PT="";const ext=(f.name.split(".").pop()||"").toLowerCase();try{let items;if(ext=="xlsx"||ext=="xls"){snack("⏳ جاري قراءة الملف…");await loadX();const wb=XLSX.read(await f.arrayBuffer());items=rows2items(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:""}))}else items=parseAny(await f.text());importItems(items)}catch(err){alert("تعذّر قراءة الملف")}};
 $("#qpst").onclick=async()=>{const t=await pasteDlg();if(t)importItems(parseAny(t))};
 document.addEventListener("paste",e=>{if($("#edit").hidden||document.querySelector(".qdlg"))return;const t=e.target,im=imgFromClip(e);
  if(im){const d=(t&&t.closest&&t.closest("[data-q]"))||(LC&&document.contains(LC)?LC:null);e.preventDefault();if(d)attach(d,-1,im);else snack("انقر داخل السؤال المطلوب أولاً ثم الصق الصورة");return}

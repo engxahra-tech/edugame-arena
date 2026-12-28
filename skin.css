@@ -290,3 +290,34 @@ body #pin.bad{filter:drop-shadow(0 0 6px #e5484d)}
 .qdlg td:first-child{border-inline-start:2px solid #e3ebff;border-radius:0 12px 12px 0;color:#7a4600;font-weight:900;text-align:center}
 .qdlg td:last-child{border-inline-end:2px solid #e3ebff;border-radius:12px 0 0 12px}
 .qdlg tr:nth-child(even) td{background:#f1f5ff}
+
+/* ---------- نافذة «لصق قائمة الأسئلة»: صورة التصميم خلفيةً والعناصر الفعلية فوقها ---------- */
+.qdlg:has(.pst){overflow:auto}
+.qbox.qwide.pst{container-type:inline-size;position:relative;width:min(820px,98vw,calc((100vh - 16px)*1.114));max-width:none;max-height:none;aspect-ratio:1114/1000;margin:0;padding:0;border:0;border-radius:0;overflow:visible;
+ background:url(art/paste-frame.webp) center/100% 100% no-repeat;box-shadow:none}
+.pst .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.qbox.pst #pttl{position:absolute;margin:0;min-height:0;left:4.309%;top:15.600%;width:91.382%;height:5.900%}
+.qbox.pst .pst-tip{position:absolute;margin:0;min-height:0;left:4.309%;top:23.300%;width:91.562%;height:11.000%}
+.qbox.pst #pex{position:absolute;margin:0;min-height:0;left:72.262%;top:35.600%;width:24.327%;height:7.800%}
+.qbox.pst #pfl{position:absolute;margin:0;min-height:0;left:39.856%;top:35.600%;width:31.508%;height:7.800%}
+.qbox.pst textarea{position:absolute;margin:0;min-height:0;left:8.079%;top:44.200%;width:87.792%;height:38.000%}
+.qbox.pst #pai{position:absolute;margin:0;min-height:0;left:70.287%;top:85.100%;width:27.110%;height:12.000%}
+.qbox.pst #pok{position:absolute;margin:0;min-height:0;left:24.686%;top:84.900%;width:44.614%;height:12.200%}
+.qbox.pst #pno{position:absolute;margin:0;min-height:0;left:3.232%;top:85.800%;width:20.467%;height:10.300%}
+.qbox.pst #pttl{background:transparent;border-color:transparent;box-shadow:none;border-radius:999px;font:800 max(12px,3cqw) var(--display);padding:0 2cqw;text-align:center}
+.qbox.pst #pttl::placeholder{color:#0f1f7a}
+.qbox.pst #pttl:focus{box-shadow:0 0 0 3px #ffb020}
+.qbox.pst .pst-tip{display:flex;flex-direction:column;justify-content:center;align-items:center;color:#0f1f7a;font:800 max(9px,2.35cqw)/1.4 var(--display)}
+.pst-tip p{margin:0}
+.pst-tip summary{cursor:pointer;display:inline-block;font-size:max(9px,1.8cqw);padding:0 1.5cqw;border-radius:999px}
+.pst-tip details p{font-size:.85rem}
+.pst-tip details[open]{position:absolute;top:0;inset-inline:0;z-index:3;background:#fff8e8;border:3px solid #f28c18;border-radius:16px;padding:8px}
+.qbox.pst textarea{border:0;outline:0;border-radius:6px;background:transparent;box-shadow:none;resize:none;padding:1cqw 2cqw;color:#0f1f7a;font:800 max(16px,2.8cqw)/1.55 var(--display);text-align:right}
+.qbox.pst textarea:focus{box-shadow:0 0 0 3px #ffb020}
+.qbox.pst #pex,.qbox.pst #pfl,.qbox.pst #pai,.qbox.pst #pok,.qbox.pst #pno{border:0;border-radius:999px;background:transparent;box-shadow:none;padding:0}
+.qbox.pst #pfl,.qbox.pst #pai,.qbox.pst #pok,.qbox.pst #pno{color:transparent;text-shadow:none;font-size:1px;overflow:hidden}
+.qbox.pst #pex{color:#0f1f7a;text-shadow:none;font:800 max(10px,2.7cqw) var(--display)}
+.qbox.pst button[id]:hover{background:rgba(255,255,255,.2);transform:none}
+.qbox.pst button[id]:active{background:rgba(0,0,0,.12);transform:none;box-shadow:none}
+.qbox.pst #pai.said{background:#0f2a78;color:#fff;font:800 max(10px,2cqw) var(--display)}
+.qbox.pst .pst-tip{padding:0 2.2cqw;font-size:max(8.5px,2.15cqw)}
